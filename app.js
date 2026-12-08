@@ -313,8 +313,16 @@
   const $ = (id) => document.getElementById(id);
 
   const dom = {
+    navbar: $('navbar'),
+    cursorAura: $('cursor-aura'),
     scrollProgress: $('scroll-progress'),
     scrollTopBtn: $('scroll-top-btn'),
+    heroTypewriter: $('hero-typewriter'),
+    devTerminal: $('dev-terminal'),
+    termOutput: $('term-output'),
+    termForm: $('term-form'),
+    termInput: $('term-input'),
+    marqueeTrack: $('marquee-track'),
     navBrandName: $('nav-brand-name'),
     navGithubLink: $('nav-github-link'),
     footerGithubLink: $('footer-github-link'),
@@ -1026,8 +1034,10 @@
           ? `<img src="${escapeHtml(media.url)}" alt="${escapeHtml(repo.name)}" class="page-banner-img" loading="lazy" /><div class="page-banner-scrim"></div>`
           : `<span class="page-monogram" aria-hidden="true">${escapeHtml(monogram)}</span>`;
 
+        const featuredClass = idx === 0 && pagesRepos.length >= 2 ? ' featured-page conic-beam' : '';
+
         return `
-          <article class="page-card spotlight-card tilt-card" style="animation-delay: ${Math.min(idx * 65, 420)}ms">
+          <article class="page-card spotlight-card tilt-card${featuredClass}" style="animation-delay: ${Math.min(idx * 65, 420)}ms">
             <div class="browser-chrome">
               <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="chrome-url" title="${escapeHtml(pageUrl)}">${escapeHtml(displayUrl)}</div>
@@ -1225,6 +1235,11 @@
             ? `<img src="${escapeHtml(media.url)}" alt="${escapeHtml(repo.name)}" class="repo-avatar-img" loading="lazy" />`
             : icon('folderGit', 17);
 
+        const rankBadgeHtml =
+          state.filters.sort === 'relevance' && !state.filters.search.trim() && idx < 3
+            ? `<span class="rank-pill">#0${idx + 1}</span>`
+            : '';
+
         return `
           <article class="project-card spotlight-card tilt-card" style="animation-delay: ${Math.min(idx * 35, 320)}ms">
             ${coverHtml}
@@ -1235,6 +1250,7 @@
                   <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="project-name" dir="auto">
                     ${escapeHtml(repo.name)}
                   </a>
+                  ${rankBadgeHtml}
                 </div>
                 <div class="badge-group">${badges.slice(0, 3).join('')}</div>
               </div>
@@ -1424,6 +1440,211 @@
       .join('');
   }
 
+  // =========================================================================
+  // Interactive Developer Terminal, Typewriter & Kinetic Marquee
+  // =========================================================================
+
+  let typewriterTimer = null;
+  function startTypewriter() {
+    if (!dom.heroTypewriter) return;
+    if (typewriterTimer) clearTimeout(typewriterTimer);
+
+    const visible = getVisibleRepos();
+    const langCounts = new Map();
+    for (const r of visible) {
+      if (r.language) langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
+    }
+    const topLangs = [...langCounts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([l]) => l);
+
+    const pagesCount = getShowcasePagesRepos().length;
+    const phrases =
+      state.lang === 'he'
+        ? [
+            'Open Source Developer & Builder',
+            topLangs.length ? `Stack: ${topLangs.join(' / ')}` : 'Full-Stack & Digital Tools',
+            `${pagesCount} Live GitHub Pages Deployed`,
+            'Auto-Synced via GitHub API',
+          ]
+        : [
+            'Open Source Developer & Builder',
+            topLangs.length ? `Stack: ${topLangs.join(' / ')}` : 'Full-Stack & Digital Tools',
+            `${pagesCount} Live GitHub Pages Deployed`,
+            'Real-Time GitHub Sync',
+          ];
+
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function tick() {
+      const current = phrases[phraseIdx];
+      if (!deleting) {
+        charIdx += 1;
+        dom.heroTypewriter.textContent = current.slice(0, charIdx);
+        if (charIdx >= current.length) {
+          deleting = true;
+          typewriterTimer = setTimeout(tick, 2200);
+          return;
+        }
+        typewriterTimer = setTimeout(tick, 52);
+      } else {
+        charIdx -= 1;
+        dom.heroTypewriter.textContent = current.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          typewriterTimer = setTimeout(tick, 320);
+          return;
+        }
+        typewriterTimer = setTimeout(tick, 28);
+      }
+    }
+
+    tick();
+  }
+
+  function appendTermLine(html) {
+    if (!dom.termOutput) return;
+    const line = document.createElement('div');
+    line.className = 'term-line';
+    line.innerHTML = html;
+    dom.termOutput.appendChild(line);
+    dom.termOutput.scrollTop = dom.termOutput.scrollHeight;
+  }
+
+  function renderTerminalBoot() {
+    if (!dom.termOutput || !state.profile) return;
+    dom.termOutput.innerHTML = '';
+
+    const visible = getVisibleRepos().sort((a, b) => computeImportanceScore(b) - computeImportanceScore(a));
+    const pages = getShowcasePagesRepos();
+    const topRepo = visible[0];
+    const totalStars = visible.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+
+    appendTermLine(`<span class="term-dim">$</span> <span class="term-cmd">gh-fetch --user ${escapeHtml(USERNAME)}</span>`);
+    appendTermLine(`<span class="term-key">status</span>    : <span class="term-val">ONLINE (live sync)</span>`);
+    appendTermLine(`<span class="term-key">projects</span>  : <span class="term-val">${visible.length}</span> <span class="term-dim">|</span> <span class="term-key">pages</span>: <span class="term-val">${pages.length}</span> <span class="term-dim">|</span> <span class="term-key">stars</span>: <span class="term-accent">${totalStars}</span>`);
+    if (topRepo) {
+      appendTermLine(`<span class="term-key">top_repo</span>  : <span class="term-cmd">${escapeHtml(topRepo.name)}</span> <span class="term-dim">(${escapeHtml(topRepo.language || 'Code')})</span>`);
+    }
+    if (pages.length > 0) {
+      appendTermLine(`<span class="term-key">live_apps</span> : <span class="term-val">${pages.slice(0, 3).map((p) => escapeHtml(p.name)).join(', ')}</span>`);
+    }
+    appendTermLine(`<span class="term-dim">Type 'help' for interactive commands...</span>`);
+  }
+
+  function handleTerminalCommand(raw) {
+    const cmdLine = raw.trim();
+    if (!cmdLine) return;
+    appendTermLine(`<span class="term-dim">$</span> <span class="term-cmd">${escapeHtml(cmdLine)}</span>`);
+
+    const parts = cmdLine.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const arg = parts.slice(1).join(' ').toLowerCase();
+    const visible = getVisibleRepos().sort((a, b) => computeImportanceScore(b) - computeImportanceScore(a));
+    const pages = getShowcasePagesRepos();
+
+    if (cmd === 'help') {
+      appendTermLine(`<span class="term-key">ls</span>         list top ranked projects`);
+      appendTermLine(`<span class="term-key">pages</span>      list live GitHub Pages`);
+      appendTermLine(`<span class="term-key">open &lt;name&gt;</span> open repo or live page`);
+      appendTermLine(`<span class="term-key">stats</span>      show GitHub totals`);
+      appendTermLine(`<span class="term-key">theme</span>      toggle dark / light mode`);
+      appendTermLine(`<span class="term-key">lang</span>       switch HE / EN`);
+      appendTermLine(`<span class="term-key">clear</span>      clear terminal`);
+    } else if (cmd === 'ls') {
+      visible.slice(0, 6).forEach((r, i) => {
+        appendTermLine(`<span class="term-dim">0${i + 1}.</span> <span class="term-val">${escapeHtml(r.name)}</span> <span class="term-dim">[${escapeHtml(r.language || 'repo')} | stars:${r.stargazers_count || 0}]</span>`);
+      });
+    } else if (cmd === 'pages') {
+      if (pages.length === 0) {
+        appendTermLine(`<span class="term-dim">No live pages detected.</span>`);
+      } else {
+        pages.slice(0, 8).forEach((p) => {
+          appendTermLine(`<span class="term-val">${escapeHtml(p.name)}</span> <span class="term-dim">-> ${escapeHtml(formatDisplayUrl(getGitHubPageUrl(p)))}</span>`);
+        });
+      }
+    } else if (cmd === 'top') {
+      const top = visible[0];
+      if (top) {
+        appendTermLine(`<span class="term-accent">#1 ${escapeHtml(top.name)}</span> — ${escapeHtml(top.description || 'Top active repository')}`);
+      }
+    } else if (cmd === 'stats') {
+      const stars = visible.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+      const forks = visible.reduce((s, r) => s + (r.forks_count || 0), 0);
+      appendTermLine(`repos: <span class="term-val">${visible.length}</span> | pages: <span class="term-val">${pages.length}</span> | stars: <span class="term-accent">${stars}</span> | forks: <span class="term-key">${forks}</span>`);
+    } else if (cmd === 'open') {
+      if (!arg) {
+        appendTermLine(`<span class="term-accent">Usage: open &lt;repo-name&gt;</span>`);
+      } else {
+        const match = visible.find((r) => r.name.toLowerCase().includes(arg));
+        if (!match) {
+          appendTermLine(`<span class="term-accent">Not found: ${escapeHtml(arg)}</span>`);
+        } else {
+          const url = getGitHubPageUrl(match) || match.html_url;
+          appendTermLine(`<span class="term-val">Opening ${escapeHtml(match.name)}...</span>`);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      }
+    } else if (cmd === 'theme') {
+      const next = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      appendTermLine(`<span class="term-val">Theme switched to ${next}.</span>`);
+    } else if (cmd === 'lang') {
+      const next = state.lang === 'he' ? 'en' : 'he';
+      applyLanguage(next);
+      syncSortDropdownUI();
+      appendTermLine(`<span class="term-val">Language switched to ${next.toUpperCase()}.</span>`);
+    } else if (cmd === 'clear') {
+      dom.termOutput.innerHTML = '';
+    } else {
+      appendTermLine(`<span class="term-accent">Unknown command: ${escapeHtml(cmd)}</span> <span class="term-dim">(try 'help')</span>`);
+    }
+  }
+
+  function renderMarquee() {
+    if (!dom.marqueeTrack) return;
+    const visible = getVisibleRepos();
+    const pages = getShowcasePagesRepos();
+    const items = [];
+
+    pages.slice(0, 6).forEach((p) => {
+      items.push({
+        label: p.name,
+        kind: 'page',
+        url: getGitHubPageUrl(p),
+      });
+    });
+
+    const langs = [...new Set(visible.map((r) => r.language).filter(Boolean))].slice(0, 10);
+    langs.forEach((l) => {
+      items.push({
+        label: l,
+        kind: 'lang',
+        color: getLangColor(l),
+      });
+    });
+
+    if (items.length === 0) return;
+
+    const buildChunk = () =>
+      items
+        .map((it) => {
+          if (it.kind === 'page') {
+            return `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="marquee-pill marquee-pill-live">${icon('globe', 12)}<span>${escapeHtml(it.label)}</span></a>`;
+          }
+          return `<button type="button" class="marquee-pill" data-marquee-lang="${escapeHtml(it.label)}"><span class="lang-dot" style="background:${it.color}"></span><span>${escapeHtml(it.label)}</span></button>`;
+        })
+        .join('');
+
+    // Duplicate track twice for seamless infinite scroll
+    const chunk = buildChunk();
+    dom.marqueeTrack.innerHTML = chunk + chunk;
+  }
+
   function renderAll() {
     renderProfile();
     renderPagesShowcase();
@@ -1432,6 +1653,9 @@
     renderContributionGraph();
     renderReadmeActivityWidgets();
     renderRecentActivityFeed();
+    renderTerminalBoot();
+    renderMarquee();
+    startTypewriter();
   }
 
   // =========================================================================
@@ -1539,24 +1763,39 @@
     let width = 0;
     let height = 0;
     let particles = [];
+    const mouse = { x: -9999, y: -9999 };
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        if (dom.cursorAura) {
+          dom.cursorAura.style.left = `${e.clientX}px`;
+          dom.cursorAura.style.top = `${e.clientY}px`;
+          dom.cursorAura.style.opacity = '1';
+        }
+      },
+      { passive: true }
+    );
 
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      const count = Math.min(Math.floor((width * height) / 25000), 65);
+      const count = Math.min(Math.floor((width * height) / 23000), 75);
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        r: Math.random() * 1.6 + 0.7,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: Math.random() * 1.7 + 0.7,
       }));
     }
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
       const isDark = state.theme === 'dark';
-      const dotColor = isDark ? 'rgba(148, 163, 184, 0.5)' : 'rgba(15, 23, 42, 0.22)';
+      const dotColor = isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(15, 23, 42, 0.22)';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -1564,6 +1803,20 @@
         p.y += p.vy;
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Subtle luminous tether to cursor
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mDist = Math.hypot(mdx, mdy);
+        if (mDist < 175) {
+          const alpha = (1 - mDist / 175) * (isDark ? 0.32 : 0.18);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(129, 140, 248, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -1590,6 +1843,21 @@
     resize();
     window.addEventListener('resize', resize);
     requestAnimationFrame(draw);
+  }
+
+  function initMagneticButtons() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
   }
 
   function initSpotlightAndTilt() {
@@ -1636,6 +1904,10 @@
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
         dom.scrollProgress.style.width = `${pct}%`;
+
+        if (dom.navbar) {
+          dom.navbar.classList.toggle('scrolled', scrollTop > 24);
+        }
 
         if (scrollTop > 420) {
           dom.scrollTopBtn.classList.remove('hidden');
@@ -1840,7 +2112,28 @@
       renderProjectsGrid();
     });
 
+    // Interactive Terminal
+    if (dom.termForm && dom.termInput) {
+      dom.termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleTerminalCommand(dom.termInput.value);
+        dom.termInput.value = '';
+      });
+    }
+
+    if (dom.devTerminal && dom.termInput) {
+      dom.devTerminal.addEventListener('click', () => {
+        dom.termInput.focus();
+      });
+    }
+
     document.addEventListener('click', (e) => {
+      const marqueeLang = e.target.closest('[data-marquee-lang]');
+      if (marqueeLang) {
+        selectLanguageFilter(marqueeLang.dataset.marqueeLang, true);
+        return;
+      }
+
       const pill = e.target.closest('.filter-pill[data-lang]');
       if (pill) {
         selectLanguageFilter(pill.dataset.lang, false);
@@ -1911,6 +2204,7 @@
   applyLanguage(state.lang);
   initEvents();
   initSpotlightAndTilt();
+  initMagneticButtons();
   initScrollEffects();
   initAmbientCanvas();
   loadData();

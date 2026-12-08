@@ -27,6 +27,7 @@
   <!-- Ambient Background Layers -->
   <div class="ambient-bg" aria-hidden="true">
     <canvas id="bg-canvas"></canvas>
+    <div class="cursor-aura" id="cursor-aura"></div>
     <div class="aurora aurora-1"></div>
     <div class="aurora aurora-2"></div>
     <div class="aurora aurora-3"></div>
@@ -96,40 +97,48 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Editorial Bento Hero Section -->
     <section class="hero container">
-      <div class="hero-card glass-panel spotlight-card border-beam">
-        <div class="hero-grid">
-          <div class="hero-identity">
-            <div class="avatar-shell">
-              <div class="avatar-ring" aria-hidden="true"></div>
-              <img
-                id="profile-avatar"
-                src="https://github.com/arieldaniely.png"
-                alt="Ariel Daniely"
-                class="avatar-img"
-                width="142"
-                height="142"
-              />
-              <span class="status-dot" title="מחובר ל-GitHub"></span>
-            </div>
+      <div class="hero-card glass-panel spotlight-card conic-beam">
+        <div class="hero-split">
+          <!-- Main Identity & Kinetic Typography -->
+          <div class="hero-main">
+            <div class="hero-top-bar">
+              <div class="avatar-shell">
+                <div class="avatar-ring" aria-hidden="true"></div>
+                <img
+                  id="profile-avatar"
+                  src="https://github.com/arieldaniely.png"
+                  alt="Ariel Daniely"
+                  class="avatar-img"
+                  width="92"
+                  height="92"
+                />
+                <span class="status-dot" title="מחובר ל-GitHub"></span>
+              </div>
 
-            <div class="sync-pill" id="sync-status" aria-live="polite">
-              <span class="pulse-dot"></span>
-              <span id="sync-status-text" data-i18n="syncing">מסנכרן נתונים מ-GitHub...</span>
-            </div>
-          </div>
-
-          <div class="hero-content">
-            <div class="hero-eyebrow">
-              <span class="mono-handle" id="profile-handle">@arieldaniely</span>
-              <span class="divider-dot" aria-hidden="true"></span>
-              <span id="profile-location" class="meta-item">GitHub Open Source</span>
+              <div class="hero-identity-meta">
+                <div class="sync-pill" id="sync-status" aria-live="polite">
+                  <span class="pulse-dot"></span>
+                  <span id="sync-status-text" data-i18n="syncing">מסנכרן נתונים מ-GitHub...</span>
+                </div>
+                <div class="hero-eyebrow">
+                  <span class="mono-handle" id="profile-handle">@arieldaniely</span>
+                  <span class="divider-dot" aria-hidden="true"></span>
+                  <span id="profile-location" class="meta-item">GitHub Open Source</span>
+                </div>
+              </div>
             </div>
 
             <h1 class="hero-title">
               <span id="profile-name">Ariel Daniely</span>
             </h1>
+
+            <div class="hero-typewriter-row">
+              <span class="typewriter-prefix" dir="ltr">&gt;_</span>
+              <span id="hero-typewriter" class="typewriter-text">Open Source Builder</span>
+              <span class="typewriter-caret" aria-hidden="true"></span>
+            </div>
 
             <p class="hero-bio" id="profile-bio" dir="auto" data-i18n="defaultBio">
               מפתח תוכנה וקוד פתוח — פרויקטים, כלים דיגיטליים ואתרים חיים המתעדכנים אוטומטית ישירות מ-GitHub.
@@ -138,27 +147,48 @@
             <div class="hero-meta-row" id="profile-meta-row"></div>
 
             <div class="hero-cta">
-              <a href="#pages-section" class="btn btn-primary">
+              <a href="#pages-section" class="btn btn-primary magnetic-btn btn-sheen">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
                 <span data-i18n="ctaPages">דפי GitHub Pages חיים</span>
               </a>
-              <a href="#projects-section" class="btn btn-secondary">
+              <a href="#projects-section" class="btn btn-secondary magnetic-btn">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
                 <span data-i18n="ctaProjects">לפרויקטים המובילים</span>
               </a>
-              <a href="#activity-section" class="btn btn-ghost">
+              <a href="#activity-section" class="btn btn-ghost magnetic-btn">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                 </svg>
                 <span data-i18n="ctaActivity">פעילות ב-GitHub</span>
               </a>
             </div>
+          </div>
+
+          <!-- Interactive Live Developer Terminal -->
+          <div class="dev-terminal" id="dev-terminal" dir="ltr">
+            <div class="term-chrome">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="term-title mono">ariel@github: ~</span>
+              <span class="term-hint mono">type "help"</span>
+            </div>
+            <div class="term-body mono" id="term-output" aria-live="polite"></div>
+            <form class="term-input-row mono" id="term-form" autocomplete="off">
+              <span class="term-prompt">$</span>
+              <input
+                type="text"
+                id="term-input"
+                class="term-input"
+                placeholder="help | ls | pages | top | theme"
+                aria-label="Interactive terminal command"
+                spellcheck="false"
+              />
+            </form>
           </div>
         </div>
 
@@ -234,6 +264,13 @@
         </div>
       </div>
     </section>
+
+    <!-- Kinetic Marquee Tech & Live Pages Ribbon -->
+    <div class="marquee-shell container" aria-label="טכנולוגיות ודפים פעילים">
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </div>
 
     <!-- Status / Notice Banner -->
     <div class="container">
