@@ -39,6 +39,11 @@
   const REPO_COVER_FALLBACKS = new Set(
     (Array.isArray(CFG.repoCoverFallbacks) ? CFG.repoCoverFallbacks : []).map((name) => name.toLowerCase())
   );
+  const PROJECT_LANDING_PAGES = new Map(
+    USERNAME.toLowerCase() === DEFAULT_USERNAME.toLowerCase()
+      ? Object.entries(CFG.projectLandingPages || {}).map(([name, landing]) => [name.toLowerCase(), landing])
+      : []
+  );
 
   // =========================================================================
   // Crisp Vector SVG Icon Library (Zero Emojis)
@@ -462,6 +467,9 @@
   }
 
   function getGitHubPageUrl(repo) {
+    const landing = PROJECT_LANDING_PAGES.get(repo.name.toLowerCase());
+    if (landing) return landing.url;
+
     const homepage = normalizeUrl(repo.homepage);
     const defaultPagesUrl = isProfileRootRepo(repo)
       ? `https://${USERNAME}.github.io/`
@@ -1066,7 +1074,13 @@
   // =========================================================================
 
   function getVisibleRepos() {
-    return state.repos.filter((repo) => !isBlacklisted(repo));
+    const repos = state.repos.filter((repo) => !isBlacklisted(repo));
+    const landingRepos = new Set();
+    for (const repo of repos) {
+      const landing = PROJECT_LANDING_PAGES.get(repo.name.toLowerCase());
+      if (landing) landingRepos.add(landing.repo.toLowerCase());
+    }
+    return repos.filter((repo) => !landingRepos.has(repo.name.toLowerCase()));
   }
 
   function updateSyncLabels() {
@@ -1301,6 +1315,7 @@
         if (q) {
           const haystack = [
             repo.name,
+            PROJECT_LANDING_PAGES.get(repo.name.toLowerCase())?.repo || '',
             repo.description || '',
             repo.language || '',
             ...(Array.isArray(repo.topics) ? repo.topics : []),
@@ -1927,7 +1942,8 @@
     const items = [];
 
     for (const repo of visible) {
-      const hay = `${repo.name} ${repo.description || ''} ${repo.language || ''}`.toLowerCase();
+      const landing = PROJECT_LANDING_PAGES.get(repo.name.toLowerCase());
+      const hay = `${repo.name} ${landing?.repo || ''} ${repo.description || ''} ${repo.language || ''}`.toLowerCase();
       if (q && !hay.includes(q)) continue;
 
       const pageUrl = getGitHubPageUrl(repo);
@@ -1940,13 +1956,15 @@
           action: () => window.open(pageUrl, '_blank', 'noopener,noreferrer'),
         });
       }
-      items.push({
-        title: repo.name,
-        sub: repo.description || repo.language || 'GitHub',
-        badge: t('cmdProject'),
-        icon: 'folderGit',
-        action: () => window.open(repo.html_url, '_blank', 'noopener,noreferrer'),
-      });
+      if (!landing) {
+        items.push({
+          title: repo.name,
+          sub: repo.description || repo.language || 'GitHub',
+          badge: t('cmdProject'),
+          icon: 'folderGit',
+          action: () => window.open(repo.html_url, '_blank', 'noopener,noreferrer'),
+        });
+      }
       if (items.length >= 16) break;
     }
 
