@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="פורטפוליו אישי ודפי GitHub Pages של Ariel Daniely — מתעדכן אוטומטית ישירות מ-GitHub." />
-  <meta name="theme-color" content="#060913" />
-  <meta property="og:title" content="Ariel Daniely | פורטפוליו ודפי GitHub Pages" />
-  <meta property="og:description" content="כל הפרויקטים והאתרים החיים של arieldaniely מתעדכנים אוטומטית מ-GitHub." />
+  <meta name="description" content="פורטפוליו אישי, פרויקטים, פעילות ב-GitHub ודפי GitHub Pages של Ariel Daniely — מתעדכן אוטומטית." />
+  <meta name="theme-color" content="#050811" />
+  <meta property="og:title" content="Ariel Daniely | GitHub Portfolio & Live Pages" />
+  <meta property="og:description" content="פרויקטים מובילים, פעילות חיה ב-GitHub ודפי GitHub Pages של arieldaniely המתעדכנים אוטומטית." />
   <meta property="og:type" content="website" />
   <title>Ariel Daniely — GitHub Portfolio &amp; Live Pages</title>
 
@@ -21,6 +21,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Top Reading Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Ambient Background Layers -->
   <div class="ambient-bg" aria-hidden="true">
     <canvas id="bg-canvas"></canvas>
@@ -28,6 +31,7 @@
     <div class="aurora aurora-2"></div>
     <div class="aurora aurora-3"></div>
     <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
   </div>
 
   <!-- Top Navigation -->
@@ -35,7 +39,7 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Home">
         <span class="brand-mark">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" fill="none" aria-hidden="true">
             <path d="M7 23L16 7L25 23M10.5 17.5H21.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
@@ -46,12 +50,22 @@
       <nav class="nav-links" aria-label="ניווט ראשי">
         <a href="#pages-section" class="nav-link" data-i18n="navPages">דפי GitHub Pages</a>
         <a href="#projects-section" class="nav-link" data-i18n="navProjects">פרויקטים</a>
+        <a href="#activity-section" class="nav-link" data-i18n="navActivity">פעילות ב-GitHub</a>
         <a href="#languages-section" class="nav-link" data-i18n="navStack">טכנולוגיות</a>
       </nav>
 
       <div class="nav-actions">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <span class="cmd-trigger-text" data-i18n="quickSearch">חיפוש מהיר</span>
+          <kbd class="kbd-hint" dir="ltr">Ctrl K</kbd>
+        </button>
+
         <button id="refresh-btn" class="icon-btn" type="button" title="רענון נתונים מ-GitHub" aria-label="רענון נתונים">
-          <svg class="icon-refresh" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-refresh" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12a9 9 0 1 1-2.64-6.36" />
             <polyline points="21 3 21 9 15 9" />
           </svg>
@@ -62,17 +76,17 @@
         </button>
 
         <button id="theme-toggle" class="icon-btn" type="button" title="החלף ערכת צבעים" aria-label="החלף ערכת צבעים">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
 
         <a id="nav-github-link" href="https://github.com/arieldaniely" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
           </svg>
           <span>GitHub</span>
@@ -84,7 +98,7 @@
   <main id="top">
     <!-- Hero Section -->
     <section class="hero container">
-      <div class="hero-card glass-panel spotlight-card">
+      <div class="hero-card glass-panel spotlight-card border-beam">
         <div class="hero-grid">
           <div class="hero-identity">
             <div class="avatar-shell">
@@ -94,8 +108,8 @@
                 src="https://github.com/arieldaniely.png"
                 alt="Ariel Daniely"
                 class="avatar-img"
-                width="136"
-                height="136"
+                width="142"
+                height="142"
               />
               <span class="status-dot" title="מחובר ל-GitHub"></span>
             </div>
@@ -109,7 +123,7 @@
           <div class="hero-content">
             <div class="hero-eyebrow">
               <span class="mono-handle" id="profile-handle">@arieldaniely</span>
-              <span class="divider-dot">•</span>
+              <span class="divider-dot" aria-hidden="true"></span>
               <span id="profile-location" class="meta-item">GitHub Open Source</span>
             </div>
 
@@ -121,30 +135,28 @@
               מפתח תוכנה וקוד פתוח — פרויקטים, כלים דיגיטליים ואתרים חיים המתעדכנים אוטומטית ישירות מ-GitHub.
             </p>
 
-            <div class="hero-meta-row" id="profile-meta-row">
-              <!-- Populated dynamically: blog, company, followers, member since -->
-            </div>
+            <div class="hero-meta-row" id="profile-meta-row"></div>
 
             <div class="hero-cta">
               <a href="#pages-section" class="btn btn-primary">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
                 <span data-i18n="ctaPages">דפי GitHub Pages חיים</span>
               </a>
               <a href="#projects-section" class="btn btn-secondary">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
-                <span data-i18n="ctaProjects">לכל הפרויקטים</span>
+                <span data-i18n="ctaProjects">לפרויקטים המובילים</span>
               </a>
-              <a id="hero-github-btn" href="https://github.com/arieldaniely" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                <span data-i18n="ctaProfile">פרופיל GitHub</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17L17 7M7 7h10v10" />
+              <a href="#activity-section" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                 </svg>
+                <span data-i18n="ctaActivity">פעילות ב-GitHub</span>
               </a>
             </div>
           </div>
@@ -153,83 +165,125 @@
         <!-- KPI Stats Strip -->
         <div class="stats-strip" id="stats-strip">
           <div class="stat-box">
-            <span class="stat-value" id="stat-pages">—</span>
-            <span class="stat-label" data-i18n="statPages">דפי GitHub Pages</span>
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <div>
+              <span class="stat-value" id="stat-pages">--</span>
+              <span class="stat-label" data-i18n="statPages">דפי GitHub Pages</span>
+            </div>
           </div>
+
           <div class="stat-box">
-            <span class="stat-value" id="stat-repos">—</span>
-            <span class="stat-label" data-i18n="statRepos">פרויקטים ציבוריים</span>
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+              </svg>
+            </div>
+            <div>
+              <span class="stat-value" id="stat-repos">--</span>
+              <span class="stat-label" data-i18n="statRepos">פרויקטים פעילים</span>
+            </div>
           </div>
+
           <div class="stat-box">
-            <span class="stat-value" id="stat-stars">—</span>
-            <span class="stat-label" data-i18n="statStars">כוכבים (Stars)</span>
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div>
+              <span class="stat-value" id="stat-stars">--</span>
+              <span class="stat-label" data-i18n="statStars">כוכבים (Stars)</span>
+            </div>
           </div>
+
           <div class="stat-box">
-            <span class="stat-value" id="stat-forks">—</span>
-            <span class="stat-label" data-i18n="statForks">פיצולים (Forks)</span>
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="18" r="3" />
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="18" cy="6" r="3" />
+                <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
+                <path d="M12 12v3" />
+              </svg>
+            </div>
+            <div>
+              <span class="stat-value" id="stat-forks">--</span>
+              <span class="stat-label" data-i18n="statForks">פיצולים (Forks)</span>
+            </div>
           </div>
+
           <div class="stat-box">
-            <span class="stat-value" id="stat-followers">—</span>
-            <span class="stat-label" data-i18n="statFollowers">עוקבים</span>
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <span class="stat-value" id="stat-followers">--</span>
+              <span class="stat-label" data-i18n="statFollowers">עוקבים</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Status / Error Banner (hidden by default) -->
+    <!-- Status / Notice Banner -->
     <div class="container">
       <div id="notice-banner" class="notice-banner hidden" role="status"></div>
     </div>
 
     <!-- GitHub Pages Showcase Section -->
-    <section id="pages-section" class="section container">
+    <section id="pages-section" class="section container reveal">
       <div class="section-header">
         <div>
-          <span class="section-tag" data-i18n="pagesTag">מתעדכן אוטומטית</span>
+          <span class="section-tag">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span data-i18n="pagesTag">מתעדכן אוטומטית</span>
+          </span>
           <h2 class="section-title">
             <span data-i18n="pagesTitle">דפי GitHub Pages פעילים</span>
             <span class="count-badge" id="pages-count-badge">0</span>
           </h2>
           <p class="section-subtitle" data-i18n="pagesSubtitle">
-            כל האתרים והאפליקציות שמתארחים ב-GitHub Pages תחת הפרופיל — מזוהים אוטומטית עם תצוגה מקדימה חיה.
+            כל האתרים והאפליקציות שמתארחים ב-GitHub Pages תחת הפרופיל — מדורגים לפי פופולריות ופעילות, עם תצוגה מקדימה חיה.
           </p>
         </div>
       </div>
 
       <div id="pages-grid" class="pages-grid">
-        <!-- Skeleton loaders -->
         <div class="skeleton-card page-skeleton"></div>
         <div class="skeleton-card page-skeleton"></div>
         <div class="skeleton-card page-skeleton"></div>
       </div>
     </section>
 
-    <!-- Languages & Stack Overview Section -->
-    <section id="languages-section" class="section container">
-      <div class="glass-panel stack-panel">
-        <div class="stack-header">
-          <div>
-            <span class="section-tag" data-i18n="stackTag">התפלגות קוד</span>
-            <h2 class="section-title-sm" data-i18n="stackTitle">שפות תכנות בפרויקטים</h2>
-          </div>
-          <p class="stack-hint" data-i18n="stackHint">לחץ על שפה כדי לסנן את הפרויקטים למטה</p>
-        </div>
-        <div class="lang-bar" id="lang-bar" aria-label="התפלגות שפות"></div>
-        <div class="lang-legend" id="lang-legend"></div>
-      </div>
-    </section>
-
-    <!-- All Projects Explorer Section -->
-    <section id="projects-section" class="section container">
+    <!-- Projects Explorer Section -->
+    <section id="projects-section" class="section container reveal">
       <div class="section-header">
         <div>
-          <span class="section-tag" data-i18n="projectsTag">קוד פתוח</span>
+          <span class="section-tag">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span data-i18n="projectsTag">דירוג חכם לפי חשיבות ופעילות</span>
+          </span>
           <h2 class="section-title">
-            <span data-i18n="projectsTitle">כל הפרויקטים</span>
+            <span data-i18n="projectsTitle">פרויקטים נבחרים ומובילים</span>
             <span class="count-badge" id="projects-count-badge">0</span>
           </h2>
           <p class="section-subtitle" data-i18n="projectsSubtitle">
-            חיפוש, סינון לפי שפת תכנות ומיון חי של כל המאגרים הציבוריים.
+            מדורג אוטומטית לפי רמת פעילות אחרונה, פופולריות ורלוונטיות — עם חיפוש וסינון בזמן אמת.
           </p>
         </div>
       </div>
@@ -237,7 +291,7 @@
       <!-- Controls Toolbar -->
       <div class="controls-bar glass-panel">
         <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <path d="M21 21l-4.35-4.35" />
           </svg>
@@ -249,27 +303,63 @@
             data-i18n-placeholder="searchPlaceholder"
             autocomplete="off"
           />
+          <button id="search-clear-btn" class="search-clear-btn hidden" type="button" aria-label="נקה חיפוש">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </div>
 
         <div class="controls-right">
-          <label class="select-wrap">
-            <span class="sr-only" data-i18n="sortLabel">מיון לפי</span>
-            <select id="sort-select" class="control-select">
-              <option value="updated" data-i18n="sortUpdated">עודכנו לאחרונה</option>
-              <option value="stars" data-i18n="sortStars">הכי הרבה כוכבים</option>
-              <option value="forks" data-i18n="sortForks">הכי הרבה פיצולים</option>
-              <option value="name" data-i18n="sortName">שם (A-Z)</option>
-            </select>
+          <!-- Custom Glassmorphic Sort Dropdown -->
+          <div class="custom-select" id="sort-dropdown" data-value="relevance">
+            <button type="button" class="custom-select-trigger" id="sort-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <svg class="select-lead-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="6" y1="12" x2="18" y2="12" />
+                <line x1="10" y1="18" x2="14" y2="18" />
+              </svg>
+              <span id="sort-current-label" data-i18n="sortRelevance">חשיבות ופעילות (מומלץ)</span>
+              <svg class="select-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="custom-select-menu glass-panel hidden" id="sort-menu" role="listbox">
+              <button type="button" class="custom-select-option active" role="option" aria-selected="true" data-value="relevance">
+                <span data-i18n="sortRelevance">חשיבות ופעילות (מומלץ)</span>
+                <svg class="option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              </button>
+              <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="stars">
+                <span data-i18n="sortStars">הכי הרבה כוכבים</span>
+                <svg class="option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              </button>
+              <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="updated">
+                <span data-i18n="sortUpdated">עודכנו לאחרונה</span>
+                <svg class="option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              </button>
+              <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="forks">
+                <span data-i18n="sortForks">הכי הרבה פיצולים</span>
+                <svg class="option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              </button>
+              <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="name">
+                <span data-i18n="sortName">שם (A-Z)</span>
+                <svg class="option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Animated Pill Switches -->
+          <label class="custom-switch-chip">
+            <input type="checkbox" id="filter-pages-only" class="sr-only" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-text" data-i18n="onlyPages">רק עם Pages</span>
           </label>
 
-          <label class="toggle-chip">
-            <input type="checkbox" id="filter-pages-only" />
-            <span data-i18n="onlyPages">רק עם Pages</span>
-          </label>
-
-          <label class="toggle-chip">
-            <input type="checkbox" id="filter-include-forks" checked />
-            <span data-i18n="includeForks">כולל Forks</span>
+          <label class="custom-switch-chip">
+            <input type="checkbox" id="filter-include-forks" class="sr-only" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-text" data-i18n="includeForks">כולל Forks</span>
           </label>
         </div>
       </div>
@@ -287,14 +377,168 @@
         <div class="skeleton-card project-skeleton"></div>
       </div>
 
+      <!-- Show More Button -->
+      <div id="load-more-wrap" class="load-more-wrap hidden">
+        <button id="load-more-btn" class="btn btn-secondary" type="button"></button>
+      </div>
+
+      <!-- Empty State -->
       <div id="empty-state" class="empty-state hidden">
-        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <div class="empty-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+        </div>
         <h3 data-i18n="emptyTitle">לא נמצאו פרויקטים תואמים</h3>
         <p data-i18n="emptySubtitle">נסה לשנות את מילות החיפוש או לאפס את הסינון.</p>
         <button id="reset-filters-btn" class="btn btn-secondary" type="button" data-i18n="resetFilters">איפוס סינון</button>
       </div>
     </section>
+
+    <!-- GitHub Activity Section (https://github.com/arieldaniely#פעילות-בgithub) -->
+    <section id="activity-section" class="section container reveal">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span data-i18n="activityTag">סטטיסטיקות ופעילות חיה</span>
+          </span>
+          <h2 class="section-title">
+            <span data-i18n="activityTitle">פעילות ב-GitHub</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="activitySubtitle">
+            תרומות, קומיטים אחרונים וגרף הפעילות הישיר מפרופיל ה-GitHub.
+          </p>
+        </div>
+
+        <a
+          id="activity-github-anchor"
+          href="https://github.com/arieldaniely#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+        >
+          <span data-i18n="viewOnGithub">צפה ב-GitHub</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bento Grid for GitHub Activity -->
+      <div class="activity-bento">
+        <!-- Contribution Heatmap + Profile README Activity Cards -->
+        <div class="activity-main-col">
+          <div class="glass-panel activity-card spotlight-card">
+            <div class="activity-card-head">
+              <div class="activity-card-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <h3 data-i18n="contribTitle">מפת תרומות שנתית</h3>
+              </div>
+              <span class="activity-total-pill" id="contrib-total-pill"></span>
+            </div>
+
+            <div id="contribution-graph-container" class="contrib-container">
+              <div class="skeleton-card" style="height: 132px;"></div>
+            </div>
+          </div>
+
+          <!-- Auto-embedded widgets from github.com/arieldaniely#פעילות-בgithub -->
+          <div id="readme-activity-card" class="glass-panel activity-card spotlight-card">
+            <div class="activity-card-head">
+              <div class="activity-card-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <h3 data-i18n="readmeStatsTitle">כרטיסי פעילות וסטטיסטיקה</h3>
+              </div>
+              <span class="mono-badge" dir="ltr">README #פעילות-בgithub</span>
+            </div>
+            <div id="readme-activity-widgets" class="readme-widgets-grid">
+              <div class="skeleton-card" style="height: 170px;"></div>
+              <div class="skeleton-card" style="height: 170px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Recent Events Timeline -->
+        <div class="glass-panel activity-card activity-feed-card spotlight-card">
+          <div class="activity-card-head">
+            <div class="activity-card-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <line x1="1.05" y1="12" x2="7" y2="12" />
+                <line x1="17.01" y1="12" x2="22.96" y2="12" />
+              </svg>
+              <h3 data-i18n="recentEventsTitle">פעילות אחרונה</h3>
+            </div>
+            <span class="live-indicator">LIVE</span>
+          </div>
+          <div id="activity-feed" class="activity-feed">
+            <div class="skeleton-card" style="height: 58px;"></div>
+            <div class="skeleton-card" style="height: 58px;"></div>
+            <div class="skeleton-card" style="height: 58px;"></div>
+            <div class="skeleton-card" style="height: 58px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Stack Overview Section -->
+    <section id="languages-section" class="section container reveal">
+      <div class="glass-panel stack-panel spotlight-card">
+        <div class="stack-header">
+          <div>
+            <span class="section-tag">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span data-i18n="stackTag">התפלגות קוד</span>
+            </span>
+            <h2 class="section-title-sm" data-i18n="stackTitle">שפות תכנות בפרויקטים</h2>
+          </div>
+          <p class="stack-hint" data-i18n="stackHint">לחץ על שפה כדי לסנן את הפרויקטים</p>
+        </div>
+        <div class="lang-bar" id="lang-bar" aria-label="התפלגות שפות"></div>
+        <div class="lang-legend" id="lang-legend"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="cmd-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="חיפוש מהיר">
+    <div class="modal-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-window glass-panel">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="חפש פרויקט, דף GitHub Pages או פעולה..."
+          data-i18n-placeholder="cmdPlaceholder"
+          autocomplete="off"
+        />
+        <kbd class="kbd-hint" dir="ltr">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
 
   <!-- Live Preview Modal -->
   <div id="preview-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -318,7 +562,7 @@
             </svg>
           </a>
           <button id="modal-close" class="icon-btn" type="button" aria-label="סגור תצוגה מקדימה">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -335,21 +579,38 @@
     </div>
   </div>
 
+  <!-- Custom Floating Glass Tooltip -->
+  <div id="custom-tooltip" class="custom-tooltip hidden" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Floating Scroll-To-Top Button -->
+  <button id="scroll-top-btn" class="scroll-top-btn hidden" type="button" aria-label="חזרה למעלה">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="footer-brand" id="footer-name">Ariel Daniely</span>
-        <span class="footer-sep">•</span>
+        <span class="footer-sep" aria-hidden="true"></span>
         <span id="last-updated-text" class="footer-meta" data-i18n="autoSyncFooter">מתעדכן אוטומטית מ-GitHub API</span>
       </div>
       <div class="footer-right">
         <a id="footer-github-link" href="https://github.com/arieldaniely" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-        <a href="#top" class="footer-link" data-i18n="backToTop">חזרה למעלה ↑</a>
+        <a id="footer-activity-link" href="https://github.com/arieldaniely#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="navActivity">פעילות ב-GitHub</a>
+        <a href="#top" class="footer-link footer-top-link">
+          <span data-i18n="backToTop">חזרה למעלה</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
 
+  <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,8 +1,13 @@
 name: Auto-Sync GitHub Portfolio Data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-data.yml'
+      - 'config.js'
   schedule:
-    # Runs automatically every 6 hours to keep the fallback snapshot fresh
+    # Runs automatically every 6 hours to keep social previews, contributions & snapshot fresh
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
@@ -16,7 +21,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch GitHub profile and repositories
+      - name: Fetch GitHub profile, repos, social previews & contribution calendar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
@@ -33,6 +38,7 @@ jobs:
                 ...(process.env.GH_TOKEN ? { "Authorization": `Bearer ${process.env.GH_TOKEN}` } : {})
               };
 
+              // 1. REST: Profile, all public repos, and recent public events
               const profileRes = await fetch(`https://api.github.com/users/${user}`, { headers });
               if (!profileRes.ok) throw new Error(`Profile fetch failed: ${profileRes.status}`);
               const profile = await profileRes.json();
@@ -48,6 +54,95 @@ jobs:
                 if (!Array.isArray(batch) || batch.length === 0) break;
                 repos.push(...batch);
                 if (batch.length < 100) break;
+              }
+
+              let events = [];
+              try {
+                const evRes = await fetch(`https://api.github.com/users/${user}/events/public?per_page=100`, { headers });
+                if (evRes.ok) {
+                  const rawEvents = await evRes.json();
+                  if (Array.isArray(rawEvents)) {
+                    events = rawEvents.slice(0, 40).map((e) => ({
+                      id: e.id,
+                      type: e.type,
+                      created_at: e.created_at,
+                      repo: e.repo,
+                      payload: e.type === "PushEvent"
+                        ? { commits: (e.payload?.commits || []).slice(0, 2).map((c) => ({ message: c.message })) }
+                        : e.type === "PullRequestEvent"
+                          ? { pull_request: { title: e.payload?.pull_request?.title } }
+                          : e.type === "ReleaseEvent"
+                            ? { release: { tag_name: e.payload?.release?.tag_name } }
+                            : {}
+                    }));
+                  }
+                }
+              } catch (e) {
+                console.warn("Events fetch skipped:", e.message);
+              }
+
+              // 2. GraphQL: Custom Social Preview images, Pinned items & Contribution Calendar
+              const gqlMetaByRepo = new Map();
+              const pinnedSet = new Set();
+              let contributionCalendar = null;
+
+              if (process.env.GH_TOKEN) {
+                try {
+                  const query = `
+                    query($login: String!) {
+                      user(login: $login) {
+                        pinnedItems(first: 6, types: REPOSITORY) {
+                          nodes {
+                            ... on Repository { name }
+                          }
+                        }
+                        contributionsCollection {
+                          contributionCalendar {
+                            totalContributions
+                            weeks {
+                              contributionDays {
+                                date
+                                contributionCount
+                              }
+                            }
+                          }
+                        }
+                        repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: { field: PUSHED_AT, direction: DESC }) {
+                          nodes {
+                            name
+                            usesCustomOpenGraphImage
+                            openGraphImageUrl
+                          }
+                        }
+                      }
+                    }
+                  `;
+                  const gqlRes = await fetch("https://api.github.com/graphql", {
+                    method: "POST",
+                    headers: { ...headers, "Content-Type": "application/json" },
+                    body: JSON.stringify({ query, variables: { login: user } })
+                  });
+                  if (gqlRes.ok) {
+                    const gqlData = await gqlRes.json();
+                    const u = gqlData?.data?.user;
+                    if (u) {
+                      for (const p of (u.pinnedItems?.nodes || [])) {
+                        if (p?.name) pinnedSet.add(p.name.toLowerCase());
+                      }
+                      contributionCalendar = u.contributionsCollection?.contributionCalendar || null;
+                      for (const r of (u.repositories?.nodes || [])) {
+                        if (r?.name) {
+                          gqlMetaByRepo.set(r.name.toLowerCase(), {
+                            usesCustomOpenGraphImage: Boolean(r.usesCustomOpenGraphImage),
+                            openGraphImageUrl: r.openGraphImageUrl || null
+                          });
+                        }
+                      }
+                    }
+                  }
+                } catch (e) {
+                  console.warn("GraphQL enrichment skipped:", e.message);
+                }
               }
 
               const snapshot = {
@@ -66,22 +161,31 @@ jobs:
                   public_repos: profile.public_repos,
                   created_at: profile.created_at
                 },
-                repos: repos.map((r) => ({
-                  id: r.id,
-                  name: r.name,
-                  html_url: r.html_url,
-                  description: r.description,
-                  homepage: r.homepage,
-                  has_pages: r.has_pages,
-                  language: r.language,
-                  stargazers_count: r.stargazers_count,
-                  forks_count: r.forks_count,
-                  fork: r.fork,
-                  archived: r.archived,
-                  topics: r.topics || [],
-                  updated_at: r.updated_at,
-                  pushed_at: r.pushed_at
-                }))
+                contributionCalendar,
+                events,
+                repos: repos.map((r) => {
+                  const gqlMeta = gqlMetaByRepo.get(r.name.toLowerCase()) || {};
+                  return {
+                    id: r.id,
+                    name: r.name,
+                    html_url: r.html_url,
+                    description: r.description,
+                    homepage: r.homepage,
+                    has_pages: r.has_pages,
+                    language: r.language,
+                    stargazers_count: r.stargazers_count,
+                    forks_count: r.forks_count,
+                    size: r.size,
+                    fork: r.fork,
+                    archived: r.archived,
+                    topics: r.topics || [],
+                    updated_at: r.updated_at,
+                    pushed_at: r.pushed_at,
+                    isPinned: pinnedSet.has(r.name.toLowerCase()),
+                    usesCustomOpenGraphImage: Boolean(gqlMeta.usesCustomOpenGraphImage),
+                    openGraphImageUrl: gqlMeta.usesCustomOpenGraphImage ? gqlMeta.openGraphImageUrl : null
+                  };
+                })
               };
 
               fs.mkdirSync(path.join(process.cwd(), "data"), { recursive: true });
@@ -89,7 +193,7 @@ jobs:
                 path.join(process.cwd(), "data", "github-snapshot.json"),
                 JSON.stringify(snapshot, null, 2) + "\n"
               );
-              console.log(`Synced ${repos.length} repositories for ${user}.`);
+              console.log(`Synced ${repos.length} repositories and activity data for ${user}.`);
             }
 
             run().catch((err) => {
