@@ -161,6 +161,14 @@
       contribLess: 'פחות',
       contribMore: 'יותר',
       readmeStatsTitle: 'כרטיסי פעילות וסטטיסטיקה',
+      ghStatsCardTitle: 'סטטיסטיקות GitHub',
+      ghStatStars: 'כוכבים שנצברו',
+      ghStatCommits: 'קומיטים (בשנה האחרונה)',
+      ghStatPrs: 'בקשות משיכה (PRs)',
+      ghStatIssues: 'תקלות ודיונים (Issues)',
+      ghStatContribs: 'תרומות למאגרים (בשנה האחרונה)',
+      ghStatsRankLabel: 'דירוג GitHub',
+      ghStatsFootnote: 'כולל מאגרים ציבוריים ופרטיים הזמינים להרשאה.',
       recentEventsTitle: 'פעילות אחרונה',
       noRecentEvents: 'אין אירועים ציבוריים זמינים כרגע.',
       pushedCommits: 'דחף קומיטים ל-',
@@ -246,6 +254,14 @@
       contribLess: 'Less',
       contribMore: 'More',
       readmeStatsTitle: 'Activity & Statistics Cards',
+      ghStatsCardTitle: 'GitHub Stats',
+      ghStatStars: 'Total Stars Earned',
+      ghStatCommits: 'Total Commits (last year)',
+      ghStatPrs: 'Total PRs',
+      ghStatIssues: 'Total Issues',
+      ghStatContribs: 'Contributed to (last year)',
+      ghStatsRankLabel: 'GitHub Rank',
+      ghStatsFootnote: 'Includes public & authorized private repositories.',
       recentEventsTitle: 'Recent Activity',
       noRecentEvents: 'No public activity events available right now.',
       pushedCommits: 'Pushed commits to',
@@ -295,6 +311,7 @@
     events: [],
     contributionCalendar: null,
     readmeActivityImages: [],
+    profileStats: null,
     activityByRepo: new Map(),
     source: 'loading',
     syncedAt: null,
@@ -698,6 +715,129 @@
     }
   }
 
+  async function fetchContributionCalendar(username) {
+    try {
+      const res = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.contributions) || data.contributions.length === 0) return null;
+
+      const weeks = [];
+      let currentWeek = [];
+      for (const item of data.contributions) {
+        currentWeek.push({
+          date: item.date,
+          contributionCount: Number(item.count) || 0,
+          level: typeof item.level === 'number' ? item.level : undefined,
+        });
+        if (currentWeek.length === 7) {
+          weeks.push({ contributionDays: currentWeek });
+          currentWeek = [];
+        }
+      }
+      if (currentWeek.length > 0) {
+        weeks.push({ contributionDays: currentWeek });
+      }
+
+      const total =
+        (data.total && typeof data.total.lastYear === 'number' && data.total.lastYear) ||
+        data.contributions.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
+
+      return { totalContributions: total, weeks };
+    } catch {
+      return null;
+    }
+  }
+
+  async function fetchProfileStatsFromSvg(username) {
+    const urls = [
+      `https://raw.githubusercontent.com/${encodeURIComponent(username)}/${encodeURIComponent(username)}/main/profile/stats-light.svg`,
+      `https://raw.githubusercontent.com/${encodeURIComponent(username)}/${encodeURIComponent(username)}/main/profile/stats-dark.svg`,
+    ];
+
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const text = await res.text();
+        const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+        const svg = doc.querySelector('svg');
+        if (!svg || doc.querySelector('parsererror')) continue;
+
+        const pick = (testId) => {
+          const el = svg.querySelector(`[data-testid="${testId}"]`);
+          return el ? el.textContent.trim() : null;
+        };
+
+        let rank = pick('level-rank-icon');
+        let stars = pick('stars');
+        let commits = pick('commits');
+        let prs = pick('prs');
+        let issues = pick('issues');
+        let contribs = pick('contribs');
+
+        // Fallback to <title> and <desc> if any data-testid is missing
+        const titleText = svg.querySelector('title')?.textContent || '';
+        const descText = svg.querySelector('desc')?.textContent || '';
+        if (!rank) {
+          const m = titleText.match(/Rank:\s*([A-Z][+-]?)/i);
+          if (m) rank = m[1];
+        }
+        if (!stars) {
+          const m = descText.match(/Stars[^:]*:\s*([\d.,kKmM]+)/i);
+          if (m) stars = m[1];
+        }
+        if (!commits) {
+          const m = descText.match(/Commits[^:]*:\s*([\d.,kKmM]+)/i);
+          if (m) commits = m[1];
+        }
+        if (!prs) {
+          const m = descText.match(/PRs[^:]*:\s*([\d.,kKmM]+)/i);
+          if (m) prs = m[1];
+        }
+        if (!issues) {
+          const m = descText.match(/Issues[^:]*:\s*([\d.,kKmM]+)/i);
+          if (m) issues = m[1];
+        }
+        if (!contribs) {
+          const m = descText.match(/Contributed to[^:]*:\s*([\d.,kKmM]+)/i);
+          if (m) contribs = m[1];
+        }
+
+        // Extract exact rank ring progress from SVG keyframes
+        let rankProgress = 0.56;
+        const styleText = svg.querySelector('style')?.textContent || '';
+        const animMatch = styleText.match(
+          /from\s*\{\s*stroke-dashoffset:\s*([\d.]+)[^}]*\}\s*to\s*\{\s*stroke-dashoffset:\s*([\d.]+)/i
+        );
+        if (animMatch) {
+          const fromVal = parseFloat(animMatch[1]);
+          const toVal = parseFloat(animMatch[2]);
+          if (fromVal > 0 && Number.isFinite(toVal)) {
+            rankProgress = Math.max(0.08, Math.min(0.96, 1 - toVal / fromVal));
+          }
+        }
+
+        if (stars || commits || prs || issues || contribs || rank) {
+          return {
+            rank: rank || 'A',
+            rankProgress,
+            stars: stars || '0',
+            commits: commits || '0',
+            prs: prs || '0',
+            issues: issues || '0',
+            contribs: contribs || '0',
+          };
+        }
+      } catch {
+        // Ignore and try next variant
+      }
+    }
+    return null;
+  }
+
   async function fetchProfileReadmeActivityImages(username) {
     const branches = ['main', 'master'];
     let markdown = '';
@@ -823,6 +963,9 @@
     state.events = payload.events || [];
     state.contributionCalendar = payload.contributionCalendar || state.contributionCalendar;
     state.readmeActivityImages = payload.readmeActivityImages || state.readmeActivityImages;
+    if (payload.profileStats) {
+      state.profileStats = payload.profileStats;
+    }
     state.syncedAt = payload.fetchedAt || new Date().toISOString();
     state.source = source;
     state.activityByRepo = buildActivityMap(state.events);
@@ -840,7 +983,7 @@
     if (cached && !forceRefresh) {
       applyPayloadToState(cached, 'cache');
       renderAll();
-      if (isCacheFresh) {
+      if (isCacheFresh && cached.contributionCalendar && cached.profileStats) {
         dom.refreshBtn.classList.remove('spinning');
         return;
       }
@@ -853,13 +996,15 @@
     }
 
     try {
-      const [profileRes, liveRepos, events, readmeImages, snapshot] = await Promise.all([
+      const [profileRes, liveRepos, events, readmeImages, liveCalendar, profileStats, snapshot] = await Promise.all([
         fetch(`https://api.github.com/users/${encodeURIComponent(USERNAME)}`, {
           headers: { Accept: 'application/vnd.github+json' },
         }),
         fetchAllReposFromGitHub(USERNAME),
         fetchRecentEvents(USERNAME),
         fetchProfileReadmeActivityImages(USERNAME),
+        fetchContributionCalendar(USERNAME),
+        fetchProfileStatsFromSvg(USERNAME),
         snapshotPromise,
       ]);
 
@@ -876,8 +1021,10 @@
         profile,
         repos: enrichedRepos,
         events,
-        contributionCalendar: (snapshot && snapshot.contributionCalendar) || null,
+        contributionCalendar:
+          (snapshot && snapshot.contributionCalendar) || liveCalendar || state.contributionCalendar || null,
         readmeActivityImages: readmeImages,
+        profileStats: profileStats || state.profileStats || null,
         fetchedAt: new Date().toISOString(),
       };
 
@@ -1305,9 +1452,21 @@
       for (const week of cal.weeks) {
         for (const day of week.contributionDays || []) {
           const count = day.contributionCount || 0;
-          const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 10 ? 3 : 4;
+          const level =
+            typeof day.level === 'number'
+              ? Math.max(0, Math.min(4, day.level))
+              : count === 0
+                ? 0
+                : count <= 2
+                  ? 1
+                  : count <= 5
+                    ? 2
+                    : count <= 10
+                      ? 3
+                      : 4;
+          const tip = `${escapeHtml(day.date)}: ${count}`;
           cells.push(
-            `<div class="contrib-cell" data-level="${level}" data-tooltip="${escapeHtml(day.date)}: ${count}"></div>`
+            `<div class="contrib-cell" data-level="${level}" data-tooltip="${tip}" title="${tip}"></div>`
           );
         }
       }
@@ -1330,10 +1489,11 @@
     // Fallback: Live SVG contribution chart from ghchart (color-matched & blended via CSS)
     dom.contribTotalPill.textContent = `@${USERNAME}`;
     const chartUrl = `https://ghchart.rshah.org/0284c7/${encodeURIComponent(USERNAME)}`;
+    const profileHref = `https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github`;
     dom.contribContainer.innerHTML = `
       <div class="contrib-chart-wrap">
-        <a href="https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer">
-          <img src="${chartUrl}" alt="GitHub Contribution Chart for ${escapeHtml(USERNAME)}" class="contrib-chart-img" loading="lazy" />
+        <a href="${profileHref}" target="_blank" rel="noopener noreferrer">
+          <img src="${chartUrl}" alt="GitHub Contribution Chart for ${escapeHtml(USERNAME)}" class="contrib-chart-img" loading="eager" onerror="this.parentElement.innerHTML='<span style=&quot;color:var(--text-secondary);font-size:0.86rem;&quot;>github.com/${escapeHtml(USERNAME)}</span>'" />
         </a>
       </div>
     `;
@@ -1356,17 +1516,72 @@
       return true;
     });
 
-    const primaryCardHtml = `
+    let primaryCardHtml;
+    if (state.profileStats) {
+      const s = state.profileStats;
+      const circumference = 2 * Math.PI * 42; // 263.89378...
+      const progress = typeof s.rankProgress === 'number' ? s.rankProgress : 0.56;
+      const dashoffset = (circumference * (1 - progress)).toFixed(2);
+      const rows = [
+        { iconName: 'star', label: t('ghStatStars'), value: s.stars },
+        { iconName: 'gitCommit', label: t('ghStatCommits'), value: s.commits },
+        { iconName: 'gitPR', label: t('ghStatPrs'), value: s.prs },
+        { iconName: 'alertCircle', label: t('ghStatIssues'), value: s.issues },
+        { iconName: 'folderGit', label: t('ghStatContribs'), value: s.contribs },
+      ];
+
+      primaryCardHtml = `
+      <a href="${activityHref}" target="_blank" rel="noopener noreferrer" class="readme-stats-card" aria-label="${escapeHtml(t('ghStatsCardTitle'))} — ${escapeHtml(USERNAME)}">
+        <div class="readme-stats-main">
+          <div class="readme-stats-header">
+            <span class="readme-stats-title">${escapeHtml(t('ghStatsCardTitle'))}</span>
+            <span class="readme-stats-handle" dir="ltr">@${escapeHtml(USERNAME)}</span>
+          </div>
+          <ul class="readme-stats-list">
+            ${rows
+              .map(
+                (row) => `
+              <li class="readme-stat-row">
+                <span class="readme-stat-icon">${icon(row.iconName, 14)}</span>
+                <span class="readme-stat-label">${escapeHtml(row.label)}</span>
+                <span class="readme-stat-value" dir="ltr">${escapeHtml(row.value)}</span>
+              </li>`
+              )
+              .join('')}
+          </ul>
+          <p class="readme-stats-footnote">${escapeHtml(t('ghStatsFootnote'))}</p>
+        </div>
+        <div class="readme-stats-rank">
+          <div class="rank-ring-wrap">
+            <svg class="rank-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="rank-ring-track" cx="50" cy="50" r="42" />
+              <circle
+                class="rank-ring-progress"
+                cx="50"
+                cy="50"
+                r="42"
+                style="stroke-dasharray: ${circumference.toFixed(2)}; stroke-dashoffset: ${dashoffset};"
+              />
+            </svg>
+            <span class="rank-ring-grade" dir="ltr">${escapeHtml(s.rank)}</span>
+          </div>
+          <span class="rank-ring-caption">${escapeHtml(t('ghStatsRankLabel'))}</span>
+        </div>
+      </a>
+    `;
+    } else {
+      primaryCardHtml = `
       <a href="${activityHref}" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
         <img
           src="${primaryStatsUrl}"
           alt="GitHub Stats — ${escapeHtml(USERNAME)}"
           class="${isDark ? '' : 'adapt-light-svg'}"
-          loading="lazy"
+          loading="eager"
           onerror="if(this.src!=='${statsLightUrl}'){this.src='${statsLightUrl}';this.classList.add('adapt-light-svg');}"
         />
       </a>
     `;
+    }
 
     const extraCardsHtml = extraImgs
       .map(
