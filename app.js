@@ -39,10 +39,12 @@
   const REPO_COVER_FALLBACKS = new Set(
     (Array.isArray(CFG.repoCoverFallbacks) ? CFG.repoCoverFallbacks : []).map((name) => name.toLowerCase())
   );
-  const PROJECT_LANDING_PAGES = new Map(
-    USERNAME.toLowerCase() === DEFAULT_USERNAME.toLowerCase()
-      ? Object.entries(CFG.projectLandingPages || {}).map(([name, landing]) => [name.toLowerCase(), landing])
-      : []
+  const landingPageEntries = USERNAME.toLowerCase() === DEFAULT_USERNAME.toLowerCase()
+    ? Object.entries(CFG.projectLandingPages || {})
+    : [];
+  const PROJECT_LANDING_PAGES = new Map(landingPageEntries.map(([name, landing]) => [name.toLowerCase(), landing]));
+  const LANDING_PROJECT_NAMES = new Map(
+    landingPageEntries.map(([name, landing]) => [landing.repo.toLowerCase(), name])
   );
 
   // =========================================================================
@@ -192,6 +194,7 @@
       emptySubtitle: 'נסה לשנות את מילות החיפוש או לאפס את הסינון.',
       resetFilters: 'איפוס סינון',
       openSite: 'פתח אתר',
+      landingPage: 'דף נחיתה',
       preview: 'תצוגה מקדימה',
       sourceCode: 'קוד מקור',
       liveBadge: 'GitHub Pages',
@@ -285,6 +288,7 @@
       emptySubtitle: 'Try adjusting your search query or resetting filters.',
       resetFilters: 'Reset Filters',
       openSite: 'Open Site',
+      landingPage: 'Landing page',
       preview: 'Preview',
       sourceCode: 'Source',
       liveBadge: 'GitHub Pages',
@@ -638,6 +642,10 @@
 
   function formatDisplayUrl(url) {
     return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  }
+
+  function getPageLabel(name, url) {
+    return PROJECT_LANDING_PAGES.has(name.toLowerCase()) ? t('landingPage') : formatDisplayUrl(url);
   }
 
   function getMonogram(name) {
@@ -1074,13 +1082,7 @@
   // =========================================================================
 
   function getVisibleRepos() {
-    const repos = state.repos.filter((repo) => !isBlacklisted(repo));
-    const landingRepos = new Set();
-    for (const repo of repos) {
-      const landing = PROJECT_LANDING_PAGES.get(repo.name.toLowerCase());
-      if (landing) landingRepos.add(landing.repo.toLowerCase());
-    }
-    return repos.filter((repo) => !landingRepos.has(repo.name.toLowerCase()));
+    return state.repos.filter((repo) => !isBlacklisted(repo) && !LANDING_PROJECT_NAMES.has(repo.name.toLowerCase()));
   }
 
   function updateSyncLabels() {
@@ -1192,7 +1194,7 @@
     dom.pagesGrid.innerHTML = pagesRepos
       .map((repo, idx) => {
         const pageUrl = getGitHubPageUrl(repo);
-        const displayUrl = formatDisplayUrl(pageUrl);
+        const pageLabel = getPageLabel(repo.name, pageUrl);
         const gradient = BANNER_GRADIENTS[hashString(repo.name) % BANNER_GRADIENTS.length];
         const monogram = getMonogram(repo.name);
         const media = getRepoVisualMedia(repo);
@@ -1212,7 +1214,7 @@
           <article class="page-card spotlight-card tilt-card${featuredClass}" style="animation-delay: ${Math.min(idx * 65, 420)}ms">
             <div class="browser-chrome">
               <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="chrome-url" title="${escapeHtml(pageUrl)}">${escapeHtml(displayUrl)}</div>
+              <div class="chrome-url" title="${escapeHtml(PROJECT_LANDING_PAGES.has(repo.name.toLowerCase()) ? pageLabel : pageUrl)}" dir="auto">${escapeHtml(pageLabel)}</div>
               <span class="live-indicator">LIVE</span>
             </div>
 
@@ -1637,7 +1639,10 @@
     dom.activityFeed.innerHTML = events
       .map((ev) => {
         const repoFull = ev.repo.name;
-        const repoShort = repoFull.split('/')[1] || repoFull;
+        const [owner, name] = repoFull.split('/');
+        const repoShort = owner.toLowerCase() === USERNAME.toLowerCase()
+          ? LANDING_PROJECT_NAMES.get(name?.toLowerCase()) || name || repoFull
+          : name || repoFull;
         const repoUrl = `https://github.com/${repoFull}`;
         const time = formatRelativeTime(ev.created_at);
 
@@ -1808,7 +1813,7 @@
         appendTermLine(`<span class="term-dim">No live pages detected.</span>`);
       } else {
         pages.slice(0, 8).forEach((p) => {
-          appendTermLine(`<span class="term-val">${escapeHtml(p.name)}</span> <span class="term-dim">-> ${escapeHtml(formatDisplayUrl(getGitHubPageUrl(p)))}</span>`);
+          appendTermLine(`<span class="term-val">${escapeHtml(p.name)}</span> <span class="term-dim">-> ${escapeHtml(getPageLabel(p.name, getGitHubPageUrl(p)))}</span>`);
         });
       }
     } else if (cmd === 'top') {
@@ -1950,7 +1955,7 @@
       if (pageUrl) {
         items.push({
           title: repo.name,
-          sub: formatDisplayUrl(pageUrl),
+          sub: getPageLabel(repo.name, pageUrl),
           badge: t('cmdLivePage'),
           icon: 'globe',
           action: () => window.open(pageUrl, '_blank', 'noopener,noreferrer'),
@@ -1999,7 +2004,7 @@
 
   function openPreviewModal(name, url) {
     dom.modalTitle.textContent = name;
-    dom.modalUrlLink.textContent = formatDisplayUrl(url);
+    dom.modalUrlLink.textContent = getPageLabel(name, url);
     dom.modalUrlLink.href = url;
     dom.modalOpenExternal.href = url;
     dom.iframeLoader.classList.remove('loaded');
