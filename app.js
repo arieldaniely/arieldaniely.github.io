@@ -36,6 +36,9 @@
   const REPO_IMAGE_OVERRIDES = Object.fromEntries(
     Object.entries(CFG.repoImages || {}).map(([k, v]) => [k.toLowerCase().trim(), v])
   );
+  const REPO_COVER_FALLBACKS = new Set(
+    (Array.isArray(CFG.repoCoverFallbacks) ? CFG.repoCoverFallbacks : []).map((name) => name.toLowerCase())
+  );
 
   // =========================================================================
   // Crisp Vector SVG Icon Library (Zero Emojis)
@@ -477,6 +480,9 @@
     if (repo.usesCustomOpenGraphImage && repo.openGraphImageUrl) {
       return { url: repo.openGraphImageUrl, kind: 'cover' };
     }
+    if (USERNAME.toLowerCase() === DEFAULT_USERNAME.toLowerCase() && REPO_COVER_FALLBACKS.has(lower)) {
+      return { url: `./assets/covers/${encodeURIComponent(lower)}.jpg`, kind: 'cover' };
+    }
     if (repo.repoIconUrl) {
       return { url: repo.repoIconUrl, kind: 'avatar' };
     }
@@ -900,13 +906,15 @@
 
   async function fetchSnapshot() {
     if (USERNAME.toLowerCase() !== DEFAULT_USERNAME.toLowerCase()) return null;
-    try {
-      const res = await fetch(SNAPSHOT_URL, { cache: 'no-cache' });
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (data && data.profile && Array.isArray(data.repos)) return data;
-    } catch {
-      return null;
+    for (const url of [CFG.snapshotUrl, SNAPSHOT_URL].filter(Boolean)) {
+      try {
+        const res = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(5000) });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data?.profile?.login?.toLowerCase() === USERNAME.toLowerCase() && Array.isArray(data.repos)) return data;
+      } catch {
+        // The deployed snapshot can still be available when the repository URL fails.
+      }
     }
     return null;
   }
@@ -976,7 +984,6 @@
     dom.syncStatusText.textContent = t('syncing');
     showNotice('');
 
-    const snapshotPromise = fetchSnapshot();
     const cached = readCache();
     const isCacheFresh = cached && Date.now() - new Date(cached.fetchedAt).getTime() < CACHE_TTL_MS;
 
@@ -987,7 +994,10 @@
         dom.refreshBtn.classList.remove('spinning');
         return;
       }
-    } else if (!state.profile) {
+    }
+
+    const snapshotPromise = fetchSnapshot();
+    if (!state.profile) {
       const snap = await snapshotPromise;
       if (snap) {
         applyPayloadToState(snap, 'snapshot');
