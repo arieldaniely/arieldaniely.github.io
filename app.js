@@ -306,7 +306,7 @@
       language: 'ALL',
       sort: 'relevance',
       pagesOnly: false,
-      includeForks: Boolean(CFG.showForksByDefault),
+      includeForks: CFG.showForksByDefault !== false,
     },
   };
 
@@ -692,6 +692,7 @@
   async function fetchProfileReadmeActivityImages(username) {
     const branches = ['main', 'master'];
     let markdown = '';
+    let usedBranch = 'main';
 
     for (const branch of branches) {
       try {
@@ -700,6 +701,7 @@
         );
         if (res.ok) {
           markdown = await res.text();
+          usedBranch = branch;
           break;
         }
       } catch {
@@ -709,28 +711,34 @@
 
     if (!markdown) return [];
 
-    // Locate the "# פעילות ב-GitHub" or "פעילות בGitHub" section if present
+    const rawBase = `https://raw.githubusercontent.com/${encodeURIComponent(username)}/${encodeURIComponent(username)}/${usedBranch}/`;
+    const resolveImgUrl = (src) => {
+      const cleaned = src.trim().replace(/&amp;/g, '&');
+      if (/^https?:\/\//i.test(cleaned)) return cleaned;
+      return rawBase + cleaned.replace(/^\.?\//, '');
+    };
+
     const sectionMatch = markdown.match(/#{1,4}[^\n]*פעילות[^\n]*github[^\n]*\n([\s\S]*?)(?=\n#{1,4}\s|$)/i);
     const targetBlock = sectionMatch ? sectionMatch[1] : markdown;
 
     const urls = [];
     const seen = new Set();
 
-    // Extract Markdown images ![alt](url)
-    const mdImgRegex = /!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g;
+    // Extract Markdown images ![alt](url) — supports both absolute and relative paths
+    const mdImgRegex = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
     let m;
     while ((m = mdImgRegex.exec(targetBlock)) !== null) {
-      const url = m[2].replace(/&amp;/g, '&');
+      const url = resolveImgUrl(m[2]);
       if (!seen.has(url) && !/shields\.io\/badge/i.test(url)) {
         seen.add(url);
         urls.push({ alt: m[1] || 'GitHub Activity', url });
       }
     }
 
-    // Extract HTML <img src="url">
-    const htmlImgRegex = /<img[^>]+src=["'](https?:\/\/[^"']+)["'][^>]*>/gi;
+    // Extract HTML <img src="url"> — supports both absolute and relative paths
+    const htmlImgRegex = /<img[^>]+src=["']([^"']+)["'][^>]*>/gi;
     while ((m = htmlImgRegex.exec(targetBlock)) !== null) {
-      const url = m[1].replace(/&amp;/g, '&');
+      const url = resolveImgUrl(m[1]);
       if (!seen.has(url) && !/shields\.io\/badge/i.test(url)) {
         seen.add(url);
         const altMatch = m[0].match(/alt=["']([^"']*)["']/i);
@@ -968,7 +976,7 @@
     const totalForks = visibleRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
 
     animateCounter(dom.statPages, pagesRepos.length);
-    animateCounter(dom.statRepos, visibleRepos.filter((r) => !r.fork).length);
+    animateCounter(dom.statRepos, visibleRepos.length);
     animateCounter(dom.statStars, totalStars);
     animateCounter(dom.statForks, totalForks);
     animateCounter(dom.statFollowers, p.followers || 0);
@@ -1313,37 +1321,43 @@
   }
 
   function renderReadmeActivityWidgets() {
-    const imgs = state.readmeActivityImages || [];
-    if (imgs.length > 0) {
-      dom.readmeActivityWidgets.innerHTML = imgs
-        .map(
-          (item) => `
-          <a href="https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
-            <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.alt)}" loading="lazy" />
-          </a>`
-        )
-        .join('');
-      return;
-    }
-
-    // Fallback: Dynamic themed GitHub Stats & Streak cards matching user's Dark/Light mode
+    const activityHref = `https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github`;
     const isDark = state.theme === 'dark';
-    const statsTheme = isDark ? 'transparent' : 'default';
-    const textCol = isDark ? 'e2e8f0' : '0f172a';
-    const titleCol = isDark ? '38bdf8' : '0284c7';
-    const iconCol = isDark ? '818cf8' : '4f46e5';
 
-    const statsCard = `https://github-readme-stats.vercel.app/api?username=${encodeURIComponent(USERNAME)}&show_icons=true&hide_border=true&theme=${statsTheme}&title_color=${titleCol}&text_color=${textCol}&icon_color=${iconCol}`;
-    const streakCard = `https://streak-stats.demolab.com/?user=${encodeURIComponent(USERNAME)}&hide_border=true&background=00000000&ring=${titleCol}&fire=${titleCol}&currStreakLabel=${titleCol}&sideLabels=${textCol}&currStreakNum=${textCol}&sideNums=${textCol}&dates=94a3b8`;
+    const statsLightUrl = `https://raw.githubusercontent.com/${encodeURIComponent(USERNAME)}/${encodeURIComponent(USERNAME)}/main/profile/stats-light.svg`;
+    const statsDarkUrl = `https://raw.githubusercontent.com/${encodeURIComponent(USERNAME)}/${encodeURIComponent(USERNAME)}/main/profile/stats-dark.svg`;
+    const primaryStatsUrl = isDark ? statsDarkUrl : statsLightUrl;
 
-    dom.readmeActivityWidgets.innerHTML = `
-      <a href="https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
-        <img src="${statsCard}" alt="GitHub Stats" loading="lazy" />
-      </a>
-      <a href="https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
-        <img src="${streakCard}" alt="GitHub Streak" loading="lazy" />
+    // Filter README images to match current theme (avoid showing both light & dark variants simultaneously)
+    const extraImgs = (state.readmeActivityImages || []).filter((item) => {
+      const u = item.url.toLowerCase();
+      if (u.includes('profile/stats-light.svg') || u.includes('profile/stats-dark.svg')) return false;
+      if (isDark && /light\.svg(\?|$)/i.test(u)) return false;
+      if (!isDark && /dark\.svg(\?|$)/i.test(u)) return false;
+      return true;
+    });
+
+    const primaryCardHtml = `
+      <a href="${activityHref}" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
+        <img
+          src="${primaryStatsUrl}"
+          alt="GitHub Stats — ${escapeHtml(USERNAME)}"
+          loading="lazy"
+          onerror="if(this.src!=='${statsLightUrl}'){this.src='${statsLightUrl}';}"
+        />
       </a>
     `;
+
+    const extraCardsHtml = extraImgs
+      .map(
+        (item) => `
+        <a href="${activityHref}" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
+          <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.alt)}" loading="lazy" />
+        </a>`
+      )
+      .join('');
+
+    dom.readmeActivityWidgets.innerHTML = primaryCardHtml + extraCardsHtml;
   }
 
   function renderRecentActivityFeed() {
@@ -1815,7 +1829,7 @@
         language: 'ALL',
         sort: 'relevance',
         pagesOnly: false,
-        includeForks: Boolean(CFG.showForksByDefault),
+        includeForks: CFG.showForksByDefault !== false,
       };
       dom.searchInput.value = '';
       dom.searchClearBtn.classList.add('hidden');

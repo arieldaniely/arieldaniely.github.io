@@ -35,8 +35,8 @@ window.PORTFOLIO_CONFIG = {
     // Example: 'Zayit': 'https://raw.githubusercontent.com/arieldaniely/Zayit/main/assets/icon.png'
   },
 
-  // Hide forked repositories by default (visitors can still toggle them on)
-  showForksByDefault: false,
+  // Show forked repositories by default (visitors can still toggle them off)
+  showForksByDefault: true,
 
   // Hide archived repositories by default
   showArchivedByDefault: false,
