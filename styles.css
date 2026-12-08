@@ -31,11 +31,11 @@
   --gradient-warm: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #fbbf24 100%);
   --spotlight-color: rgba(56, 189, 248, 0.14);
 
-  --contrib-0: rgba(255, 255, 255, 0.06);
-  --contrib-1: rgba(56, 189, 248, 0.25);
-  --contrib-2: rgba(56, 189, 248, 0.48);
-  --contrib-3: rgba(99, 102, 241, 0.75);
-  --contrib-4: #38bdf8;
+  --contrib-0: rgba(148, 163, 184, 0.1);
+  --contrib-1: #0c4a6e;
+  --contrib-2: #0284c7;
+  --contrib-3: #38bdf8;
+  --contrib-4: #7dd3fc;
 
   --shadow-lg: 0 28px 68px -18px rgba(0, 0, 0, 0.72);
   --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.5);
@@ -80,11 +80,11 @@
 
   --spotlight-color: rgba(14, 165, 233, 0.09);
 
-  --contrib-0: rgba(15, 23, 42, 0.07);
-  --contrib-1: rgba(2, 132, 199, 0.24);
-  --contrib-2: rgba(2, 132, 199, 0.48);
-  --contrib-3: rgba(79, 70, 229, 0.72);
-  --contrib-4: #0284c7;
+  --contrib-0: rgba(15, 23, 42, 0.08);
+  --contrib-1: #bae6fd;
+  --contrib-2: #38bdf8;
+  --contrib-3: #0284c7;
+  --contrib-4: #0369a1;
 
   --shadow-lg: 0 24px 60px -16px rgba(15, 23, 42, 0.13);
   --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.09);
@@ -371,16 +371,22 @@ button, input, select { font-family: inherit; color: inherit; }
   animation: rotateBeam 9s linear infinite;
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal — sections materialize smoothly on scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(36px) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
 }
 
 .reveal.visible {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 /* ==========================================================================
@@ -2000,16 +2006,35 @@ button, input, select { font-family: inherit; color: inherit; }
   z-index: 2;
 }
 
-.contrib-chart-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-  filter: saturate(1.15);
+.contrib-chart-wrap {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(8, 13, 28, 0.55);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
 }
 
-[data-theme="dark"] .contrib-chart-img.invert-for-dark {
-  filter: invert(0.92) hue-rotate(180deg) saturate(1.25);
+[data-theme="light"] .contrib-chart-wrap {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.contrib-chart-img {
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Blend ghchart white-background SVG seamlessly into dark/light themes */
+[data-theme="dark"] .contrib-chart-img {
+  filter: invert(1) hue-rotate(180deg) saturate(1.35) brightness(0.96) contrast(1.06);
+  mix-blend-mode: lighten;
+}
+
+[data-theme="light"] .contrib-chart-img {
+  filter: saturate(1.15) contrast(1.04);
+  mix-blend-mode: multiply;
 }
 
 .contrib-legend {
@@ -2032,7 +2057,7 @@ button, input, select { font-family: inherit; color: inherit; }
 /* Profile README Activity Widgets */
 .readme-widgets-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
   align-items: center;
 }
@@ -2040,8 +2065,8 @@ button, input, select { font-family: inherit; color: inherit; }
 .readme-widget-frame {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.22);
-  padding: 10px;
+  background: rgba(8, 13, 28, 0.55);
+  padding: 14px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -2049,7 +2074,9 @@ button, input, select { font-family: inherit; color: inherit; }
   transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-[data-theme="light"] .readme-widget-frame { background: rgba(15, 23, 42, 0.03); }
+[data-theme="light"] .readme-widget-frame {
+  background: rgba(255, 255, 255, 0.75);
+}
 
 .readme-widget-frame:hover {
   border-color: var(--border-accent);
@@ -2061,6 +2088,17 @@ button, input, select { font-family: inherit; color: inherit; }
   height: auto;
   display: block;
   border-radius: 8px;
+  transition: filter var(--transition-smooth);
+}
+
+/* Seamlessly adapt light-themed stats SVG into Dark Obsidian Glass */
+[data-theme="dark"] .readme-widget-frame img.adapt-light-svg {
+  filter: invert(1) hue-rotate(180deg) saturate(1.25) brightness(0.95) contrast(1.05);
+  mix-blend-mode: lighten;
+}
+
+[data-theme="light"] .readme-widget-frame img.adapt-light-svg {
+  mix-blend-mode: multiply;
 }
 
 /* Live Recent Events Feed */

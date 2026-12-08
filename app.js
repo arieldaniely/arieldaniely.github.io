@@ -299,6 +299,7 @@
     source: 'loading',
     syncedAt: null,
     showAllProjects: false,
+    mountedSections: new Set(),
     cmdActiveIndex: 0,
     cmdItems: [],
     filters: {
@@ -627,7 +628,7 @@
     if (metaTheme) {
       metaTheme.setAttribute('content', theme === 'dark' ? '#040711' : '#f2f6fb');
     }
-    if (state.profile) {
+    if (state.profile && state.mountedSections.has('activity-section')) {
       renderReadmeActivityWidgets();
     }
   }
@@ -1326,13 +1327,15 @@
       return;
     }
 
-    // Fallback: Live SVG contribution chart from ghchart (no token needed)
+    // Fallback: Live SVG contribution chart from ghchart (color-matched & blended via CSS)
     dom.contribTotalPill.textContent = `@${USERNAME}`;
-    const chartUrl = `https://ghchart.rshah.org/38bdf8/${encodeURIComponent(USERNAME)}`;
+    const chartUrl = `https://ghchart.rshah.org/0284c7/${encodeURIComponent(USERNAME)}`;
     dom.contribContainer.innerHTML = `
-      <a href="https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer">
-        <img src="${chartUrl}" alt="GitHub Contribution Chart for ${escapeHtml(USERNAME)}" class="contrib-chart-img" loading="lazy" />
-      </a>
+      <div class="contrib-chart-wrap">
+        <a href="https://github.com/${encodeURIComponent(USERNAME)}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github" target="_blank" rel="noopener noreferrer">
+          <img src="${chartUrl}" alt="GitHub Contribution Chart for ${escapeHtml(USERNAME)}" class="contrib-chart-img" loading="lazy" />
+        </a>
+      </div>
     `;
   }
 
@@ -1358,8 +1361,9 @@
         <img
           src="${primaryStatsUrl}"
           alt="GitHub Stats — ${escapeHtml(USERNAME)}"
+          class="${isDark ? '' : 'adapt-light-svg'}"
           loading="lazy"
-          onerror="if(this.src!=='${statsLightUrl}'){this.src='${statsLightUrl}';}"
+          onerror="if(this.src!=='${statsLightUrl}'){this.src='${statsLightUrl}';this.classList.add('adapt-light-svg');}"
         />
       </a>
     `;
@@ -1368,7 +1372,7 @@
       .map(
         (item) => `
         <a href="${activityHref}" target="_blank" rel="noopener noreferrer" class="readme-widget-frame">
-          <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.alt)}" loading="lazy" />
+          <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.alt)}" class="adapt-light-svg" loading="lazy" />
         </a>`
       )
       .join('');
@@ -1645,17 +1649,33 @@
     dom.marqueeTrack.innerHTML = chunk + chunk;
   }
 
+  function renderSection(sectionId) {
+    if (!state.profile) return;
+    if (sectionId === 'pages-section') {
+      renderPagesShowcase();
+    } else if (sectionId === 'projects-section') {
+      renderLanguagesBreakdown();
+      renderProjectsGrid();
+    } else if (sectionId === 'activity-section') {
+      renderContributionGraph();
+      renderReadmeActivityWidgets();
+      renderRecentActivityFeed();
+    } else if (sectionId === 'languages-section') {
+      renderLanguagesBreakdown();
+    }
+  }
+
   function renderAll() {
+    // Always render Hero, Terminal, Marquee immediately
     renderProfile();
-    renderPagesShowcase();
-    renderLanguagesBreakdown();
-    renderProjectsGrid();
-    renderContributionGraph();
-    renderReadmeActivityWidgets();
-    renderRecentActivityFeed();
     renderTerminalBoot();
     renderMarquee();
     startTypewriter();
+
+    // Only render below-the-fold sections that have already been scrolled into view
+    for (const sectionId of state.mountedSections) {
+      renderSection(sectionId);
+    }
   }
 
   // =========================================================================
@@ -1928,16 +1948,27 @@
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
+              const el = entry.target;
+              el.classList.add('visible');
+              if (el.id && !state.mountedSections.has(el.id)) {
+                state.mountedSections.add(el.id);
+                renderSection(el.id);
+              }
+              observer.unobserve(el);
             }
           }
         },
-        { threshold: 0.08 }
+        { rootMargin: '60px 0px', threshold: 0.04 }
       );
       reveals.forEach((el) => observer.observe(el));
     } else {
-      reveals.forEach((el) => el.classList.add('visible'));
+      reveals.forEach((el) => {
+        el.classList.add('visible');
+        if (el.id) {
+          state.mountedSections.add(el.id);
+          renderSection(el.id);
+        }
+      });
     }
   }
 
@@ -1947,6 +1978,8 @@
 
   function selectLanguageFilter(lang, scrollToProjects = false) {
     state.filters.language = lang;
+    state.mountedSections.add('projects-section');
+    state.mountedSections.add('languages-section');
     renderLanguagesBreakdown();
     renderProjectsGrid();
     if (scrollToProjects) {
