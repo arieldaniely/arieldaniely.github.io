@@ -1,0 +1,111 @@
+name: Auto-Sync GitHub Portfolio Data
+
+on:
+  schedule:
+    # Runs automatically every 6 hours to keep the fallback snapshot fresh
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch GitHub profile and repositories
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            async function run() {
+              const user = process.env.GITHUB_USER || "arieldaniely";
+              const headers = {
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "github-portfolio-sync",
+                ...(process.env.GH_TOKEN ? { "Authorization": `Bearer ${process.env.GH_TOKEN}` } : {})
+              };
+
+              const profileRes = await fetch(`https://api.github.com/users/${user}`, { headers });
+              if (!profileRes.ok) throw new Error(`Profile fetch failed: ${profileRes.status}`);
+              const profile = await profileRes.json();
+
+              const repos = [];
+              for (let page = 1; page <= 10; page++) {
+                const res = await fetch(
+                  `https://api.github.com/users/${user}/repos?per_page=100&page=${page}&sort=updated&type=owner`,
+                  { headers }
+                );
+                if (!res.ok) throw new Error(`Repos fetch failed: ${res.status}`);
+                const batch = await res.json();
+                if (!Array.isArray(batch) || batch.length === 0) break;
+                repos.push(...batch);
+                if (batch.length < 100) break;
+              }
+
+              const snapshot = {
+                fetchedAt: new Date().toISOString(),
+                profile: {
+                  login: profile.login,
+                  name: profile.name,
+                  avatar_url: profile.avatar_url,
+                  html_url: profile.html_url,
+                  bio: profile.bio,
+                  company: profile.company,
+                  blog: profile.blog,
+                  location: profile.location,
+                  followers: profile.followers,
+                  following: profile.following,
+                  public_repos: profile.public_repos,
+                  created_at: profile.created_at
+                },
+                repos: repos.map((r) => ({
+                  id: r.id,
+                  name: r.name,
+                  html_url: r.html_url,
+                  description: r.description,
+                  homepage: r.homepage,
+                  has_pages: r.has_pages,
+                  language: r.language,
+                  stargazers_count: r.stargazers_count,
+                  forks_count: r.forks_count,
+                  fork: r.fork,
+                  archived: r.archived,
+                  topics: r.topics || [],
+                  updated_at: r.updated_at,
+                  pushed_at: r.pushed_at
+                }))
+              };
+
+              fs.mkdirSync(path.join(process.cwd(), "data"), { recursive: true });
+              fs.writeFileSync(
+                path.join(process.cwd(), "data", "github-snapshot.json"),
+                JSON.stringify(snapshot, null, 2) + "\n"
+              );
+              console.log(`Synced ${repos.length} repositories for ${user}.`);
+            }
+
+            run().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync GitHub portfolio snapshot"
+            git push
+          else
+            echo "No changes to snapshot."
+          fi
