@@ -1122,6 +1122,27 @@ button, input, select { font-family: inherit; color: inherit; }
   max-width: 64ch;
 }
 
+#hugging-face-section { scroll-margin-top: 56px; }
+
+.hf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+
+.hf-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+}
+
+.hf-card .section-tag { margin-bottom: 0; }
+.hf-card p { color: var(--text-secondary); margin-bottom: 10px; }
+.hf-card .btn { margin-top: auto; }
+
 .count-badge {
   display: inline-flex;
   align-items: center;

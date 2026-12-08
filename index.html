@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="פורטפוליו אישי, פרויקטים, פעילות ב-GitHub ודפי GitHub Pages של Ariel Daniely — מתעדכן אוטומטית." />
+  <meta name="description" content="הפורטפוליו של Ariel Daniely, עם פרויקטים ופעילות ב-GitHub לצד מודלים ומאגרי נתונים ב-Hugging Face." />
   <meta name="theme-color" content="#050811" />
   <meta property="og:title" content="Ariel Daniely | GitHub Portfolio & Live Pages" />
-  <meta property="og:description" content="פרויקטים מובילים, פעילות חיה ב-GitHub ודפי GitHub Pages של arieldaniely המתעדכנים אוטומטית." />
+  <meta property="og:description" content="פרויקטים ופעילות ב-GitHub לצד מודלים ומאגרי נתונים ב-Hugging Face של Ariel Daniely." />
   <meta property="og:type" content="website" />
   <title>Ariel Daniely — GitHub Portfolio &amp; Live Pages</title>
 
@@ -51,6 +51,7 @@
       <nav class="nav-links" aria-label="ניווט ראשי">
         <a href="#pages-section" class="nav-link" data-i18n="navPages">דפי GitHub Pages</a>
         <a href="#projects-section" class="nav-link" data-i18n="navProjects">פרויקטים</a>
+        <a href="#hugging-face-section" class="nav-link" data-portfolio-owner>Hugging Face</a>
         <a href="#activity-section" class="nav-link" data-i18n="navActivity">פעילות ב-GitHub</a>
         <a href="#languages-section" class="nav-link" data-i18n="navStack">טכנולוגיות</a>
       </nav>
@@ -167,6 +168,7 @@
                 </svg>
                 <span data-i18n="ctaActivity">פעילות ב-GitHub</span>
               </a>
+              <a href="#hugging-face-section" class="btn btn-ghost magnetic-btn" data-portfolio-owner>Hugging Face</a>
             </div>
           </div>
 
@@ -431,6 +433,39 @@
         <h3 data-i18n="emptyTitle">לא נמצאו פרויקטים תואמים</h3>
         <p data-i18n="emptySubtitle">נסה לשנות את מילות החיפוש או לאפס את הסינון.</p>
         <button id="reset-filters-btn" class="btn btn-secondary" type="button" data-i18n="resetFilters">איפוס סינון</button>
+      </div>
+    </section>
+
+    <section id="hugging-face-section" class="section container" aria-labelledby="hugging-face-title" data-portfolio-owner>
+      <div class="section-header">
+        <div>
+          <h2 id="hugging-face-title" class="section-title" data-i18n="hfTitle">מודלים ומאגרי נתונים ב-Hugging Face</h2>
+          <p class="section-subtitle" data-i18n="hfSubtitle">משאבים נבחרים לעיבוד שפה ולחיפוש בטקסטים תורניים בעברית ובארמית.</p>
+        </div>
+        <a href="https://huggingface.co/ArieLLL123" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span data-i18n="hfProfile">לפרופיל</span> <bdi dir="ltr">@ArieLLL123</bdi>
+        </a>
+      </div>
+
+      <div class="hf-grid">
+        <article class="hf-card glass-panel">
+          <span class="section-tag" data-i18n="hfEmbedding">הטמעת טקסט</span>
+          <h3>Meivin</h3>
+          <p data-i18n="hfMeivinDescription">פרויקט לפיתוח מודל הטמעה קל משקל לחיפוש סמנטי בטקסטים תורניים.</p>
+          <a href="https://huggingface.co/ArieLLL123/judaic-semantic-teacher-8x512-retrieval-v4-final-guided-v2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="hfMeivinLink">למודל החיפוש של Meivin</a>
+        </article>
+        <article class="hf-card glass-panel">
+          <span class="section-tag" data-i18n="hfLanguageModel">מודל שפה</span>
+          <h3>Otzria MLM</h3>
+          <p data-i18n="hfOtzriaDescription">מודל להשלמת מילים חסרות בעברית, המבוסס על AlephBERT והותאם לטקסטים תורניים מפרויקט אוצריא.</p>
+          <a href="https://huggingface.co/ArieLLL123/otzria-mlm-V3" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="hfOtzriaLink">למודל Otzria MLM</a>
+        </article>
+        <article class="hf-card glass-panel">
+          <span class="section-tag" data-i18n="hfDataset">מאגר נתונים</span>
+          <h3 data-i18n="hfLexiconTitle">לקסיקון ארמי־עברי</h3>
+          <p data-i18n="hfLexiconDescription">מאגר המקשר ערכים בארמית לפירושים בעברית, לשימוש במשימות חיפוש והשוואת טקסטים.</p>
+          <a href="https://huggingface.co/datasets/ArieLLL123/judaic-aramaic-hebrew-lexicon-v1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="hfLexiconLink">למאגר הלקסיקון</a>
+        </article>
       </div>
     </section>
 

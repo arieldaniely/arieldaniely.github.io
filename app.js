@@ -139,6 +139,19 @@
       ctaPages: 'דפי GitHub Pages חיים',
       ctaProjects: 'לפרויקטים המובילים',
       ctaActivity: 'פעילות ב-GitHub',
+      hfTitle: 'מודלים ומאגרי נתונים ב-Hugging Face',
+      hfSubtitle: 'משאבים נבחרים לעיבוד שפה ולחיפוש בטקסטים תורניים בעברית ובארמית.',
+      hfProfile: 'לפרופיל',
+      hfEmbedding: 'הטמעת טקסט',
+      hfMeivinDescription: 'פרויקט לפיתוח מודל הטמעה קל משקל לחיפוש סמנטי בטקסטים תורניים.',
+      hfMeivinLink: 'למודל החיפוש של Meivin',
+      hfLanguageModel: 'מודל שפה',
+      hfOtzriaDescription: 'מודל להשלמת מילים חסרות בעברית, המבוסס על AlephBERT והותאם לטקסטים תורניים מפרויקט אוצריא.',
+      hfOtzriaLink: 'למודל Otzria MLM',
+      hfDataset: 'מאגר נתונים',
+      hfLexiconTitle: 'לקסיקון ארמי־עברי',
+      hfLexiconDescription: 'מאגר המקשר ערכים בארמית לפירושים בעברית, לשימוש במשימות חיפוש והשוואת טקסטים.',
+      hfLexiconLink: 'למאגר הלקסיקון',
       statPages: 'דפי GitHub Pages',
       statRepos: 'פרויקטים פעילים',
       statStars: 'כוכבים (Stars)',
@@ -233,6 +246,19 @@
       ctaPages: 'Live GitHub Pages',
       ctaProjects: 'Top Projects',
       ctaActivity: 'GitHub Activity',
+      hfTitle: 'Models and datasets on Hugging Face',
+      hfSubtitle: 'Selected resources for language processing and search across Hebrew and Aramaic Judaic texts.',
+      hfProfile: 'Visit profile',
+      hfEmbedding: 'Text embedding',
+      hfMeivinDescription: 'A project to develop a lightweight embedding model for semantic search in Judaic texts.',
+      hfMeivinLink: 'View the Meivin retrieval model',
+      hfLanguageModel: 'Language model',
+      hfOtzriaDescription: 'An AlephBERT-based model adapted to fill in missing words in Hebrew Judaic texts from the Otzaria project.',
+      hfOtzriaLink: 'View the Otzria MLM model',
+      hfDataset: 'Dataset',
+      hfLexiconTitle: 'Aramaic–Hebrew Lexicon',
+      hfLexiconDescription: 'A dataset pairing Aramaic entries with Hebrew definitions for text retrieval and similarity tasks.',
+      hfLexiconLink: 'View the lexicon dataset',
       statPages: 'GitHub Pages',
       statRepos: 'Active Projects',
       statStars: 'Total Stars',
@@ -2480,6 +2506,10 @@
   // =========================================================================
   // Boot
   // =========================================================================
+
+  if (USERNAME.toLowerCase() !== 'arieldaniely') {
+    document.querySelectorAll('[data-portfolio-owner]').forEach((element) => element.classList.add('hidden'));
+  }
 
   applyTheme(state.theme);
   applyLanguage(state.lang);
