@@ -1,0 +1,3034 @@
+{
+  "fetchedAt": "2026-12-08T22:28:17.391Z",
+  "profile": {
+    "login": "arieldaniely",
+    "name": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/215073047?v=4",
+    "html_url": "https://github.com/arieldaniely",
+    "bio": null,
+    "company": null,
+    "blog": "",
+    "location": "israel",
+    "followers": 15,
+    "following": 0,
+    "public_repos": 30,
+    "created_at": "2025-06-05T22:08:09Z"
+  },
+  "contributionCalendar": {
+    "totalContributions": 293,
+    "weeks": [
+      {
+        "contributionDays": [
+          {
+            "date": "2025-12-07",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-13",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2025-12-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-20",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2025-12-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-27",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2025-12-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-30",
+            "contributionCount": 0
+          },
+          {
+            "date": "2025-12-31",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-03",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-01-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-07",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-09",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-01-10",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-01-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-17",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-01-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-22",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-01-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-24",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-01-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-30",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-01-31",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-02-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-07",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-02-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-14",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-02-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-21",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-02-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-02-28",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-03-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-03",
+            "contributionCount": 10
+          },
+          {
+            "date": "2026-03-04",
+            "contributionCount": 6
+          },
+          {
+            "date": "2026-03-05",
+            "contributionCount": 7
+          },
+          {
+            "date": "2026-03-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-07",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-03-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-09",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-03-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-14",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-03-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-18",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-03-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-21",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-03-22",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-03-23",
+            "contributionCount": 2
+          },
+          {
+            "date": "2026-03-24",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-03-25",
+            "contributionCount": 2
+          },
+          {
+            "date": "2026-03-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-28",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-03-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-03-30",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-03-31",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-03",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-04-04",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-04-05",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-04-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-07",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-10",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-04-11",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-04-12",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-04-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-18",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-04-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-25",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-04-26",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-04-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-04-30",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-02",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-05-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-07",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-08",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-05-09",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-05-10",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-05-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-16",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-05-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-23",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-05-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-05-29",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-05-30",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-05-31",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-06-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-06",
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-06-07",
+            "contributionCount": 2
+          },
+          {
+            "date": "2026-06-08",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-06-09",
+            "contributionCount": 2
+          },
+          {
+            "date": "2026-06-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-13",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-06-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-20",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-06-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-27",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-06-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-06-30",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-03",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-07-04",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-07-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-07",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-07-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-11",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-07-12",
+            "contributionCount": 6
+          },
+          {
+            "date": "2026-07-13",
+            "contributionCount": 2
+          },
+          {
+            "date": "2026-07-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-16",
+            "contributionCount": 12
+          },
+          {
+            "date": "2026-07-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-18",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-07-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-20",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-07-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-23",
+            "contributionCount": 4
+          },
+          {
+            "date": "2026-07-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-25",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-07-26",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-07-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-07-30",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-07-31",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-08-01",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-08-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-07",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-08",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-08-09",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-08-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-12",
+            "contributionCount": 8
+          },
+          {
+            "date": "2026-08-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-14",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-08-15",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-08-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-19",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-08-20",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-08-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-22",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-08-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-29",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-08-30",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-08-31",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-05",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-09-06",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-07",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-08",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-12",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-09-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-15",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-09-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-19",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-09-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-26",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-09-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-28",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-09-30",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-10-01",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-10-02",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-10-03",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-10-04",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-10-05",
+            "contributionCount": 14
+          },
+          {
+            "date": "2026-10-06",
+            "contributionCount": 4
+          },
+          {
+            "date": "2026-10-07",
+            "contributionCount": 36
+          },
+          {
+            "date": "2026-10-08",
+            "contributionCount": 6
+          },
+          {
+            "date": "2026-10-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-10",
+            "contributionCount": 3
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-10-11",
+            "contributionCount": 12
+          },
+          {
+            "date": "2026-10-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-14",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-17",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-10-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-21",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-24",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-10-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-28",
+            "contributionCount": 3
+          },
+          {
+            "date": "2026-10-29",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-10-30",
+            "contributionCount": 1
+          },
+          {
+            "date": "2026-10-31",
+            "contributionCount": 1
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-02",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-05",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-06",
+            "contributionCount": 22
+          },
+          {
+            "date": "2026-11-07",
+            "contributionCount": 8
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-08",
+            "contributionCount": 7
+          },
+          {
+            "date": "2026-11-09",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-10",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-11",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-12",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-13",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-14",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-15",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-16",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-17",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-18",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-19",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-20",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-21",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-22",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-23",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-24",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-25",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-26",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-28",
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-11-29",
+            "contributionCount": 14
+          },
+          {
+            "date": "2026-11-30",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-12-01",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-12-02",
+            "contributionCount": 10
+          },
+          {
+            "date": "2026-12-03",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-12-04",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-12-05",
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-12-06",
+            "contributionCount": 17
+          },
+          {
+            "date": "2026-12-07",
+            "contributionCount": 4
+          },
+          {
+            "date": "2026-12-08",
+            "contributionCount": 13
+          }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "22721016156",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-12-08T18:37:10Z",
+      "repo": {
+        "id": 1401546405,
+        "name": "AmirAliManzar/WindowsTerminal-RTL",
+        "url": "https://api.github.com/repos/AmirAliManzar/WindowsTerminal-RTL"
+      },
+      "payload": {}
+    },
+    {
+      "id": "22720288944",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T18:30:42Z",
+      "repo": {
+        "id": 1401546405,
+        "name": "AmirAliManzar/WindowsTerminal-RTL",
+        "url": "https://api.github.com/repos/AmirAliManzar/WindowsTerminal-RTL"
+      },
+      "payload": {
+        "pull_request": {}
+      }
+    },
+    {
+      "id": "22690411891",
+      "type": "ForkEvent",
+      "created_at": "2026-12-08T14:06:21Z",
+      "repo": {
+        "id": 1401546405,
+        "name": "AmirAliManzar/WindowsTerminal-RTL",
+        "url": "https://api.github.com/repos/AmirAliManzar/WindowsTerminal-RTL"
+      },
+      "payload": {}
+    },
+    {
+      "id": "29517980950",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T12:16:53Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29485272002",
+      "type": "PushEvent",
+      "created_at": "2026-12-06T19:23:48Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29331485682",
+      "type": "PushEvent",
+      "created_at": "2026-12-06T13:35:31Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "22442258585",
+      "type": "WatchEvent",
+      "created_at": "2026-12-06T12:32:53Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "29054802264",
+      "type": "PushEvent",
+      "created_at": "2026-12-02T11:55:38Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29020819935",
+      "type": "PushEvent",
+      "created_at": "2026-12-02T11:35:59Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29014412448",
+      "type": "PushEvent",
+      "created_at": "2026-12-02T11:48:48Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29013364197",
+      "type": "PushEvent",
+      "created_at": "2026-12-02T10:35:42Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28994207237",
+      "type": "PushEvent",
+      "created_at": "2026-12-02T06:48:27Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28784927981",
+      "type": "PushEvent",
+      "created_at": "2026-11-28T20:37:53Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28778643708",
+      "type": "PushEvent",
+      "created_at": "2026-11-28T20:21:36Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28778498425",
+      "type": "CreateEvent",
+      "created_at": "2026-11-28T20:18:58Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "28761354920",
+      "type": "PushEvent",
+      "created_at": "2026-11-28T20:56:17Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28758720940",
+      "type": "PushEvent",
+      "created_at": "2026-11-28T20:23:12Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28714761160",
+      "type": "PushEvent",
+      "created_at": "2026-11-29T08:12:58Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28709899599",
+      "type": "PushEvent",
+      "created_at": "2026-11-29T08:29:40Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "28708459381",
+      "type": "CreateEvent",
+      "created_at": "2026-11-29T08:09:23Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "28667196928",
+      "type": "PushEvent",
+      "created_at": "2026-11-28T21:51:33Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "21627637502",
+      "type": "IssuesEvent",
+      "created_at": "2026-11-29T08:10:46Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "21627612107",
+      "type": "PullRequestEvent",
+      "created_at": "2026-11-29T08:10:08Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "pull_request": {}
+      }
+    },
+    {
+      "id": "21627594445",
+      "type": "PullRequestEvent",
+      "created_at": "2026-11-29T08:09:42Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {
+        "pull_request": {}
+      }
+    },
+    {
+      "id": "21606197483",
+      "type": "IssuesEvent",
+      "created_at": "2026-11-28T23:02:49Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "21606092439",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-11-28T23:00:25Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "21605508337",
+      "type": "IssuesEvent",
+      "created_at": "2026-11-28T22:47:00Z",
+      "repo": {
+        "id": 1475968236,
+        "name": "arieldaniely/luach-zmanim",
+        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
+      },
+      "payload": {}
+    },
+    {
+      "id": "20890289076",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-11-22T00:18:03Z",
+      "repo": {
+        "id": 1421389514,
+        "name": "efrul/Pardes",
+        "url": "https://api.github.com/repos/efrul/Pardes"
+      },
+      "payload": {}
+    },
+    {
+      "id": "20683574701",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-11-19T11:35:57Z",
+      "repo": {
+        "id": 1421389514,
+        "name": "efrul/Pardes",
+        "url": "https://api.github.com/repos/efrul/Pardes"
+      },
+      "payload": {}
+    },
+    {
+      "id": "26667313918",
+      "type": "PushEvent",
+      "created_at": "2026-11-08T00:36:42Z",
+      "repo": {
+        "id": 1292749835,
+        "name": "arieldaniely/Zayit",
+        "url": "https://api.github.com/repos/arieldaniely/Zayit"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "26666551368",
+      "type": "PushEvent",
+      "created_at": "2026-11-08T15:59:50Z",
+      "repo": {
+        "id": 1450426783,
+        "name": "arieldaniely/Audacity-OpenVINO-Offline-Models",
+        "url": "https://api.github.com/repos/arieldaniely/Audacity-OpenVINO-Offline-Models"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "26652719939",
+      "type": "PushEvent",
+      "created_at": "2026-11-07T20:54:37Z",
+      "repo": {
+        "id": 1292749835,
+        "name": "arieldaniely/Zayit",
+        "url": "https://api.github.com/repos/arieldaniely/Zayit"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "26648301024",
+      "type": "PushEvent",
+      "created_at": "2026-11-07T19:53:06Z",
+      "repo": {
+        "id": 1449675339,
+        "name": "arieldaniely/SeforimOpenSiddur",
+        "url": "https://api.github.com/repos/arieldaniely/SeforimOpenSiddur"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "26602154082",
+      "type": "CreateEvent",
+      "created_at": "2026-11-08T15:57:33Z",
+      "repo": {
+        "id": 1450426783,
+        "name": "arieldaniely/Audacity-OpenVINO-Offline-Models",
+        "url": "https://api.github.com/repos/arieldaniely/Audacity-OpenVINO-Offline-Models"
+      },
+      "payload": {}
+    },
+    {
+      "id": "26588442621",
+      "type": "PushEvent",
+      "created_at": "2026-11-08T08:45:03Z",
+      "repo": {
+        "id": 1292749835,
+        "name": "arieldaniely/Zayit",
+        "url": "https://api.github.com/repos/arieldaniely/Zayit"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "26574592325",
+      "type": "PushEvent",
+      "created_at": "2026-11-08T08:44:46Z",
+      "repo": {
+        "id": 1449675339,
+        "name": "arieldaniely/SeforimOpenSiddur",
+        "url": "https://api.github.com/repos/arieldaniely/SeforimOpenSiddur"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "26572653997",
+      "type": "PushEvent",
+      "created_at": "2026-11-08T16:00:29Z",
+      "repo": {
+        "id": 1450426783,
+        "name": "arieldaniely/Audacity-OpenVINO-Offline-Models",
+        "url": "https://api.github.com/repos/arieldaniely/Audacity-OpenVINO-Offline-Models"
+      },
+      "payload": {
+        "commits": []
+      }
+    }
+  ],
+  "repos": [
+    {
+      "id": 1018668001,
+      "name": "codex",
+      "html_url": "https://github.com/arieldaniely/codex",
+      "description": "Lightweight coding agent that runs in your terminal",
+      "homepage": "",
+      "has_pages": false,
+      "language": "Rust",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 22154,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "ai-agent",
+        "cli",
+        "coding-agent",
+        "openai",
+        "rust",
+        "terminal",
+        "typescript"
+      ],
+      "updated_at": "2026-12-08T22:06:58Z",
+      "pushed_at": "2025-07-12T19:34:58Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1020106085,
+      "name": "ituria",
+      "html_url": "https://github.com/arieldaniely/ituria",
+      "description": "סוכן בינה מלאכותית לחיפוש וניתוח ספרים יהודיים בשפה טבעית",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 820,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "ai-agent",
+        "hebrew",
+        "jewish-texts",
+        "llm",
+        "python",
+        "rag",
+        "sefaria",
+        "streamlit",
+        "tantivy"
+      ],
+      "updated_at": "2026-12-08T22:06:58Z",
+      "pushed_at": "2025-03-19T11:40:31Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 997056113,
+      "name": "Hspek",
+      "html_url": "https://github.com/arieldaniely/Hspek",
+      "description": "אפליקציית שולחן עבודה בפייתון ליצירת תכניות הספק לימוד יומי בתנ\"ך, משניות וגמרא וייצוא ל־ICS, HTML ו־PDF",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Python",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "size": 571,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "customtkinter",
+        "desktop-app",
+        "hebrew",
+        "hebrew-calendar",
+        "icalendar",
+        "pdf-export",
+        "python",
+        "torah-study"
+      ],
+      "updated_at": "2026-12-08T22:06:57Z",
+      "pushed_at": "2025-09-06T19:19:13Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1185674310,
+      "name": "otzaria-library",
+      "html_url": "https://github.com/arieldaniely/otzaria-library",
+      "description": "מאגר הספרים של ספריית אוצריא והסקריפטים להמרה, עיבוד וחיבור מקורות (ספריא, דיקטה, תורת אמת ועוד)",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Jupyter Notebook",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 2735387,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "dicta",
+        "hebrew",
+        "jewish-library",
+        "jupyter-notebook",
+        "otzaria",
+        "python",
+        "sefaria",
+        "seforim"
+      ],
+      "updated_at": "2026-12-08T22:06:54Z",
+      "pushed_at": "2026-03-18T21:10:09Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1191819562,
+      "name": "Otzaria-Harav-Kook",
+      "html_url": "https://github.com/arieldaniely/Otzaria-Harav-Kook",
+      "description": "ספרי הראי\"ה קוק עבור תוכנת אוצריא",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 6698,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "hebrew",
+        "jewish-texts",
+        "otzaria",
+        "rav-kook",
+        "seforim",
+        "text-corpus"
+      ],
+      "updated_at": "2026-12-08T22:06:53Z",
+      "pushed_at": "2026-03-25T16:11:37Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1176841540,
+      "name": "branch-website",
+      "html_url": "https://github.com/arieldaniely/branch-website",
+      "description": "אפליקציית ווב לניהול אתר סניף/שבט — מבוססת React, Vite, Tailwind CSS, Radix UI ו־Base44",
+      "homepage": null,
+      "has_pages": false,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 196,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "base44",
+        "javascript",
+        "radix-ui",
+        "react",
+        "tailwindcss",
+        "vite",
+        "web-app"
+      ],
+      "updated_at": "2026-12-08T22:06:53Z",
+      "pushed_at": "2026-03-09T12:40:06Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1202182888,
+      "name": "otzariaai-site",
+      "html_url": "https://github.com/arieldaniely/otzariaai-site",
+      "description": "אתר נחיתה סטטי בעברית להצגה והורדה של מערכת החיפוש הסמנטי OtzariaAI",
+      "homepage": null,
+      "has_pages": true,
+      "language": "HTML",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "size": 1445,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "css",
+        "github-pages",
+        "hebrew",
+        "html",
+        "javascript",
+        "landing-page",
+        "otzaria",
+        "rtl"
+      ],
+      "updated_at": "2026-12-08T22:06:51Z",
+      "pushed_at": "2026-04-23T10:40:19Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1263146694,
+      "name": "D-PAD-Player",
+      "html_url": "https://github.com/arieldaniely/D-PAD-Player",
+      "description": "D-PAD Player is a lightweight, functional Android media player for dumbphones",
+      "homepage": "",
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 206702,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "android",
+        "d-pad",
+        "dumbphone",
+        "exoplayer",
+        "kotlin",
+        "media-player",
+        "music-player"
+      ],
+      "updated_at": "2026-12-08T22:06:51Z",
+      "pushed_at": "2026-06-08T17:11:30Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1200447300,
+      "name": "otzariaAI",
+      "html_url": "https://github.com/arieldaniely/otzariaAI",
+      "description": "מערכת חיפוש סמנטי וטקסטואלי מקומית לספרות תורנית (אוצריא/זית) המבוססת על Python, Flask, FAISS ו־SQLite FTS",
+      "homepage": null,
+      "has_pages": false,
+      "language": "HTML",
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "size": 40988,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "faiss",
+        "flask",
+        "hebrew",
+        "nlp",
+        "otzaria",
+        "python",
+        "seforim",
+        "semantic-search",
+        "sqlite-fts"
+      ],
+      "updated_at": "2026-12-08T22:06:50Z",
+      "pushed_at": "2026-04-23T23:28:59Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1263901086,
+      "name": "MP3CoverChanger",
+      "html_url": "https://github.com/arieldaniely/MP3CoverChanger",
+      "description": "אפליקציית אנדרואיד ב־Kotlin לצפייה, שינוי והסרה של תמונות כיסוי (Album Art / ID3v2) בקובצי MP3",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 14,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "album-art",
+        "android",
+        "id3v2",
+        "kotlin",
+        "material-design",
+        "mobile-app",
+        "mp3"
+      ],
+      "updated_at": "2026-12-08T22:06:50Z",
+      "pushed_at": "2026-06-09T11:37:25Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1206967702,
+      "name": "friedberg-to-otzaria",
+      "html_url": "https://github.com/arieldaniely/friedberg-to-otzaria",
+      "description": "כלי המרה בפייתון של קובצי Excel מפרויקט \"הכי גרסינן\" (פרידברג) לפורמט טקסט ו־HTML מותאם לתוכנת אוצריא",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Python",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "size": 237592,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "data-conversion",
+        "excel",
+        "friedberg",
+        "hebrew",
+        "html",
+        "otzaria",
+        "python",
+        "talmud"
+      ],
+      "updated_at": "2026-12-08T22:06:50Z",
+      "pushed_at": "2026-07-10T12:53:15Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1298092351,
+      "name": "sefaria_topics",
+      "html_url": "https://github.com/arieldaniely/sefaria_topics",
+      "description": "כלי בפייתון לבניית מסד נתונים (DB) של נושאים וקישורים מתוך מאגר ספריא",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Python",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "size": 14,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "data-processing",
+        "database",
+        "jewish-texts",
+        "python",
+        "sefaria",
+        "topics"
+      ],
+      "updated_at": "2026-12-08T22:06:49Z",
+      "pushed_at": "2026-07-12T08:58:24Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1408756521,
+      "name": "github-achievements-lab",
+      "html_url": "https://github.com/arieldaniely/github-achievements-lab",
+      "description": "Practice repository for co-authored commits and pull-request merges",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 1,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "git",
+        "github-achievements",
+        "practice",
+        "pull-requests"
+      ],
+      "updated_at": "2026-12-08T22:06:48Z",
+      "pushed_at": "2026-10-07T12:33:41Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1331473306,
+      "name": "modern-native-controls",
+      "html_url": "https://github.com/arieldaniely/modern-native-controls",
+      "description": "A lightweight Chrome extension that modernizes native form controls, with Hebrew/Gregorian date picker support and adaptive site theming.",
+      "homepage": "https://arieldaniely.github.io/modern-native-controls/",
+      "has_pages": true,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 87,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "chrome-extension",
+        "css",
+        "dark-mode",
+        "date-picker",
+        "form-controls",
+        "hebrew-calendar",
+        "javascript",
+        "rtl"
+      ],
+      "updated_at": "2026-12-08T22:06:48Z",
+      "pushed_at": "2026-08-12T13:01:20Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1185390002,
+      "name": "otzaria",
+      "html_url": "https://github.com/arieldaniely/otzaria",
+      "description": "A modern app that brings the jewish library to every device",
+      "homepage": "http://www.otzaria.org/",
+      "has_pages": false,
+      "language": "Dart",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 2711492,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "cross-platform",
+        "dart",
+        "desktop-app",
+        "flutter",
+        "hebrew",
+        "jewish-library",
+        "mobile-app",
+        "otzaria",
+        "seforim"
+      ],
+      "updated_at": "2026-12-08T22:06:48Z",
+      "pushed_at": "2026-08-03T12:47:49Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1439730559,
+      "name": "seforim-author-bio",
+      "html_url": "https://github.com/arieldaniely/seforim-author-bio",
+      "description": "אתר תיעוד וביוגרפיות בעברית של מחברי ספרי קודש עבור מערכת אוצריא וזית",
+      "homepage": "https://kdroidfilter.github.io/seforim-author-bio/",
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 1756,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "biographies",
+        "documentation",
+        "hebrew",
+        "jewish-authors",
+        "mkdocs",
+        "mkdocs-material",
+        "python",
+        "seforim"
+      ],
+      "updated_at": "2026-12-08T22:06:48Z",
+      "pushed_at": "2026-10-02T11:16:59Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1406111384,
+      "name": "hesegim",
+      "html_url": "https://github.com/arieldaniely/hesegim",
+      "description": "מדריך בעברית להישגים (Achievements) ולתגיות בפרופיל GitHub — איך משיגים אותם ומה הם מציינים",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 10098,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "documentation",
+        "github-achievements",
+        "github-profile",
+        "guide",
+        "hebrew"
+      ],
+      "updated_at": "2026-12-08T22:06:48Z",
+      "pushed_at": "2026-10-07T12:35:40Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1436452555,
+      "name": "SeforimSemantic",
+      "html_url": "https://github.com/arieldaniely/SeforimSemantic",
+      "description": "Open source Hebrew and Aramaic semantic search engine for Zayit",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 99,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "aramaic",
+        "hebrew",
+        "kotlin",
+        "lucene",
+        "onnx",
+        "seforim",
+        "semantic-search",
+        "vector-search",
+        "zayit"
+      ],
+      "updated_at": "2026-12-08T22:06:47Z",
+      "pushed_at": "2026-10-28T01:37:26Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1171900698,
+      "name": "SeforimLibrary",
+      "html_url": "https://github.com/arieldaniely/SeforimLibrary",
+      "description": "A Kotlin Multiplatform library for converting and accessing the Otzaria database in SQLite format.",
+      "homepage": "",
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 7569,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "fts5",
+        "jewish-texts",
+        "kotlin-multiplatform",
+        "lucene",
+        "otzaria",
+        "sefaria",
+        "seforim",
+        "sqlite",
+        "zayit"
+      ],
+      "updated_at": "2026-12-08T22:06:46Z",
+      "pushed_at": "2026-11-01T09:27:24Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1449675339,
+      "name": "SeforimOpenSiddur",
+      "html_url": "https://github.com/arieldaniely/SeforimOpenSiddur",
+      "description": "Open calendar-aware Siddur engine for Zayita",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 340,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "hebrew-calendar",
+        "jewish-liturgy",
+        "kosher-kotlin",
+        "kotlin",
+        "seforim",
+        "siddur",
+        "torah-reading",
+        "zayit"
+      ],
+      "updated_at": "2026-12-08T22:06:46Z",
+      "pushed_at": "2026-11-08T08:44:45Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1413627016,
+      "name": "talmud-text-viewe",
+      "html_url": "https://github.com/arieldaniely/talmud-text-viewe",
+      "description": "דף פתוח — מציג דפי גמרא ומפרשים בדפדפן בעיצוב דף תלמוד קלאסי מבוסס ספריא (Talmud Text Viewer)",
+      "homepage": "https://arieldaniely.github.io/talmud-text-viewe/",
+      "has_pages": true,
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 483812,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "aramaic",
+        "gemara",
+        "github-pages",
+        "hebrew",
+        "javascript",
+        "jewish-tech",
+        "python",
+        "sefaria",
+        "talmud"
+      ],
+      "updated_at": "2026-12-08T22:06:46Z",
+      "pushed_at": "2026-11-07T21:11:52Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1489082611,
+      "name": "arieldaniely.github.io",
+      "html_url": "https://github.com/arieldaniely/arieldaniely.github.io",
+      "description": "Auto-updating GitHub Portfolio & Live GitHub Pages showcase",
+      "homepage": "https://arieldaniely.github.io/",
+      "has_pages": true,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 0,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "github-actions",
+        "github-api",
+        "github-pages",
+        "graphql",
+        "hebrew",
+        "javascript",
+        "portfolio",
+        "rtl"
+      ],
+      "updated_at": "2026-12-08T22:06:44Z",
+      "pushed_at": "2026-12-08T22:22:12Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1475968236,
+      "name": "luach-zmanim",
+      "html_url": "https://github.com/arieldaniely/luach-zmanim",
+      "description": "אופק · לוח זמני היום בהלכה והשוואת שיטות חישוב, כולל זמנים בטיסה וייצוא ל־PDF ול־CSV",
+      "homepage": "https://arieldaniely.github.io/luach-zmanim/",
+      "has_pages": true,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 10355,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "github-pages",
+        "halacha",
+        "hebrew",
+        "hebrew-calendar",
+        "javascript",
+        "jewish-calendar",
+        "rtl",
+        "zmanim"
+      ],
+      "updated_at": "2026-12-08T22:06:44Z",
+      "pushed_at": "2026-12-08T12:16:52Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1450426783,
+      "name": "Audacity-OpenVINO-Offline-Models",
+      "html_url": "https://github.com/arieldaniely/Audacity-OpenVINO-Offline-Models",
+      "description": "Automated GitHub Actions downloader and release publisher for Audacity OpenVINO AI models (HTDemucs v4, DeepFilterNet2/3)",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 3,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "audacity",
+        "audio-processing",
+        "github-actions",
+        "music-separation",
+        "noise-suppression",
+        "offline-models",
+        "openvino"
+      ],
+      "updated_at": "2026-12-08T22:06:44Z",
+      "pushed_at": "2026-11-08T16:00:52Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1309627060,
+      "name": "arieldaniely",
+      "html_url": "https://github.com/arieldaniely/arieldaniely",
+      "description": "GitHub profile repository with automated portfolio stats and activity cards",
+      "homepage": "https://arieldaniely.github.io/",
+      "has_pages": false,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 37,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "automation",
+        "github-actions",
+        "github-profile",
+        "profile-readme",
+        "python"
+      ],
+      "updated_at": "2026-12-08T22:06:44Z",
+      "pushed_at": "2026-12-08T22:04:17Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1488550962,
+      "name": "WindowsTerminal-RTL",
+      "html_url": "https://github.com/arieldaniely/WindowsTerminal-RTL",
+      "description": "Right-to-left (Persian, Arabic, Hebrew) text support for Windows Terminal on Windows. A patch, a per-architecture portable build, and a patcher for the installed copy.",
+      "homepage": null,
+      "has_pages": false,
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 352,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "arabic",
+        "bidi",
+        "cpp",
+        "hebrew",
+        "patch",
+        "persian",
+        "rtl",
+        "text-rendering",
+        "windows",
+        "windows-terminal"
+      ],
+      "updated_at": "2026-12-08T22:06:44Z",
+      "pushed_at": "2026-12-08T14:12:39Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1292749835,
+      "name": "Zayit",
+      "html_url": "https://github.com/arieldaniely/Zayit",
+      "description": "Zayit is a free app to read, search, and explore Jewish study texts. Built for study: fast search, smooth navigation, clean citations. For review, preparing a lesson, or studying with a partner.",
+      "homepage": "https://arieldaniely.github.io/Zayit/",
+      "has_pages": true,
+      "language": "Kotlin",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "size": 174197,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "bible-study",
+        "ble",
+        "compose-desktop",
+        "compose-multiplatform",
+        "desktop-app",
+        "hebrew",
+        "jewel",
+        "jewish",
+        "judaism",
+        "kotlin",
+        "lucene",
+        "offline-first",
+        "seforim",
+        "semantic-search",
+        "talmud",
+        "torah"
+      ],
+      "updated_at": "2026-11-12T15:53:08Z",
+      "pushed_at": "2026-12-08T17:54:55Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": true,
+      "openGraphImageUrl": "https://repository-images.githubusercontent.com/1292749835/5cca99c5-7c72-496b-ba1e-abdd5b2c7c73"
+    },
+    {
+      "id": 1261800376,
+      "name": "daf-renderer",
+      "html_url": "https://github.com/arieldaniely/daf-renderer",
+      "description": "DOM render library for creating Talmud pages on the web.",
+      "homepage": "https://arieldaniely.github.io/daf-renderer/",
+      "has_pages": true,
+      "language": "JavaScript",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "size": 7551,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "css",
+        "dom-rendering",
+        "gemara",
+        "hebrew-typography",
+        "html",
+        "javascript",
+        "jewish-tech",
+        "judaism",
+        "layout-engine",
+        "npm-package",
+        "rashi-script",
+        "sefaria",
+        "talmud",
+        "talmud-page",
+        "text-wrapping",
+        "vilna-edition"
+      ],
+      "updated_at": "2026-09-29T15:05:40Z",
+      "pushed_at": "2026-07-02T16:01:54Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1176838570,
+      "name": "-ranch-website",
+      "html_url": "https://github.com/arieldaniely/-ranch-website",
+      "description": "אתר לתחרויות שבטיות, עם צ'אט, פופאפים מותאמים אישית, משימות וכ'",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 0,
+      "fork": false,
+      "archived": true,
+      "topics": [],
+      "updated_at": "2026-06-24T05:47:14Z",
+      "pushed_at": "2026-03-09T12:35:38Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1261528111,
+      "name": "pdf-missing-encoding-fixer-heb",
+      "html_url": "https://github.com/arieldaniely/pdf-missing-encoding-fixer-heb",
+      "description": "A client-side tool to repair broken text encoding (mojibake) in Hebrew PDFs, making them copy-pasteable and searchable without altering the visual layout.",
+      "homepage": "https://arieldaniely.github.io/pdf-missing-encoding-fixer-heb/",
+      "has_pages": true,
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 1,
+      "size": 159,
+      "fork": true,
+      "archived": false,
+      "topics": [
+        "client-side",
+        "cp1255",
+        "encoding",
+        "fonts",
+        "hebrew",
+        "hebrew-pdf",
+        "mojibake",
+        "pdf",
+        "pdf-repair",
+        "tounicode",
+        "typescript",
+        "vite",
+        "webassembly"
+      ],
+      "updated_at": "2026-06-24T05:46:55Z",
+      "pushed_at": "2026-06-07T04:39:07Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    }
+  ]
+}
