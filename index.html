@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261209-redesign" />
+  <link rel="stylesheet" href="styles.css?v=20261209-painting" />
 </head>
 <body>
   <!-- Top Reading Progress Bar -->
@@ -109,10 +109,16 @@
         </div>
       </div>
       <div class="hero-illustration" aria-hidden="true">
-        <canvas id="hero-ink"></canvas>
-        <span class="illustration-hint" data-i18n="illustrationHint">העבירו את הסמן על האיור</span>
-        <span class="illustration-hint touch-hint" data-i18n="illustrationTouchHint">געו באיור</span>
+        <video id="hero-video" src="assets/gemini_generated_video_e9d1a93b.mp4"
+          poster="assets/judean-hills-video-poster.webp" preload="metadata" loop muted playsinline></video>
+        <canvas id="hero-painting"></canvas>
+        <span class="illustration-hint" data-i18n="illustrationHint">העבירו את הסמן על הציור</span>
+        <span class="illustration-hint touch-hint" data-i18n="illustrationTouchHint">געו בציור</span>
       </div>
+      <button id="painting-playback" class="painting-playback" type="button" hidden>
+        <span data-pause-label data-i18n="pausePainting">השהיית וידאו</span>
+        <span data-play-label data-i18n="playPainting" hidden>ניגון וידאו</span>
+      </button>
     </section>
 
     <section id="pages-section" class="container showcase" aria-labelledby="pages-title">
@@ -605,7 +611,7 @@
   </footer>
 
   <script src="config.js?v=20261209" defer></script>
-  <script src="app.js?v=20261209-redesign" defer></script>
-  <script src="hero-ink.js?v=20261209" defer></script>
+  <script src="app.js?v=20261209-painting" defer></script>
+  <script src="hero-ink.js?v=20261209-painting" defer></script>
 </body>
 </html>
