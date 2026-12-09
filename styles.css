@@ -402,7 +402,7 @@ button, input, select { font-family: inherit; color: inherit; }
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: #253251 url('./assets/judean-hills-video-poster.webp') center / cover;
+  background: #253251 url('./assets/judean-hills-oil.webp') center 53% / cover;
 }
 
 .hero-illustration::after {
@@ -426,9 +426,7 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 
 .hero-illustration video {
-  object-fit: cover;
-  object-position: center 53%;
-  transform: translate(var(--painting-x, 0), var(--painting-y, 0)) scale(var(--painting-scale, 1));
+  opacity: 0;
 }
 
 .hero-illustration canvas { visibility: hidden; }
@@ -460,13 +458,13 @@ button, input, select { font-family: inherit; color: inherit; }
 .painting-playback:hover { background: #2a3b37; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-illustration.is-ready .illustration-hint { display: block; }
-  .hero-illustration.is-ready .touch-hint { display: none; }
+  .hero-illustration.has-painter .illustration-hint { display: block; }
+  .hero-illustration.has-painter .touch-hint { display: none; }
 }
 
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .hero-illustration.is-ready .illustration-hint { display: none; }
-  .hero-illustration.is-ready .touch-hint { display: block; }
+  .hero-illustration.has-painter .illustration-hint { display: none; }
+  .hero-illustration.has-painter .touch-hint { display: block; }
 }
 
 .hero-byline {
@@ -2544,8 +2542,7 @@ html[dir="rtl"] .hero-bio { text-align: right; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 17px; min-height: 540px; }
-  .hero-illustration { background-position: 28% center; }
-  .hero-illustration video { object-position: 28% 53%; }
+  .hero-illustration { background-position: 28% 53%; }
   .hero-illustration::after {
     background: linear-gradient(180deg, #131c36de, #131c36b3 58%, transparent 83%, #101e246e);
   }
