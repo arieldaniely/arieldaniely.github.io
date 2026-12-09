@@ -16,6 +16,7 @@
     uniform float dissolve;
     uniform vec2 crop;
     uniform vec2 cropCenter;
+    uniform vec2 viewport;
     uniform float aspect;
     uniform vec2 cursor;
     uniform vec2 stroke;
@@ -81,29 +82,33 @@
       vec2 base = vec2(cos(angle), sin(angle));
       vec2 tangent = normalize(vec2(-gradient.y, gradient.x) + 0.0001);
       tangent *= dot(base, tangent) < 0.0 ? -1.0 : 1.0;
-      vec2 direction = normalize(mix(base, tangent, smoothstep(0.014, 0.14, length(gradient)) * 0.72));
+      float detail = smoothstep(0.014, 0.14, length(gradient));
+      vec2 direction = normalize(mix(base, tangent, detail * 0.72));
       vec2 normal = vec2(-direction.y, direction.x);
-      vec2 imageScale = vec2(0.5625, 1.0);
-      float dab = noise(board * 92.0);
-      vec2 along = direction * imageScale * mix(0.008, 0.019, dab);
-      vec2 across = normal * imageScale * mix(0.003, 0.0062, dab);
+      float dab = noise(board * 66.0);
+      // Anchor the brush to CSS pixels so mobile crops and GPU scaling keep the same texture.
+      vec2 canvasPixel = crop * 0.895 / viewport;
+      vec2 along = direction * canvasPixel * mix(8.5, 12.2, dab) * mix(1.0, 0.72, detail);
+      vec2 across = normal * canvasPixel * mix(2.5, 3.5, dab) * mix(1.0, 0.78, detail);
       vec2 bristleUv = uv + (dab - 0.5) * along * 0.8;
       vec4 paint = paintPatch(bristleUv, along, across, center)
         + paintPatch(bristleUv, -along, across, center)
         + paintPatch(bristleUv, along, -across, center)
         + paintPatch(bristleUv, -along, -across, center);
-      vec3 color = mix(paint.rgb / paint.a, center, 0.16);
+      vec3 color = mix(paint.rgb / paint.a, center, mix(0.13, 0.27, detail));
 
       // Fine ridges sit on broad irregular dabs, like bristles dragging through impasto.
-      vec2 comb = vec2(board.x, board.y + sin(board.x * 8.0 + board.y * 5.0) * 0.035
-        + noise(board * 7.0) * 0.054);
-      float body = noise(comb * vec2(38.0, 132.0));
-      vec2 grooves = comb * vec2(57.0, 272.0) + body * 1.3;
+      vec2 paper = warped * viewport;
+      float curve = sin(board.x * 8.0 + board.y * 5.0) * 13.0 + noise(board * 7.0) * 21.0;
+      vec2 comb = vec2(paper.x, paper.y + curve);
+      vec2 broadDab = comb / vec2(22.0, 6.8);
+      float body = noise(broadDab);
+      vec2 grooves = comb / vec2(13.0, 2.4) + body * 1.3;
       float raisedPaint = noise(grooves);
       float raisedShadow = noise(grooves + vec2(0.08, 0.36));
       float weave = (noise(board * 530.0) - 0.5) * 0.025;
-      float dabEdge = body - noise(comb * vec2(38.0, 132.0) + vec2(0.05, 0.23));
-      float impasto = (raisedPaint - raisedShadow) * (0.135 + falloff * 0.065) + dabEdge * 0.071;
+      float dabEdge = body - noise(broadDab + vec2(0.10, 0.31));
+      float impasto = (raisedPaint - raisedShadow) * (0.105 + falloff * 0.065) + dabEdge * 0.114;
       color += (impasto + weave) * (0.63 + light * 0.5);
       color += vec3(0.032, 0.021, 0.007) * falloff * (0.4 + light);
       color = mix(vec3(value(color)), color, 1.12);
@@ -166,7 +171,7 @@
 
     gl.useProgram(program);
     const uniforms = Object.fromEntries([
-      'previousFrame', 'currentFrame', 'dissolve', 'crop', 'cropCenter', 'aspect', 'cursor', 'stroke', 'pressure',
+      'previousFrame', 'currentFrame', 'dissolve', 'crop', 'cropCenter', 'viewport', 'aspect', 'cursor', 'stroke', 'pressure',
     ].map((name) => [name, gl.getUniformLocation(program, name)]));
     const geometry = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
@@ -210,6 +215,7 @@
         gl.uniform1f(uniforms.dissolve, blend);
         gl.uniform2f(uniforms.crop, cropX, cropY);
         gl.uniform2f(uniforms.cropCenter, cropX * 0.5 + (1 - cropX) * positionX, cropY * 0.5 + (1 - cropY) * 0.53);
+        gl.uniform2f(uniforms.viewport, illustration.clientWidth, illustration.clientHeight);
         gl.uniform1f(uniforms.aspect, viewAspect);
         gl.uniform2f(uniforms.cursor, brush.x, brush.y);
         gl.uniform2f(uniforms.stroke, brush.dx, brush.dy);
