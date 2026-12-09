@@ -27,7 +27,7 @@
     }
 
     float materialFalloff(float here, float underCursor, float distance, float radius) {
-      return here * mix(0.32, 1.0, underCursor) * (1.0 - smoothstep(0.0, radius, distance));
+      return here * mix(0.22, 1.0, underCursor) * (1.0 - smoothstep(0.018, radius, distance));
     }
 
     void main() {
@@ -36,34 +36,45 @@
       vec3 terrain = texture2D(terrainMap, source).rgb;
       vec3 touched = texture2D(terrainMap, sourceAt(cursor)).rgb;
       vec2 offset = (screen - cursor) * scale;
-      float distance = length(offset);
-      vec2 sweep = stroke * 0.78 + offset * 0.21;
-      float grass = materialFalloff(terrain.r, touched.r, distance, 0.27);
-      float trees = materialFalloff(terrain.g, touched.g, distance, 0.30);
-      float ridge = materialFalloff(terrain.b, touched.b, distance, 0.39);
+      // The influence extends behind the gesture and is tighter across its path.
+      vec2 trail = stroke * 0.74;
+      float behind = clamp(dot(-offset, trail) / max(dot(trail, trail), 0.0001), 0.0, 1.0);
+      float distance = length(offset + trail * behind) + behind * 0.032;
+      vec2 sweep = clamp(stroke * 1.24 + offset * 0.16, vec2(-0.089), vec2(0.089));
+      // White in the map pins the trunks through every pass of the gesture.
+      float trunk = smoothstep(0.09, 0.76, min(terrain.r, min(terrain.g, terrain.b)));
+      float grass = materialFalloff(terrain.r * (1.0 - trunk), touched.r, distance, 0.29);
+      float trees = materialFalloff(terrain.g * (1.0 - trunk), touched.g, distance, 0.26);
+      float ridge = materialFalloff(terrain.b * (1.0 - trunk), touched.b, distance, 0.37);
       float sky = (1.0 - max(terrain.r, max(terrain.g, terrain.b)))
         * (1.0 - smoothstep(0.0, 0.43, distance));
 
-      // Grass flexes in bands, foliage sways in clusters, and ridges barely shift.
-      float blades = 0.84 + 0.16 * sin(source.x * 160.0 + source.y * 28.0);
-      vec2 bend = vec2(sweep.x * 1.26, sweep.y * 0.70 + abs(sweep.x) * 0.27) * grass * blades;
-      vec2 sway = (vec2(sweep.x, sweep.y * 0.46) * 0.73
-        + vec2(-offset.y, offset.x) * 0.11) * trees;
+      // Let the grass yield at the tips and shorten as it bends. Its base moves less.
+      float tufts = 0.87 + 0.13 * sin(source.x * 102.0 + source.y * 31.0);
+      float rooted = 1.0 - smoothstep(0.89, 1.0, source.y) * 0.72;
+      vec2 bend = vec2(sweep.x * 1.18, sweep.y * 0.49 + abs(sweep.x) * 0.30) * grass * tufts * rooted;
+      float branches = 0.77 + 0.23 * sin(source.x * 47.0 - source.y * 33.0);
+      vec2 sway = (vec2(sweep.x * 0.52, sweep.y * 0.25)
+        + vec2(-offset.y, offset.x) * sweep.x * 0.53) * trees * branches;
       float alongRidge = dot(sweep, vec2(0.94, -0.34));
-      vec2 moveRidge = vec2(0.94, -0.34) * alongRidge * ridge * 0.28;
-      vec2 drift = sweep * sky * 0.24;
-      vec2 uv = sourceAt(screen - (bend + sway + moveRidge + drift) * pressure / scale);
+      vec2 moveRidge = vec2(0.94, -0.34) * clamp(alongRidge, -0.025, 0.025) * ridge * 0.055;
+      vec2 drift = sweep * sky * 0.11;
+      vec2 displacement = (bend + sway + moveRidge + drift) * (1.0 - trunk);
+      vec2 uv = sourceAt(screen - displacement * pressure / scale);
       vec3 frame = mix(texture2D(previousFrame, uv).rgb, texture2D(currentFrame, uv).rgb, dissolve);
-      gl_FragColor = vec4(frame, terrain.r * 0.25 + terrain.g * 0.65 + terrain.b);
+      float brushMaterial = dot(terrain, vec3(0.25, 0.65, 1.0));
+      gl_FragColor = vec4(frame, mix(brushMaterial, 0.65, trunk));
     }
   `;
 
+  const brushSpacing = 15;
   const brushCommon = `
     precision highp float;
     uniform sampler2D warpedFrame;
     uniform vec2 viewport;
     uniform vec2 brushGrid;
     varying vec2 screen;
+    const float spacing = ${brushSpacing.toFixed(1)};
 
     vec2 framebufferUv(vec2 point) { return vec2(point.x, 1.0 - point.y); }
     vec4 scene(vec2 point) { return texture2D(warpedFrame, framebufferUv(point)); }
@@ -75,7 +86,7 @@
     vec2 variation(vec2 id) { return vec2(hash(id + 4.1), hash(id + 27.1)); }
 
     vec2 anchor(vec2 id) {
-      return (id + mix(vec2(0.30), vec2(0.70), variation(id))) * 18.0;
+      return (id + mix(vec2(0.30), vec2(0.70), variation(id))) * spacing;
     }
   `;
 
@@ -104,16 +115,21 @@
       // Softly group similar values into the flatter tones of opaque gouache.
       vec3 steps = color * 22.0;
       color = (floor(steps) + smoothstep(0.19, 0.81, fract(steps))) / 22.0;
-      gl_FragColor = vec4(color, (atan(along.y, along.x) + 3.1415927) / 6.2831853);
+      // Cache the brush family alongside the direction in the single-byte alpha channel.
+      float family = foliage > 0.53 ? 2.0 : (grass > 0.40 ? 1.0 : 0.0);
+      float angleStep = floor((atan(along.y, along.x) + 3.1415927) * (63.0 / 6.2831853) + 0.5);
+      gl_FragColor = vec4(color, (family * 64.0 + angleStep) / 255.0);
     }
   `;
 
   const paintSource = brushCommon + `
     uniform sampler2D brushTable;
+    uniform sampler2D brushAtlas;
+    uniform bool hasBrushAtlas;
 
     void main() {
       vec2 paper = screen * viewport;
-      vec2 cell = floor(paper / 18.0);
+      vec2 cell = floor(paper / spacing);
       vec3 underpaint = scene(screen).rgb;
       vec3 colors = vec3(0.0);
       float total = 0.0;
@@ -122,22 +138,28 @@
           vec2 id = clamp(cell + vec2(float(x), float(y)), vec2(0.0), brushGrid - 1.0);
           if (any(notEqual(id, cell + vec2(float(x), float(y))))) continue;
           vec2 offset = paper - anchor(id);
-          if (dot(offset, offset) > 504.0) continue;
+          if (dot(offset, offset) > 380.0) continue;
           vec4 brush = texture2D(brushTable, framebufferUv((id + 0.5) / brushGrid));
-          float angle = brush.a * 6.2831853 - 3.1415927;
+          float encoded = floor(brush.a * 255.0 + 0.5);
+          float angle = mod(encoded, 64.0) * (6.2831853 / 63.0) - 3.1415927;
           vec2 along = vec2(cos(angle), sin(angle));
           vec2 across = vec2(-along.y, along.x);
           vec2 seed = variation(id);
-          float t = dot(offset, along) / mix(15.5, 21.0, seed.x);
-          float taper = 1.0 - 0.40 * smoothstep(-0.02, 1.0, t);
-          float b = dot(offset, across) / (mix(7.3, 11.0, seed.y) * taper);
-          float outline = t * t * abs(t) + b * b;
-          outline += (hash(floor(vec2(t * 7.0, b * 9.0)) + id * 7.0) - 0.5) * 0.083;
-          float opacity = 1.0 - smoothstep(0.64, 1.03, outline);
+          float row = floor(encoded / 64.0);
+          float grass = 1.0 - step(0.5, abs(row - 1.0));
+          float foliage = step(1.5, row);
+          float column = floor(hash(id + vec2(71.2, 14.7)) * 4.0);
+          float t = dot(offset, along) / (mix(13.8, 17.0, seed.x) * mix(1.0, 0.78, foliage));
+          float b = dot(offset, across) / (mix(6.0, 8.1, seed.y) * mix(1.0, 0.73, grass));
+          if (max(abs(t), abs(b)) > 1.0) continue;
+          vec2 local = vec2(seed.x < 0.5 ? -t : t, b);
+          vec2 atlasUv = (vec2(column, row) + 0.5 + local * vec2(0.45, 0.42)) / vec2(4.0, 3.0);
+          float ink = texture2D(brushAtlas, atlasUv).r;
+          float opacity = hasBrushAtlas
+            ? smoothstep(0.035, 0.82, ink)
+            : 1.0 - smoothstep(0.62, 1.0, t * t * abs(t) + b * b);
           if (opacity <= 0.0) continue;
-          float streak = sin(b * 15.0 + seed.x * 8.0) * (1.0 - min(1.0, abs(t)));
-          float dryEdge = smoothstep(0.68, 0.94, outline) * (0.018 + 0.014 * streak);
-          vec3 pigment = brush.rgb + streak * 0.012 + dryEdge * (seed.y - 0.29);
+          vec3 pigment = brush.rgb + (ink - 0.55) * 0.032;
           float weight = opacity * mix(0.72, 1.35, seed.x);
           weight *= 1.0 - 0.60 * smoothstep(0.12, 0.47, length(underpaint - pigment));
           colors += pigment * weight;
@@ -182,6 +204,12 @@
       [.28,.57],[.25,.59],[.20,.57]]);
     region('#0b0', [[.328,.61],[.34,.56],[.35,.575],[.365,.55],[.38,.57],
       [.39,.54],[.41,.57],[.42,.64],[.36,.65]]);
+    // Keep the two olive trunks planted, including the bases where they meet the stone wall.
+    ctx.filter = 'blur(2px)';
+    region('#fff', [[.101,.482],[.119,.487],[.107,.550],[.112,.577],
+      [.093,.596],[.074,.592],[.084,.570],[.090,.529]]);
+    region('#fff', [[.239,.538],[.254,.542],[.243,.585],[.252,.621],
+      [.226,.632],[.216,.625],[.224,.600],[.227,.564]]);
     return map;
   }
 
@@ -215,6 +243,7 @@
   function createPainter() {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
     if (!gl) return null;
+    gl.disable(gl.DITHER);
 
     function compile(type, source) {
       const shader = gl.createShader(type);
@@ -246,7 +275,7 @@
         'aspect', 'cursor', 'stroke', 'pressure',
       ]);
       brushes = pass(vertex, brushSource, ['warpedFrame', 'viewport', 'brushGrid']);
-      paint = pass(vertex, paintSource, ['warpedFrame', 'brushTable', 'viewport', 'brushGrid']);
+      paint = pass(vertex, paintSource, ['warpedFrame', 'brushTable', 'brushAtlas', 'hasBrushAtlas', 'viewport', 'brushGrid']);
       gl.deleteShader(vertex);
     } catch (error) {
       console.warn('The painting effect could not start.', error);
@@ -292,6 +321,18 @@
 
     const warpedFrame = target(3, gl.LINEAR);
     const brushTable = target(4, gl.NEAREST);
+    texture(5);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+    const atlas = new Image();
+    let hasBrushAtlas = false;
+    atlas.onload = () => {
+      if (gl.isContextLost()) return;
+      gl.activeTexture(gl.TEXTURE5);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, atlas);
+      hasBrushAtlas = true;
+      scheduleDraw();
+    };
+    atlas.src = 'assets/gouache-brush-atlas.png';
     let current = 0;
     let frames = 0;
     let sourceAspect = 16 / 9;
@@ -310,8 +351,8 @@
         const width = illustration.clientWidth;
         const height = illustration.clientHeight;
         if (!width || !height) return;
-        const gridWidth = Math.ceil(width / 18);
-        const gridHeight = Math.ceil(height / 18);
+        const gridWidth = Math.ceil(width / brushSpacing);
+        const gridHeight = Math.ceil(height / brushSpacing);
         const viewAspect = width / height;
         const cropX = Math.min(1, viewAspect / sourceAspect);
         const cropY = Math.min(1, sourceAspect / viewAspect);
@@ -351,6 +392,8 @@
         gl.useProgram(paint.program);
         gl.uniform1i(paint.uniforms.warpedFrame, 3);
         gl.uniform1i(paint.uniforms.brushTable, 4);
+        gl.uniform1i(paint.uniforms.brushAtlas, 5);
+        gl.uniform1i(paint.uniforms.hasBrushAtlas, hasBrushAtlas ? 1 : 0);
         gl.uniform2f(paint.uniforms.viewport, width, height);
         gl.uniform2f(paint.uniforms.brushGrid, gridWidth, gridHeight);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
