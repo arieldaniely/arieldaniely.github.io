@@ -8,159 +8,182 @@
     }
   `;
 
-  const fragmentSource = `
+  const warpSource = `
     precision highp float;
-
     uniform sampler2D previousFrame;
     uniform sampler2D currentFrame;
-    uniform sampler2D oilPainting;
-    uniform sampler2D videoPoster;
-    uniform bool hasOilPainting;
+    uniform sampler2D terrainMap;
     uniform float dissolve;
     uniform vec2 crop;
     uniform vec2 cropCenter;
-    uniform vec2 viewport;
     uniform float aspect;
     uniform vec2 cursor;
     uniform vec2 stroke;
     uniform float pressure;
     varying vec2 screen;
 
-    float hash(vec2 point) {
-      return fract(sin(dot(point, vec2(117.3, 271.9))) * 43758.5453);
+    vec2 sourceAt(vec2 point) {
+      return cropCenter + (point - 0.5) * crop * 0.895;
     }
 
-    float noise(vec2 point) {
-      vec2 cell = floor(point);
-      vec2 f = fract(point);
-      f = f * f * (3.0 - 2.0 * f);
-      return mix(mix(hash(cell), hash(cell + vec2(1, 0)), f.x),
-                 mix(hash(cell + vec2(0, 1)), hash(cell + vec2(1, 1)), f.x), f.y);
-    }
-
-    vec3 pigment(vec2 point) {
-      return mix(texture2D(previousFrame, point).rgb, texture2D(currentFrame, point).rgb, dissolve);
-    }
-
-    float value(vec3 pigmentColor) {
-      return dot(pigmentColor, vec3(0.299, 0.587, 0.114));
-    }
-
-    vec3 lightPainting(vec2 point) {
-      // Take the changing light from the video and the pigment from the painting.
-      vec3 oil = texture2D(oilPainting, point).rgb;
-      vec3 localChange = pigment(point) - texture2D(videoPoster, point).rgb;
-      vec3 live = vec3(0.0);
-      vec3 reference = vec3(0.0);
-      for (int y = -1; y <= 1; y += 2) {
-        for (int x = -1; x <= 1; x += 2) {
-          vec2 samplePoint = point + vec2(float(x) * 0.014, float(y) * 0.024);
-          live += pigment(samplePoint) * 0.25;
-          reference += texture2D(videoPoster, samplePoint).rgb * 0.25;
-        }
-      }
-      vec3 exposure = clamp((live + 0.085) / (reference + 0.085), 0.25, 2.7);
-      vec3 movement = localChange - (live - reference);
-      return oil * exposure + (live - reference) * 0.13 + movement * 0.27;
-    }
-
-    vec2 brushDirection(vec2 point, vec2 pixelUv, vec2 paperPoint, out float detail) {
-      vec2 dx = vec2(pixelUv.x * 5.0, 0.0);
-      vec2 dy = vec2(0.0, pixelUv.y * 5.0);
-      vec3 gx = pigment(point + dx) - pigment(point - dx);
-      vec3 gy = pigment(point + dy) - pigment(point - dy);
-      float xx = dot(gx, gx);
-      float yy = dot(gy, gy);
-      float xy = dot(gx, gy);
-
-      // The dominant normal comes from the color gradients. Turn it along the contour.
-      vec2 tensor = vec2(xx - yy, 2.0 * xy);
-      detail = smoothstep(0.001, 0.035, length(tensor));
-      float contour = 0.5 * atan(tensor.y, tensor.x + 0.000001) + 1.5707963;
-      float wash = (noise(paperPoint / 115.0) - 0.5) * 1.35;
-      vec2 base = vec2(cos(wash), sin(wash));
-      vec2 tangent = vec2(cos(contour), sin(contour));
-      tangent *= dot(base, tangent) < 0.0 ? -1.0 : 1.0;
-      return normalize(mix(base, tangent, detail));
-    }
-
-    vec3 layPaint(vec2 paper, vec2 uv, vec2 pixelUv, vec3 ground) {
-      const float spacing = 20.0;
-      vec2 cell = floor(paper / spacing);
-      vec3 accumulated = vec3(0.0);
-      float total = 0.0;
-
-      // Each stroke has one center, direction and footprint across all its pixels.
-      for (int y = -1; y <= 1; y++) {
-        for (int x = -1; x <= 1; x++) {
-          vec2 id = cell + vec2(float(x), float(y));
-          vec2 variation = vec2(hash(id), hash(id + 27.1));
-          vec2 anchor = (id + mix(vec2(0.29), vec2(0.71), variation)) * spacing;
-          vec2 delta = paper - anchor;
-          if (dot(delta, delta) > 625.0) continue;
-
-          vec2 point = uv - delta * pixelUv;
-          float detail;
-          vec2 along = brushDirection(point, pixelUv, anchor, detail);
-          vec2 across = vec2(-along.y, along.x);
-          float halfLength = mix(17.0, 23.0, variation.x) * mix(1.0, 0.82, detail);
-          float halfWidth = mix(6.0, 10.0, variation.y) * mix(1.0, 0.73, detail);
-          float lengthwise = dot(delta, along) / halfLength;
-          float taper = mix(1.0, 0.6, smoothstep(0.1, 1.0, lengthwise));
-          float crosswise = dot(delta, across) / (halfWidth * taper);
-          vec2 local = vec2(lengthwise, crosswise);
-          float edge = pow(abs(lengthwise), 2.8) + crosswise * crosswise;
-          edge += (noise(local * vec2(4.0, 9.0) + id) - 0.5) * 0.2;
-          float coverage = 1.0 - smoothstep(0.61, 1.05, edge);
-          if (coverage <= 0.0) continue;
-
-          vec2 sampleStep = along * pixelUv * halfLength * 0.46;
-          vec3 color = pigment(point) * 0.6
-            + (pigment(point + sampleStep) + pigment(point - sampleStep)) * 0.2;
-          float tooth = noise(local * vec2(2.7, 12.0) + id);
-          float shadow = noise(local * vec2(2.7, 12.0) + id + vec2(0.12, 0.38));
-          float litEdge = (crosswise + 0.7) * 4.5;
-          float shadedEdge = (crosswise - 0.76) * 5.0;
-          float rim = exp(-litEdge * litEdge) - exp(-shadedEdge * shadedEdge);
-          color += (tooth - shadow) * 0.048 + rim * 0.027;
-          float weight = coverage * mix(0.72, 1.45, hash(id + 9.8))
-            * (1.0 - 0.62 * smoothstep(0.026, 0.20, length(ground - color)));
-          accumulated += color * weight;
-          total += weight;
-        }
-      }
-
-      return mix(ground, accumulated / max(total, 0.001), min(total, 1.0) * 0.86);
+    float materialFalloff(float here, float underCursor, float distance, float radius) {
+      return here * mix(0.32, 1.0, underCursor) * (1.0 - smoothstep(0.0, radius, distance));
     }
 
     void main() {
       vec2 scale = vec2(aspect, 1.0);
+      vec2 source = sourceAt(screen);
+      vec3 terrain = texture2D(terrainMap, source).rgb;
+      vec3 touched = texture2D(terrainMap, sourceAt(cursor)).rgb;
       vec2 offset = (screen - cursor) * scale;
-      float distanceToBrush = length(offset);
-      float falloff = (1.0 - smoothstep(0.025, 0.46, distanceToBrush)) * pressure;
-      float depth = smoothstep(0.18, 0.96, screen.y);
-      vec2 pan = (cursor - vec2(0.5)) * pressure * mix(0.020, 0.052, depth);
-      vec2 curl = vec2(-offset.y, offset.x) * 0.17;
-      vec2 wakes = stroke * (0.64 + depth * 0.38) + curl + offset * 0.14;
-      vec2 warped = screen - pan - wakes / scale * falloff;
-      vec2 uv = cropCenter + (warped - 0.5) * crop * 0.895;
+      float distance = length(offset);
+      vec2 sweep = stroke * 0.78 + offset * 0.21;
+      float grass = materialFalloff(terrain.r, touched.r, distance, 0.27);
+      float trees = materialFalloff(terrain.g, touched.g, distance, 0.30);
+      float ridge = materialFalloff(terrain.b, touched.b, distance, 0.39);
+      float sky = (1.0 - max(terrain.r, max(terrain.g, terrain.b)))
+        * (1.0 - smoothstep(0.0, 0.43, distance));
 
-      if (hasOilPainting) {
-        vec3 color = lightPainting(uv);
-        gl_FragColor = vec4(color, 1.0);
-        return;
-      }
-
-      // Move both the pigment and stroke footprints with the pointer.
-      vec2 paper = warped * viewport;
-      vec3 ground = pigment(uv);
-      vec3 color = layPaint(paper, uv, crop * 0.895 / viewport, ground);
-      color += (noise(paper * 0.68) - 0.5) * 0.012;
-      color += vec3(0.032, 0.021, 0.007) * falloff * (0.4 + value(ground));
-      color = mix(vec3(value(color)), color, 1.12);
-      gl_FragColor = vec4(color, 1.0);
+      // Grass flexes in bands, foliage sways in clusters, and ridges barely shift.
+      float blades = 0.84 + 0.16 * sin(source.x * 160.0 + source.y * 28.0);
+      vec2 bend = vec2(sweep.x * 1.26, sweep.y * 0.70 + abs(sweep.x) * 0.27) * grass * blades;
+      vec2 sway = (vec2(sweep.x, sweep.y * 0.46) * 0.73
+        + vec2(-offset.y, offset.x) * 0.11) * trees;
+      float alongRidge = dot(sweep, vec2(0.94, -0.34));
+      vec2 moveRidge = vec2(0.94, -0.34) * alongRidge * ridge * 0.28;
+      vec2 drift = sweep * sky * 0.24;
+      vec2 uv = sourceAt(screen - (bend + sway + moveRidge + drift) * pressure / scale);
+      vec3 frame = mix(texture2D(previousFrame, uv).rgb, texture2D(currentFrame, uv).rgb, dissolve);
+      gl_FragColor = vec4(frame, terrain.r * 0.25 + terrain.g * 0.65 + terrain.b);
     }
   `;
+
+  const brushCommon = `
+    precision highp float;
+    uniform sampler2D warpedFrame;
+    uniform vec2 viewport;
+    uniform vec2 brushGrid;
+    varying vec2 screen;
+
+    vec2 framebufferUv(vec2 point) { return vec2(point.x, 1.0 - point.y); }
+    vec4 scene(vec2 point) { return texture2D(warpedFrame, framebufferUv(point)); }
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(117.3, 271.9))) * 43758.5453);
+    }
+
+    vec2 variation(vec2 id) { return vec2(hash(id + 4.1), hash(id + 27.1)); }
+
+    vec2 anchor(vec2 id) {
+      return (id + mix(vec2(0.30), vec2(0.70), variation(id))) * 18.0;
+    }
+  `;
+
+  const brushSource = brushCommon + `
+    void main() {
+      vec2 id = floor(screen * brushGrid);
+      vec2 point = anchor(id) / viewport;
+      vec2 px = vec2(5.0, 0.0) / viewport;
+      vec2 py = vec2(0.0, 5.0) / viewport;
+      vec4 ink = scene(point);
+      vec3 gx = scene(point + px).rgb - scene(point - px).rgb;
+      vec3 gy = scene(point + py).rgb - scene(point - py).rgb;
+      vec2 tensor = vec2(dot(gx, gx) - dot(gy, gy), 2.0 * dot(gx, gy));
+      float contour = 0.5 * atan(tensor.y, tensor.x + 0.000001) + 1.5707963;
+      float grass = 1.0 - smoothstep(0.12, 0.24, abs(ink.a - 0.25));
+      float foliage = 1.0 - smoothstep(0.10, 0.20, abs(ink.a - 0.65));
+      float regionalAngle = mix(-0.18, -1.05, grass) + foliage * 0.60;
+      regionalAngle += (hash(floor(id / 3.0)) - 0.5) * 0.58;
+      vec2 regional = vec2(cos(regionalAngle), sin(regionalAngle));
+      vec2 tangent = vec2(cos(contour), sin(contour));
+      tangent *= dot(tangent, regional) < 0.0 ? -1.0 : 1.0;
+      vec2 along = normalize(mix(regional, tangent, smoothstep(0.004, 0.09, length(tensor)) * 0.91));
+      vec2 stepAlong = along * 6.0 / viewport;
+      vec3 color = ink.rgb * 0.54
+        + (scene(point + stepAlong).rgb + scene(point - stepAlong).rgb) * 0.23;
+      // Softly group similar values into the flatter tones of opaque gouache.
+      vec3 steps = color * 22.0;
+      color = (floor(steps) + smoothstep(0.19, 0.81, fract(steps))) / 22.0;
+      gl_FragColor = vec4(color, (atan(along.y, along.x) + 3.1415927) / 6.2831853);
+    }
+  `;
+
+  const paintSource = brushCommon + `
+    uniform sampler2D brushTable;
+
+    void main() {
+      vec2 paper = screen * viewport;
+      vec2 cell = floor(paper / 18.0);
+      vec3 underpaint = scene(screen).rgb;
+      vec3 colors = vec3(0.0);
+      float total = 0.0;
+      for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+          vec2 id = clamp(cell + vec2(float(x), float(y)), vec2(0.0), brushGrid - 1.0);
+          if (any(notEqual(id, cell + vec2(float(x), float(y))))) continue;
+          vec2 offset = paper - anchor(id);
+          if (dot(offset, offset) > 504.0) continue;
+          vec4 brush = texture2D(brushTable, framebufferUv((id + 0.5) / brushGrid));
+          float angle = brush.a * 6.2831853 - 3.1415927;
+          vec2 along = vec2(cos(angle), sin(angle));
+          vec2 across = vec2(-along.y, along.x);
+          vec2 seed = variation(id);
+          float t = dot(offset, along) / mix(15.5, 21.0, seed.x);
+          float taper = 1.0 - 0.40 * smoothstep(-0.02, 1.0, t);
+          float b = dot(offset, across) / (mix(7.3, 11.0, seed.y) * taper);
+          float outline = t * t * abs(t) + b * b;
+          outline += (hash(floor(vec2(t * 7.0, b * 9.0)) + id * 7.0) - 0.5) * 0.083;
+          float opacity = 1.0 - smoothstep(0.64, 1.03, outline);
+          if (opacity <= 0.0) continue;
+          float streak = sin(b * 15.0 + seed.x * 8.0) * (1.0 - min(1.0, abs(t)));
+          float dryEdge = smoothstep(0.68, 0.94, outline) * (0.018 + 0.014 * streak);
+          vec3 pigment = brush.rgb + streak * 0.012 + dryEdge * (seed.y - 0.29);
+          float weight = opacity * mix(0.72, 1.35, seed.x);
+          weight *= 1.0 - 0.60 * smoothstep(0.12, 0.47, length(underpaint - pigment));
+          colors += pigment * weight;
+          total += weight;
+        }
+      }
+
+      vec3 color = mix(underpaint, colors / max(total, 0.001), min(1.0, total) * 0.9);
+      float paperTooth = (hash(floor(paper * 0.85)) - 0.5) * 0.013;
+      gl_FragColor = vec4(color + paperTooth, 1.0);
+    }
+  `;
+
+  function makeTerrainMap() {
+    const map = document.createElement('canvas');
+    map.width = 512;
+    map.height = 288;
+    const ctx = map.getContext('2d');
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, map.width, map.height);
+    ctx.filter = 'blur(5px)';
+
+    function region(color, points) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      points.forEach(([x, y], index) => {
+        if (index === 0) ctx.moveTo(x * map.width, y * map.height);
+        else ctx.lineTo(x * map.width, y * map.height);
+      });
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // These boundaries use normalized coordinates of the original video, before cropping.
+    region('#00f', [[-.1,.54],[.11,.47],[.30,.43],[.46,.45],[.64,.49],
+      [.77,.43],[.89,.41],[1.1,.34],[1.1,1.1],[-.1,1.1]]);
+    region('#f00', [[-.1,.66],[.10,.69],[.27,.70],[.44,.75],[.65,.77],
+      [.83,.75],[1.1,.68],[1.1,1.1],[-.1,1.1]]);
+    region('#0f0', [[-.04,.32],[.04,.30],[.10,.36],[.11,.40],[.16,.40],
+      [.20,.43],[.18,.49],[.13,.53],[.09,.53],[.04,.49],[-.04,.47]]);
+    region('#0f0', [[.18,.51],[.21,.47],[.27,.47],[.31,.49],[.31,.54],
+      [.28,.57],[.25,.59],[.20,.57]]);
+    region('#0b0', [[.328,.61],[.34,.56],[.35,.575],[.365,.55],[.38,.57],
+      [.39,.54],[.41,.57],[.42,.64],[.36,.65]]);
+    return map;
+  }
 
   const speed = 0.16;
   const defaultDissolve = 1000 / (24 * speed);
@@ -203,85 +226,133 @@
       return shader;
     }
 
-    let program;
-    try {
-      program = gl.createProgram();
-      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
-      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+    function pass(vertex, source, names) {
+      const program = gl.createProgram();
+      const fragment = compile(gl.FRAGMENT_SHADER, source);
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.bindAttribLocation(program, 0, 'position');
       gl.linkProgram(program);
+      gl.deleteShader(fragment);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      return { program, uniforms: Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) };
+    }
+
+    let warp, brushes, paint;
+    try {
+      const vertex = compile(gl.VERTEX_SHADER, vertexSource);
+      warp = pass(vertex, warpSource, [
+        'previousFrame', 'currentFrame', 'terrainMap', 'dissolve', 'crop', 'cropCenter',
+        'aspect', 'cursor', 'stroke', 'pressure',
+      ]);
+      brushes = pass(vertex, brushSource, ['warpedFrame', 'viewport', 'brushGrid']);
+      paint = pass(vertex, paintSource, ['warpedFrame', 'brushTable', 'viewport', 'brushGrid']);
+      gl.deleteShader(vertex);
     } catch (error) {
       console.warn('The painting effect could not start.', error);
       return null;
     }
 
-    gl.useProgram(program);
-    const uniforms = Object.fromEntries([
-      'previousFrame', 'currentFrame', 'oilPainting', 'videoPoster', 'hasOilPainting',
-      'dissolve', 'crop', 'cropCenter', 'viewport', 'aspect', 'cursor', 'stroke', 'pressure',
-    ].map((name) => [name, gl.getUniformLocation(program, name)]));
     const geometry = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const position = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    const textures = [0, 1, 2, 3].map((unit) => {
-      const texture = gl.createTexture();
+    function texture(unit, filter = gl.LINEAR) {
       gl.activeTexture(gl.TEXTURE0 + unit);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
+      const image = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, image);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
-      return texture;
-    });
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+      return image;
+    }
+
+    const videoTextures = [texture(0), texture(1)];
+    texture(2);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, makeTerrainMap());
+
+    function target(unit, filter) {
+      const image = texture(unit, filter);
+      const framebuffer = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, image, 0);
+      return { unit, framebuffer, width: 0, height: 0 };
+    }
+
+    function sizeTarget(target, width, height) {
+      if (target.width === width && target.height === height) return;
+      target.width = width;
+      target.height = height;
+      gl.activeTexture(gl.TEXTURE0 + target.unit);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    }
+
+    const warpedFrame = target(3, gl.LINEAR);
+    const brushTable = target(4, gl.NEAREST);
     let current = 0;
     let frames = 0;
-    let hasOilPainting = false;
     let sourceAspect = 16 / 9;
 
     return {
       hasFrame() { return frames > 0; },
-      setOilPainting(painting, poster) {
-        [painting, poster].forEach((source, index) => {
-          const unit = index + 2;
-          gl.activeTexture(gl.TEXTURE0 + unit);
-          gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
-        });
-        hasOilPainting = true;
-      },
       upload(source) {
         current = 1 - current;
         gl.activeTexture(gl.TEXTURE0 + current);
-        gl.bindTexture(gl.TEXTURE_2D, textures[current]);
+        gl.bindTexture(gl.TEXTURE_2D, videoTextures[current]);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
         sourceAspect = (source.videoWidth || source.naturalWidth) / (source.videoHeight || source.naturalHeight);
         frames += 1;
       },
       draw(blend) {
-        const viewAspect = canvas.width / canvas.height;
+        const width = illustration.clientWidth;
+        const height = illustration.clientHeight;
+        if (!width || !height) return;
+        const gridWidth = Math.ceil(width / 18);
+        const gridHeight = Math.ceil(height / 18);
+        const viewAspect = width / height;
         const cropX = Math.min(1, viewAspect / sourceAspect);
         const cropY = Math.min(1, sourceAspect / viewAspect);
-        const positionX = illustration.clientWidth < 760 ? 0.28 : 0.5;
+        const positionX = width < 760 ? 0.28 : 0.5;
 
+        sizeTarget(warpedFrame, canvas.width, canvas.height);
+        sizeTarget(brushTable, gridWidth, gridHeight);
+
+        // Warp the interpolated video before extracting any brush color or direction.
+        gl.bindFramebuffer(gl.FRAMEBUFFER, warpedFrame.framebuffer);
         gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.uniform1i(uniforms.previousFrame, frames > 1 ? 1 - current : current);
-        gl.uniform1i(uniforms.currentFrame, current);
-        gl.uniform1i(uniforms.oilPainting, 2);
-        gl.uniform1i(uniforms.videoPoster, 3);
-        gl.uniform1i(uniforms.hasOilPainting, hasOilPainting ? 1 : 0);
-        gl.uniform1f(uniforms.dissolve, blend);
-        gl.uniform2f(uniforms.crop, cropX, cropY);
-        gl.uniform2f(uniforms.cropCenter, cropX * 0.5 + (1 - cropX) * positionX, cropY * 0.5 + (1 - cropY) * 0.53);
-        gl.uniform2f(uniforms.viewport, illustration.clientWidth, illustration.clientHeight);
-        gl.uniform1f(uniforms.aspect, viewAspect);
-        gl.uniform2f(uniforms.cursor, brush.x, brush.y);
-        gl.uniform2f(uniforms.stroke, brush.dx, brush.dy);
-        gl.uniform1f(uniforms.pressure, brush.pressure);
+        gl.useProgram(warp.program);
+        const u = warp.uniforms;
+        gl.uniform1i(u.previousFrame, frames > 1 ? 1 - current : current);
+        gl.uniform1i(u.currentFrame, current);
+        gl.uniform1i(u.terrainMap, 2);
+        gl.uniform1f(u.dissolve, blend);
+        gl.uniform2f(u.crop, cropX, cropY);
+        gl.uniform2f(u.cropCenter, cropX * 0.5 + (1 - cropX) * positionX, cropY * 0.5 + (1 - cropY) * 0.53);
+        gl.uniform1f(u.aspect, viewAspect);
+        gl.uniform2f(u.cursor, brush.x, brush.y);
+        gl.uniform2f(u.stroke, brush.dx, brush.dy);
+        gl.uniform1f(u.pressure, brush.pressure);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        // One pixel per brush caches the color and direction for the final pass.
+        gl.bindFramebuffer(gl.FRAMEBUFFER, brushTable.framebuffer);
+        gl.viewport(0, 0, gridWidth, gridHeight);
+        gl.useProgram(brushes.program);
+        gl.uniform1i(brushes.uniforms.warpedFrame, 3);
+        gl.uniform2f(brushes.uniforms.viewport, width, height);
+        gl.uniform2f(brushes.uniforms.brushGrid, gridWidth, gridHeight);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(paint.program);
+        gl.uniform1i(paint.uniforms.warpedFrame, 3);
+        gl.uniform1i(paint.uniforms.brushTable, 4);
+        gl.uniform2f(paint.uniforms.viewport, width, height);
+        gl.uniform2f(paint.uniforms.brushGrid, gridWidth, gridHeight);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       },
     };
@@ -451,21 +522,12 @@
 
   if (painter) {
     const poster = new Image();
-    const painting = new Image();
     poster.onload = () => {
       if (!painter || painter.hasFrame()) return;
       painter.upload(poster);
       scheduleDraw();
     };
     poster.src = video.poster;
-    painting.src = illustration.dataset.paintingSrc;
-    Promise.all([painting.decode(), poster.decode()]).then(() => {
-      if (!painter) return;
-      painter.setOilPainting(painting, poster);
-      scheduleDraw();
-    }).catch(() => {
-      // The video can still use the procedural strokes if either image fails.
-    });
   }
   resize();
   updatePlaybackLabel();
