@@ -13,6 +13,9 @@
 
     uniform sampler2D previousFrame;
     uniform sampler2D currentFrame;
+    uniform sampler2D oilPainting;
+    uniform sampler2D videoPoster;
+    uniform bool hasOilPainting;
     uniform float dissolve;
     uniform vec2 crop;
     uniform vec2 cropCenter;
@@ -41,6 +44,24 @@
 
     float value(vec3 pigmentColor) {
       return dot(pigmentColor, vec3(0.299, 0.587, 0.114));
+    }
+
+    vec3 lightPainting(vec2 point) {
+      // Take the changing light from the video and the pigment from the painting.
+      vec3 oil = texture2D(oilPainting, point).rgb;
+      vec3 localChange = pigment(point) - texture2D(videoPoster, point).rgb;
+      vec3 live = vec3(0.0);
+      vec3 reference = vec3(0.0);
+      for (int y = -1; y <= 1; y += 2) {
+        for (int x = -1; x <= 1; x += 2) {
+          vec2 samplePoint = point + vec2(float(x) * 0.014, float(y) * 0.024);
+          live += pigment(samplePoint) * 0.25;
+          reference += texture2D(videoPoster, samplePoint).rgb * 0.25;
+        }
+      }
+      vec3 exposure = clamp((live + 0.085) / (reference + 0.085), 0.25, 2.7);
+      vec3 movement = localChange - (live - reference);
+      return oil * exposure + (live - reference) * 0.13 + movement * 0.27;
     }
 
     vec2 brushDirection(vec2 point, vec2 pixelUv, vec2 paperPoint, out float detail) {
@@ -124,6 +145,12 @@
       vec2 warped = screen - pan - wakes / scale * falloff;
       vec2 uv = cropCenter + (warped - 0.5) * crop * 0.895;
 
+      if (hasOilPainting) {
+        vec3 color = lightPainting(uv);
+        gl_FragColor = vec4(color, 1.0);
+        return;
+      }
+
       // Move both the pigment and stroke footprints with the pointer.
       vec2 paper = warped * viewport;
       vec3 ground = pigment(uv);
@@ -190,7 +217,8 @@
 
     gl.useProgram(program);
     const uniforms = Object.fromEntries([
-      'previousFrame', 'currentFrame', 'dissolve', 'crop', 'cropCenter', 'viewport', 'aspect', 'cursor', 'stroke', 'pressure',
+      'previousFrame', 'currentFrame', 'oilPainting', 'videoPoster', 'hasOilPainting',
+      'dissolve', 'crop', 'cropCenter', 'viewport', 'aspect', 'cursor', 'stroke', 'pressure',
     ].map((name) => [name, gl.getUniformLocation(program, name)]));
     const geometry = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
@@ -199,21 +227,33 @@
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
-    const textures = [0, 1].map(() => {
+    const textures = [0, 1, 2, 3].map((unit) => {
       const texture = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
       return texture;
     });
     let current = 0;
     let frames = 0;
+    let hasOilPainting = false;
     let sourceAspect = 16 / 9;
 
     return {
       hasFrame() { return frames > 0; },
+      setOilPainting(painting, poster) {
+        [painting, poster].forEach((source, index) => {
+          const unit = index + 2;
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+        });
+        hasOilPainting = true;
+      },
       upload(source) {
         current = 1 - current;
         gl.activeTexture(gl.TEXTURE0 + current);
@@ -231,6 +271,9 @@
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform1i(uniforms.previousFrame, frames > 1 ? 1 - current : current);
         gl.uniform1i(uniforms.currentFrame, current);
+        gl.uniform1i(uniforms.oilPainting, 2);
+        gl.uniform1i(uniforms.videoPoster, 3);
+        gl.uniform1i(uniforms.hasOilPainting, hasOilPainting ? 1 : 0);
         gl.uniform1f(uniforms.dissolve, blend);
         gl.uniform2f(uniforms.crop, cropX, cropY);
         gl.uniform2f(uniforms.cropCenter, cropX * 0.5 + (1 - cropX) * positionX, cropY * 0.5 + (1 - cropY) * 0.53);
@@ -408,12 +451,21 @@
 
   if (painter) {
     const poster = new Image();
+    const painting = new Image();
     poster.onload = () => {
       if (!painter || painter.hasFrame()) return;
       painter.upload(poster);
       scheduleDraw();
     };
     poster.src = video.poster;
+    painting.src = illustration.dataset.paintingSrc;
+    Promise.all([painting.decode(), poster.decode()]).then(() => {
+      if (!painter) return;
+      painter.setOilPainting(painting, poster);
+      scheduleDraw();
+    }).catch(() => {
+      // The video can still use the procedural strokes if either image fails.
+    });
   }
   resize();
   updatePlaybackLabel();
