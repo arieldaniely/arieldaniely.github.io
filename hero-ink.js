@@ -43,19 +43,73 @@
       return dot(pigmentColor, vec3(0.299, 0.587, 0.114));
     }
 
-    // Sample four small patches along and across the local brush direction.
-    // Prefer patches with consistent color so ridges remain close to edges in the image.
-    vec4 paintPatch(vec2 origin, vec2 along, vec2 across, vec3 center) {
-      vec3 a = pigment(origin + along * 0.65 + across * 0.23);
-      vec3 b = pigment(origin + along * 1.47 + across * 0.46);
-      vec3 c = pigment(origin + along * 0.38 + across * 1.2);
-      vec3 d = pigment(origin + along * 1.24 + across * 1.43);
-      vec3 mean = (a + b + c + d + center * 0.4) / 4.4;
-      vec4 tones = vec4(value(a), value(b), value(c), value(d));
-      vec4 delta = tones - value(mean);
-      float deviation = dot(delta, delta) * 0.25;
-      float weight = 1.0 / (0.0028 + deviation + abs(value(mean) - value(center)) * 0.015);
-      return vec4(mean * weight, weight);
+    vec2 brushDirection(vec2 point, vec2 pixelUv, vec2 paperPoint, out float detail) {
+      vec2 dx = vec2(pixelUv.x * 5.0, 0.0);
+      vec2 dy = vec2(0.0, pixelUv.y * 5.0);
+      vec3 gx = pigment(point + dx) - pigment(point - dx);
+      vec3 gy = pigment(point + dy) - pigment(point - dy);
+      float xx = dot(gx, gx);
+      float yy = dot(gy, gy);
+      float xy = dot(gx, gy);
+
+      // The dominant normal comes from the color gradients. Turn it along the contour.
+      vec2 tensor = vec2(xx - yy, 2.0 * xy);
+      detail = smoothstep(0.001, 0.035, length(tensor));
+      float contour = 0.5 * atan(tensor.y, tensor.x + 0.000001) + 1.5707963;
+      float wash = (noise(paperPoint / 115.0) - 0.5) * 1.35;
+      vec2 base = vec2(cos(wash), sin(wash));
+      vec2 tangent = vec2(cos(contour), sin(contour));
+      tangent *= dot(base, tangent) < 0.0 ? -1.0 : 1.0;
+      return normalize(mix(base, tangent, detail));
+    }
+
+    vec3 layPaint(vec2 paper, vec2 uv, vec2 pixelUv, vec3 ground) {
+      const float spacing = 20.0;
+      vec2 cell = floor(paper / spacing);
+      vec3 accumulated = vec3(0.0);
+      float total = 0.0;
+
+      // Each stroke has one center, direction and footprint across all its pixels.
+      for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+          vec2 id = cell + vec2(float(x), float(y));
+          vec2 variation = vec2(hash(id), hash(id + 27.1));
+          vec2 anchor = (id + mix(vec2(0.29), vec2(0.71), variation)) * spacing;
+          vec2 delta = paper - anchor;
+          if (dot(delta, delta) > 625.0) continue;
+
+          vec2 point = uv - delta * pixelUv;
+          float detail;
+          vec2 along = brushDirection(point, pixelUv, anchor, detail);
+          vec2 across = vec2(-along.y, along.x);
+          float halfLength = mix(17.0, 23.0, variation.x) * mix(1.0, 0.82, detail);
+          float halfWidth = mix(6.0, 10.0, variation.y) * mix(1.0, 0.73, detail);
+          float lengthwise = dot(delta, along) / halfLength;
+          float taper = mix(1.0, 0.6, smoothstep(0.1, 1.0, lengthwise));
+          float crosswise = dot(delta, across) / (halfWidth * taper);
+          vec2 local = vec2(lengthwise, crosswise);
+          float edge = pow(abs(lengthwise), 2.8) + crosswise * crosswise;
+          edge += (noise(local * vec2(4.0, 9.0) + id) - 0.5) * 0.2;
+          float coverage = 1.0 - smoothstep(0.61, 1.05, edge);
+          if (coverage <= 0.0) continue;
+
+          vec2 sampleStep = along * pixelUv * halfLength * 0.46;
+          vec3 color = pigment(point) * 0.6
+            + (pigment(point + sampleStep) + pigment(point - sampleStep)) * 0.2;
+          float tooth = noise(local * vec2(2.7, 12.0) + id);
+          float shadow = noise(local * vec2(2.7, 12.0) + id + vec2(0.12, 0.38));
+          float litEdge = (crosswise + 0.7) * 4.5;
+          float shadedEdge = (crosswise - 0.76) * 5.0;
+          float rim = exp(-litEdge * litEdge) - exp(-shadedEdge * shadedEdge);
+          color += (tooth - shadow) * 0.048 + rim * 0.027;
+          float weight = coverage * mix(0.72, 1.45, hash(id + 9.8))
+            * (1.0 - 0.62 * smoothstep(0.026, 0.20, length(ground - color)));
+          accumulated += color * weight;
+          total += weight;
+        }
+      }
+
+      return mix(ground, accumulated / max(total, 0.001), min(total, 1.0) * 0.86);
     }
 
     void main() {
@@ -70,47 +124,12 @@
       vec2 warped = screen - pan - wakes / scale * falloff;
       vec2 uv = cropCenter + (warped - 0.5) * crop * 0.895;
 
-      // Work in image space so the grain follows the same paint as it moves.
-      vec2 board = uv * vec2(1.7777778, 1.0);
-      vec3 center = pigment(uv);
-      float light = value(center);
-      vec2 gradient = vec2(
-        value(pigment(uv + vec2(0.0035, 0))) - value(pigment(uv - vec2(0.0035, 0))),
-        value(pigment(uv + vec2(0, 0.0055))) - value(pigment(uv - vec2(0, 0.0055)))
-      );
-      float angle = noise(board * 8.4) * 1.25 - 0.58;
-      vec2 base = vec2(cos(angle), sin(angle));
-      vec2 tangent = normalize(vec2(-gradient.y, gradient.x) + 0.0001);
-      tangent *= dot(base, tangent) < 0.0 ? -1.0 : 1.0;
-      float detail = smoothstep(0.014, 0.14, length(gradient));
-      vec2 direction = normalize(mix(base, tangent, detail * 0.72));
-      vec2 normal = vec2(-direction.y, direction.x);
-      float dab = noise(board * 66.0);
-      // Anchor the brush to CSS pixels so mobile crops and GPU scaling keep the same texture.
-      vec2 canvasPixel = crop * 0.895 / viewport;
-      vec2 along = direction * canvasPixel * mix(8.5, 12.2, dab) * mix(1.0, 0.72, detail);
-      vec2 across = normal * canvasPixel * mix(2.5, 3.5, dab) * mix(1.0, 0.78, detail);
-      vec2 bristleUv = uv + (dab - 0.5) * along * 0.8;
-      vec4 paint = paintPatch(bristleUv, along, across, center)
-        + paintPatch(bristleUv, -along, across, center)
-        + paintPatch(bristleUv, along, -across, center)
-        + paintPatch(bristleUv, -along, -across, center);
-      vec3 color = mix(paint.rgb / paint.a, center, mix(0.13, 0.27, detail));
-
-      // Fine ridges sit on broad irregular dabs, like bristles dragging through impasto.
+      // Move both the pigment and stroke footprints with the pointer.
       vec2 paper = warped * viewport;
-      float curve = sin(board.x * 8.0 + board.y * 5.0) * 13.0 + noise(board * 7.0) * 21.0;
-      vec2 comb = vec2(paper.x, paper.y + curve);
-      vec2 broadDab = comb / vec2(22.0, 6.8);
-      float body = noise(broadDab);
-      vec2 grooves = comb / vec2(13.0, 2.4) + body * 1.3;
-      float raisedPaint = noise(grooves);
-      float raisedShadow = noise(grooves + vec2(0.08, 0.36));
-      float weave = (noise(board * 530.0) - 0.5) * 0.025;
-      float dabEdge = body - noise(broadDab + vec2(0.10, 0.31));
-      float impasto = (raisedPaint - raisedShadow) * (0.105 + falloff * 0.065) + dabEdge * 0.114;
-      color += (impasto + weave) * (0.63 + light * 0.5);
-      color += vec3(0.032, 0.021, 0.007) * falloff * (0.4 + light);
+      vec3 ground = pigment(uv);
+      vec3 color = layPaint(paper, uv, crop * 0.895 / viewport, ground);
+      color += (noise(paper * 0.68) - 0.5) * 0.012;
+      color += vec3(0.032, 0.021, 0.007) * falloff * (0.4 + value(ground));
       color = mix(vec3(value(color)), color, 1.12);
       gl_FragColor = vec4(color, 1.0);
     }
