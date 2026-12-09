@@ -111,17 +111,6 @@
     Batchfile: '#C1F12E',
   };
 
-  const BANNER_GRADIENTS = [
-    'linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%)',
-    'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
-    'linear-gradient(135deg, #06b6d4 0%, #2563eb 100%)',
-    'linear-gradient(135deg, #10b981 0%, #0284c7 100%)',
-    'linear-gradient(135deg, #f59e0b 0%, #e11d48 100%)',
-    'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
-    'linear-gradient(135deg, #14b8a6 0%, #4f46e5 100%)',
-    'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
-  ];
-
   // Translations (Hebrew RTL + English LTR)
   const I18N = {
     he: {
@@ -135,7 +124,7 @@
       syncedLive: 'מסונכרן בזמן אמת מ-GitHub',
       syncedSnapshot: 'נטען מגיבוי אוטומטי (Snapshot)',
       syncedCache: 'מעודכן מהזיכרון המקומי',
-      defaultBio: 'מפתח תוכנה וקוד פתוח — פרויקטים, כלים דיגיטליים ואתרים חיים המתעדכנים אוטומטית ישירות מ-GitHub.',
+      defaultBio: 'מפתח תוכנה וקוד פתוח. כאן נמצאים האתרים, הכלים והמודלים שאני בונה.',
       ctaPages: 'דפי GitHub Pages חיים',
       ctaProjects: 'לפרויקטים המובילים',
       ctaActivity: 'פעילות ב-GitHub',
@@ -158,8 +147,11 @@
       statForks: 'פיצולים (Forks)',
       statFollowers: 'עוקבים',
       pagesTag: 'מתעדכן אוטומטית',
-      pagesTitle: 'דפי GitHub Pages פעילים',
-      pagesSubtitle: 'כל האתרים והאפליקציות שמתארחים ב-GitHub Pages תחת הפרופיל — מדורגים לפי פופולריות ופעילות, עם תצוגה מקדימה חיה.',
+      pagesTitle: 'אתרים חיים',
+      showcaseSelector: 'בחירת אתר',
+      illustrationHint: 'העבירו את הסמן על האיור',
+      illustrationTouchHint: 'געו באיור',
+      terminalTitle: 'מסוף אינטראקטיבי',
       projectsTag: 'דירוג חכם לפי חשיבות ופעילות',
       projectsTitle: 'פרויקטים נבחרים ומובילים',
       projectsSubtitle: 'מדורג אוטומטית לפי רמת פעילות אחרונה, פופולריות ורלוונטיות — עם חיפוש וסינון בזמן אמת.',
@@ -242,7 +234,7 @@
       syncedLive: 'Live synced with GitHub',
       syncedSnapshot: 'Loaded from auto-sync snapshot',
       syncedCache: 'Loaded from fresh cache',
-      defaultBio: 'Open-source developer — projects, tools, and live GitHub Pages auto-updating directly from GitHub.',
+      defaultBio: 'I build open-source software, web apps, and language models.',
       ctaPages: 'Live GitHub Pages',
       ctaProjects: 'Top Projects',
       ctaActivity: 'GitHub Activity',
@@ -265,8 +257,11 @@
       statForks: 'Total Forks',
       statFollowers: 'Followers',
       pagesTag: 'Auto-Updating',
-      pagesTitle: 'Live GitHub Pages',
-      pagesSubtitle: 'Every active GitHub Pages site under this profile — ranked by popularity and activity, with live preview.',
+      pagesTitle: 'Live Sites',
+      showcaseSelector: 'Choose a site',
+      illustrationHint: 'Move your cursor across the drawing',
+      illustrationTouchHint: 'Touch the drawing',
+      terminalTitle: 'Interactive Terminal',
       projectsTag: 'Smart Importance & Activity Ranking',
       projectsTitle: 'Featured & Top Projects',
       projectsSubtitle: 'Automatically ranked by recent activity, popularity, and relevance — with real-time search and filtering.',
@@ -343,7 +338,8 @@
   // App State
   const state = {
     lang: localStorage.getItem('portfolio_lang') || 'he',
-    theme: localStorage.getItem('portfolio_theme') || 'dark',
+    theme: localStorage.getItem('portfolio_theme') || 'light',
+    selectedPage: null,
     profile: null,
     repos: [],
     events: [],
@@ -369,16 +365,12 @@
   const $ = (id) => document.getElementById(id);
 
   const dom = {
-    navbar: $('navbar'),
-    cursorAura: $('cursor-aura'),
     scrollProgress: $('scroll-progress'),
     scrollTopBtn: $('scroll-top-btn'),
-    heroTypewriter: $('hero-typewriter'),
     devTerminal: $('dev-terminal'),
     termOutput: $('term-output'),
     termForm: $('term-form'),
     termInput: $('term-input'),
-    marqueeTrack: $('marquee-track'),
     navBrandName: $('nav-brand-name'),
     navGithubLink: $('nav-github-link'),
     footerGithubLink: $('footer-github-link'),
@@ -459,15 +451,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-  }
-
-  function hashString(str) {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      hash = (hash << 5) - hash + str.charCodeAt(i);
-      hash |= 0;
-    }
-    return Math.abs(hash);
   }
 
   function getLangColor(lang) {
@@ -691,7 +674,7 @@
     localStorage.setItem('portfolio_theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#040711' : '#f2f6fb');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#1c211c' : '#f6f5ee');
     }
     if (state.profile && state.mountedSections.has('activity-section')) {
       renderReadmeActivityWidgets();
@@ -1135,7 +1118,7 @@
     const p = state.profile;
     if (!p) return;
 
-    const displayName = p.name || p.login || USERNAME;
+    const displayName = p.name || (USERNAME.toLowerCase() === 'arieldaniely' ? 'Ariel Daniely' : p.login || USERNAME);
     const profileUrl = p.html_url || `https://github.com/${USERNAME}`;
     const activityUrl = `${profileUrl}#%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%AA-%D7%91github`;
 
@@ -1149,12 +1132,11 @@
 
     if (p.avatar_url) {
       dom.profileAvatar.src = p.avatar_url;
-      dom.profileAvatar.alt = displayName;
     }
 
     dom.profileHandle.textContent = `@${p.login || USERNAME}`;
     dom.profileName.textContent = displayName;
-    dom.profileLocation.textContent = p.location || 'GitHub Open Source';
+    dom.profileLocation.textContent = p.location || '';
     dom.profileBio.textContent = p.bio || t('defaultBio');
 
     const metaItems = [];
@@ -1204,79 +1186,98 @@
   }
 
   function renderPagesShowcase() {
-    const pagesRepos = getShowcasePagesRepos();
-    dom.pagesCountBadge.textContent = String(pagesRepos.length);
+    const pages = getShowcasePagesRepos();
+    const hadFocus = dom.pagesGrid.querySelector(':focus')?.matches('input[name="showcase-page"]');
+    dom.pagesCountBadge.textContent = String(pages.length);
 
-    if (pagesRepos.length === 0) {
-      dom.pagesGrid.innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <div class="empty-icon-wrap">${icon('globe', 28)}</div>
-          <p>${escapeHtml(t('noPagesYet'))}</p>
-        </div>
-      `;
+    if (!pages.length) {
+      dom.pagesGrid.innerHTML = `<p class="showcase-empty">${escapeHtml(t('noPagesYet'))}</p>`;
       return;
     }
 
-    dom.pagesGrid.innerHTML = pagesRepos
-      .map((repo, idx) => {
-        const pageUrl = getGitHubPageUrl(repo);
-        const pageLabel = getPageLabel(repo.name, pageUrl);
-        const gradient = BANNER_GRADIENTS[hashString(repo.name) % BANNER_GRADIENTS.length];
-        const monogram = getMonogram(repo.name);
-        const media = getRepoVisualMedia(repo);
-        const lang = repo.language;
-        const langDot = lang
-          ? `<span class="stat-item"><span class="lang-dot" style="background:${getLangColor(lang)}"></span>${escapeHtml(lang)}</span>`
-          : '';
-        const updated = formatRelativeTime(repo.pushed_at || repo.updated_at);
+    const selected = pages.find(({ name }) => name === state.selectedPage) || pages[0];
+    dom.pagesGrid.innerHTML = `
+      <fieldset class="showcase-sidebar">
+        <legend class="sr-only">${t('showcaseSelector')}</legend>
+        <div class="showcase-list">
+          ${pages.map((repo) => `
+            <label class="showcase-option">
+              <input class="sr-only" type="radio" name="showcase-page" value="${escapeHtml(repo.name)}" ${repo === selected ? 'checked' : ''}>
+              <span class="showcase-option-body">
+                <span class="showcase-monogram" aria-hidden="true">${escapeHtml(getMonogram(repo.name))}</span>
+                <bdi class="showcase-option-name">${escapeHtml(repo.name)}</bdi>
+              </span>
+            </label>`).join('')}
+        </div>
+      </fieldset>
+      <article class="showcase-detail"></article>
+    `;
+    renderSelectedPage(selected);
 
-        const bannerMediaHtml = media
-          ? `<img src="${escapeHtml(media.url)}" alt="${escapeHtml(repo.name)}" class="page-banner-img" loading="lazy" /><div class="page-banner-scrim"></div>`
-          : `<span class="page-monogram" aria-hidden="true">${escapeHtml(monogram)}</span>`;
+    const list = dom.pagesGrid.querySelector('.showcase-list');
+    const input = list.querySelector(':checked');
+    if (hadFocus) input.focus({ preventScroll: true });
+    const option = input.closest('label').getBoundingClientRect();
+    const viewport = list.getBoundingClientRect();
+    list.scrollBy({
+      left: Math.min(0, option.left - viewport.left) || Math.max(0, option.right - viewport.right),
+      top: Math.max(0, option.bottom - viewport.bottom),
+    });
+  }
 
-        const featuredClass = idx === 0 && pagesRepos.length >= 2 ? ' featured-page conic-beam' : '';
-
-        return `
-          <article class="page-card spotlight-card tilt-card${featuredClass}" style="animation-delay: ${Math.min(idx * 65, 420)}ms">
-            <div class="browser-chrome">
-              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="chrome-url" title="${escapeHtml(PROJECT_LANDING_PAGES.has(repo.name.toLowerCase()) ? pageLabel : pageUrl)}" dir="auto">${escapeHtml(pageLabel)}</div>
-              <span class="live-indicator">LIVE</span>
-            </div>
-
-            <div class="page-banner" style="background: ${gradient}">
-              ${bannerMediaHtml}
-              <h3 class="page-banner-title" dir="auto">${escapeHtml(repo.name)}</h3>
-            </div>
-
-            <div class="page-body">
-              <p class="page-desc" dir="auto">${escapeHtml(repo.description || t('noDescription'))}</p>
-
-              <div class="page-meta">
-                ${langDot}
-                <span class="stat-item" title="Stars">${icon('star', 13)} ${repo.stargazers_count || 0}</span>
-                <span class="stat-item">${icon('clock', 13)} ${t('updatedPrefix')} ${escapeHtml(updated)}</span>
-              </div>
-
-              <div class="page-actions">
-                <a href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  <span>${t('openSite')}</span>
-                  ${icon('arrowUpRight', 14)}
-                </a>
-                <button type="button" class="btn btn-secondary preview-trigger" data-url="${escapeHtml(pageUrl)}" data-name="${escapeHtml(repo.name)}">
-                  ${icon('eye', 14)}
-                  <span>${t('preview')}</span>
-                </button>
-                <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                  ${icon('code', 14)}
-                  <span>${t('sourceCode')}</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
+  function renderSelectedPage(repo) {
+    state.selectedPage = repo.name;
+    const url = getGitHubPageUrl(repo);
+    const media = getRepoVisualMedia(repo);
+    const updated = formatRelativeTime(repo.pushed_at || repo.updated_at);
+    const detail = dom.pagesGrid.querySelector('.showcase-detail');
+    detail.innerHTML = `
+      <div class="showcase-address">
+        ${icon('globe', 15)}
+        <bdi dir="ltr">${escapeHtml(getPageLabel(repo.name, url))}</bdi>
+      </div>
+      <div class="showcase-art" aria-hidden="true">
+        <span>${escapeHtml(getMonogram(repo.name))}</span>
+        ${media ? `<img src="${escapeHtml(media.url)}" class="showcase-image showcase-image--${media.kind}" alt="">` : ''}
+      </div>
+      <div class="showcase-info">
+        <div class="showcase-copy">
+          <h3 dir="auto">${escapeHtml(repo.name)}</h3>
+          <p dir="auto">${escapeHtml(repo.description || t('noDescription'))}</p>
+          <div class="showcase-meta">
+            ${repo.language ? `<span class="stat-item"><span class="lang-dot" style="background:${getLangColor(repo.language)}"></span>${escapeHtml(repo.language)}</span>` : ''}
+            <span class="stat-item">${icon('star', 13)} <span class="sr-only">${t('statStars')}</span> ${repo.stargazers_count || 0}</span>
+            <span class="stat-item">${icon('clock', 13)} ${t('updatedPrefix')} ${escapeHtml(updated)}</span>
+          </div>
+        </div>
+        <div class="showcase-actions">
+          <button type="button" class="btn btn-primary preview-trigger" data-url="${escapeHtml(url)}" data-name="${escapeHtml(repo.name)}">
+            ${icon('eye', 15)} <span>${t('preview')}</span>
+          </button>
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>${t('openSite')}</span> ${icon('arrowUpRight', 14)}
+          </a>
+          <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            ${icon('code', 14)} <span>${t('sourceCode')}</span>
+          </a>
+        </div>
+      </div>
+    `;
+    const img = detail.querySelector('.showcase-image');
+    if (img) {
+      const slug = repo.name.toLowerCase();
+      const localCover = USERNAME.toLowerCase() === DEFAULT_USERNAME.toLowerCase()
+        && REPO_COVER_FALLBACKS.has(slug)
+        ? `./assets/covers/${encodeURIComponent(slug)}.jpg`
+        : null;
+      img.addEventListener('error', () => {
+        if (localCover && img.getAttribute('src') !== localCover) {
+          img.src = localCover;
+        } else {
+          img.remove();
+        }
+      });
+    }
   }
 
   function renderLanguagesBreakdown() {
@@ -1442,7 +1443,7 @@
             : '';
 
         return `
-          <article class="project-card spotlight-card tilt-card" style="animation-delay: ${Math.min(idx * 35, 320)}ms">
+          <article class="project-card" style="animation-delay: ${Math.min(idx * 35, 320)}ms">
             ${coverHtml}
             <div class="project-inner">
               <div class="project-top">
@@ -1716,70 +1717,8 @@
   }
 
   // =========================================================================
-  // Interactive Developer Terminal, Typewriter & Kinetic Marquee
+  // Interactive Developer Terminal
   // =========================================================================
-
-  let typewriterTimer = null;
-  function startTypewriter() {
-    if (!dom.heroTypewriter) return;
-    if (typewriterTimer) clearTimeout(typewriterTimer);
-
-    const visible = getVisibleRepos();
-    const langCounts = new Map();
-    for (const r of visible) {
-      if (r.language) langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
-    }
-    const topLangs = [...langCounts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(([l]) => l);
-
-    const pagesCount = getShowcasePagesRepos().length;
-    const phrases =
-      state.lang === 'he'
-        ? [
-            'Open Source Developer & Builder',
-            topLangs.length ? `Stack: ${topLangs.join(' / ')}` : 'Full-Stack & Digital Tools',
-            `${pagesCount} Live GitHub Pages Deployed`,
-            'Auto-Synced via GitHub API',
-          ]
-        : [
-            'Open Source Developer & Builder',
-            topLangs.length ? `Stack: ${topLangs.join(' / ')}` : 'Full-Stack & Digital Tools',
-            `${pagesCount} Live GitHub Pages Deployed`,
-            'Real-Time GitHub Sync',
-          ];
-
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-
-    function tick() {
-      const current = phrases[phraseIdx];
-      if (!deleting) {
-        charIdx += 1;
-        dom.heroTypewriter.textContent = current.slice(0, charIdx);
-        if (charIdx >= current.length) {
-          deleting = true;
-          typewriterTimer = setTimeout(tick, 2200);
-          return;
-        }
-        typewriterTimer = setTimeout(tick, 52);
-      } else {
-        charIdx -= 1;
-        dom.heroTypewriter.textContent = current.slice(0, charIdx);
-        if (charIdx <= 0) {
-          deleting = false;
-          phraseIdx = (phraseIdx + 1) % phrases.length;
-          typewriterTimer = setTimeout(tick, 320);
-          return;
-        }
-        typewriterTimer = setTimeout(tick, 28);
-      }
-    }
-
-    tick();
-  }
 
   function appendTermLine(html) {
     if (!dom.termOutput) return;
@@ -1880,51 +1819,9 @@
     }
   }
 
-  function renderMarquee() {
-    if (!dom.marqueeTrack) return;
-    const visible = getVisibleRepos();
-    const pages = getShowcasePagesRepos();
-    const items = [];
-
-    pages.slice(0, 6).forEach((p) => {
-      items.push({
-        label: p.name,
-        kind: 'page',
-        url: getGitHubPageUrl(p),
-      });
-    });
-
-    const langs = [...new Set(visible.map((r) => r.language).filter(Boolean))].slice(0, 10);
-    langs.forEach((l) => {
-      items.push({
-        label: l,
-        kind: 'lang',
-        color: getLangColor(l),
-      });
-    });
-
-    if (items.length === 0) return;
-
-    const buildChunk = () =>
-      items
-        .map((it) => {
-          if (it.kind === 'page') {
-            return `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="marquee-pill marquee-pill-live">${icon('globe', 12)}<span>${escapeHtml(it.label)}</span></a>`;
-          }
-          return `<button type="button" class="marquee-pill" data-marquee-lang="${escapeHtml(it.label)}"><span class="lang-dot" style="background:${it.color}"></span><span>${escapeHtml(it.label)}</span></button>`;
-        })
-        .join('');
-
-    // Duplicate track twice for seamless infinite scroll
-    const chunk = buildChunk();
-    dom.marqueeTrack.innerHTML = chunk + chunk;
-  }
-
   function renderSection(sectionId) {
     if (!state.profile) return;
-    if (sectionId === 'pages-section') {
-      renderPagesShowcase();
-    } else if (sectionId === 'projects-section') {
+    if (sectionId === 'projects-section') {
       renderLanguagesBreakdown();
       renderProjectsGrid();
     } else if (sectionId === 'activity-section') {
@@ -1937,11 +1834,9 @@
   }
 
   function renderAll() {
-    // Always render Hero, Terminal, Marquee immediately
     renderProfile();
+    renderPagesShowcase();
     renderTerminalBoot();
-    renderMarquee();
-    startTypewriter();
 
     // Only render below-the-fold sections that have already been scrolled into view
     for (const sectionId of state.mountedSections) {
@@ -2028,7 +1923,10 @@
   // Live Preview Modal
   // =========================================================================
 
+  let previewOpener = null;
+
   function openPreviewModal(name, url) {
+    previewOpener = document.activeElement;
     dom.modalTitle.textContent = name;
     dom.modalUrlLink.textContent = getPageLabel(name, url);
     dom.modalUrlLink.href = url;
@@ -2037,158 +1935,20 @@
     dom.previewIframe.src = url;
     dom.modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    dom.modalClose.focus();
   }
 
   function closePreviewModal() {
     dom.modal.classList.add('hidden');
     dom.previewIframe.src = 'about:blank';
     document.body.style.overflow = '';
+    if (previewOpener?.isConnected) previewOpener.focus();
+    previewOpener = null;
   }
 
   // =========================================================================
-  // Interactive Visuals: Canvas, 3D Tilt, Spotlight, Scroll Reveal & Progress
+  // Scroll Progress and Lazy Sections
   // =========================================================================
-
-  function initAmbientCanvas() {
-    const canvas = document.getElementById('bg-canvas');
-    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = canvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let particles = [];
-    const mouse = { x: -9999, y: -9999 };
-
-    window.addEventListener(
-      'mousemove',
-      (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-        if (dom.cursorAura) {
-          dom.cursorAura.style.left = `${e.clientX}px`;
-          dom.cursorAura.style.top = `${e.clientY}px`;
-          dom.cursorAura.style.opacity = '1';
-        }
-      },
-      { passive: true }
-    );
-
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      const count = Math.min(Math.floor((width * height) / 23000), 75);
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: Math.random() * 1.7 + 0.7,
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      const isDark = state.theme === 'dark';
-      const dotColor = isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(15, 23, 42, 0.22)';
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        // Subtle luminous tether to cursor
-        const mdx = p.x - mouse.x;
-        const mdy = p.y - mouse.y;
-        const mDist = Math.hypot(mdx, mdy);
-        if (mDist < 175) {
-          const alpha = (1 - mDist / 175) * (isDark ? 0.32 : 0.18);
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(129, 140, 248, ${alpha})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = dotColor;
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * (isDark ? 0.16 : 0.09);
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    requestAnimationFrame(draw);
-  }
-
-  function initMagneticButtons() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  function initSpotlightAndTilt() {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let activeTiltCard = null;
-
-    document.addEventListener('mousemove', (e) => {
-      const spotCard = e.target.closest('.spotlight-card');
-      if (spotCard) {
-        const rect = spotCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        spotCard.style.setProperty('--mx', `${x}px`);
-        spotCard.style.setProperty('--my', `${y}px`);
-
-        if (!reducedMotion && spotCard.classList.contains('tilt-card')) {
-          if (activeTiltCard && activeTiltCard !== spotCard) {
-            activeTiltCard.style.transform = '';
-          }
-          activeTiltCard = spotCard;
-          const rx = ((y / rect.height) - 0.5) * -5;
-          const ry = ((x / rect.width) - 0.5) * 5;
-          spotCard.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-        }
-      } else if (activeTiltCard) {
-        activeTiltCard.style.transform = '';
-        activeTiltCard = null;
-      }
-    });
-
-    document.addEventListener('mouseleave', () => {
-      if (activeTiltCard) {
-        activeTiltCard.style.transform = '';
-        activeTiltCard = null;
-      }
-    });
-  }
 
   function initScrollEffects() {
     window.addEventListener(
@@ -2199,9 +1959,6 @@
         const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
         dom.scrollProgress.style.width = `${pct}%`;
 
-        if (dom.navbar) {
-          dom.navbar.classList.toggle('scrolled', scrollTop > 24);
-        }
 
         if (scrollTop > 420) {
           dom.scrollTopBtn.classList.remove('hidden');
@@ -2320,6 +2077,11 @@
     syncSortDropdownUI();
     initCustomTooltips();
 
+    const hideBrokenAvatar = () => { dom.profileAvatar.hidden = true; };
+    dom.profileAvatar.addEventListener('error', hideBrokenAvatar);
+    dom.profileAvatar.addEventListener('load', () => { dom.profileAvatar.hidden = false; });
+    if (dom.profileAvatar.complete && !dom.profileAvatar.naturalWidth) hideBrokenAvatar();
+
     dom.themeToggle.addEventListener('click', () => {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
@@ -2335,6 +2097,12 @@
 
     dom.cmdTrigger.addEventListener('click', openCmdPalette);
     dom.cmdBackdrop.addEventListener('click', closeCmdPalette);
+
+    dom.pagesGrid.addEventListener('change', (event) => {
+      if (!event.target.matches('input[name="showcase-page"]')) return;
+      const repo = getShowcasePagesRepos().find(({ name }) => name === event.target.value);
+      if (repo) renderSelectedPage(repo);
+    });
 
     dom.cmdInput.addEventListener('input', (e) => {
       state.cmdActiveIndex = 0;
@@ -2435,12 +2203,6 @@
     }
 
     document.addEventListener('click', (e) => {
-      const marqueeLang = e.target.closest('[data-marquee-lang]');
-      if (marqueeLang) {
-        selectLanguageFilter(marqueeLang.dataset.marqueeLang, true);
-        return;
-      }
-
       const pill = e.target.closest('.filter-pill[data-lang]');
       if (pill) {
         selectLanguageFilter(pill.dataset.lang, false);
@@ -2514,9 +2276,6 @@
   applyTheme(state.theme);
   applyLanguage(state.lang);
   initEvents();
-  initSpotlightAndTilt();
-  initMagneticButtons();
   initScrollEffects();
-  initAmbientCanvas();
   loadData();
 })();

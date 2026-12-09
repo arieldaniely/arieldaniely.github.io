@@ -1,51 +1,36 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="dark">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="הפורטפוליו של Ariel Daniely, עם פרויקטים ופעילות ב-GitHub לצד מודלים ומאגרי נתונים ב-Hugging Face." />
-  <meta name="theme-color" content="#050811" />
+  <meta name="theme-color" content="#f6f5ee" />
   <meta property="og:title" content="Ariel Daniely | GitHub Portfolio & Live Pages" />
   <meta property="og:description" content="פרויקטים ופעילות ב-GitHub לצד מודלים ומאגרי נתונים ב-Hugging Face של Ariel Daniely." />
   <meta property="og:type" content="website" />
   <title>Ariel Daniely — GitHub Portfolio &amp; Live Pages</title>
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M18 44L32 16L46 44M23.5 34H40.5' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-
-  <!-- Typography -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7e8b6'/%3E%3Cpath d='M18 44L32 16L46 44M23.5 34H40.5' fill='none' stroke='%23252d20' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261209-redesign" />
 </head>
 <body>
   <!-- Top Reading Progress Bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Ambient Background Layers -->
-  <div class="ambient-bg" aria-hidden="true">
-    <canvas id="bg-canvas"></canvas>
-    <div class="cursor-aura" id="cursor-aura"></div>
-    <div class="aurora aurora-1"></div>
-    <div class="aurora aurora-2"></div>
-    <div class="aurora aurora-3"></div>
-    <div class="grid-overlay"></div>
-    <div class="noise-overlay"></div>
-  </div>
-
   <!-- Top Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Home">
+      <a href="#top" class="brand">
         <span class="brand-mark">
           <svg viewBox="0 0 32 32" width="20" height="20" fill="none" aria-hidden="true">
             <path d="M7 23L16 7L25 23M10.5 17.5H21.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
         <span class="brand-text" id="nav-brand-name">arieldaniely</span>
-        <span class="brand-dot" aria-hidden="true"></span>
       </a>
 
       <nav class="nav-links" aria-label="ניווט ראשי">
@@ -87,7 +72,7 @@
           </svg>
         </button>
 
-        <a id="nav-github-link" href="https://github.com/arieldaniely" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        <a id="nav-github-link" href="https://github.com/arieldaniely" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
           </svg>
@@ -98,214 +83,127 @@
   </header>
 
   <main id="top">
-    <!-- Editorial Bento Hero Section -->
-    <section class="hero container">
-      <div class="hero-card glass-panel spotlight-card conic-beam">
-        <div class="hero-split">
-          <!-- Main Identity & Kinetic Typography -->
-          <div class="hero-main">
-            <div class="hero-top-bar">
-              <div class="avatar-shell">
-                <div class="avatar-ring" aria-hidden="true"></div>
-                <img
-                  id="profile-avatar"
-                  src="https://github.com/arieldaniely.png"
-                  alt="Ariel Daniely"
-                  class="avatar-img"
-                  width="92"
-                  height="92"
-                />
-                <span class="status-dot" title="מחובר ל-GitHub"></span>
-              </div>
-
-              <div class="hero-identity-meta">
-                <div class="sync-pill" id="sync-status" aria-live="polite">
-                  <span class="pulse-dot"></span>
-                  <span id="sync-status-text" data-i18n="syncing">מסנכרן נתונים מ-GitHub...</span>
-                </div>
-                <div class="hero-eyebrow">
-                  <span class="mono-handle" id="profile-handle">@arieldaniely</span>
-                  <span class="divider-dot" aria-hidden="true"></span>
-                  <span id="profile-location" class="meta-item">GitHub Open Source</span>
-                </div>
-              </div>
-            </div>
-
-            <h1 class="hero-title">
-              <span id="profile-name">Ariel Daniely</span>
-            </h1>
-
-            <div class="hero-typewriter-row">
-              <span class="typewriter-prefix" dir="ltr">&gt;_</span>
-              <span id="hero-typewriter" class="typewriter-text">Open Source Builder</span>
-              <span class="typewriter-caret" aria-hidden="true"></span>
-            </div>
-
-            <p class="hero-bio" id="profile-bio" dir="auto" data-i18n="defaultBio">
-              מפתח תוכנה וקוד פתוח — פרויקטים, כלים דיגיטליים ואתרים חיים המתעדכנים אוטומטית ישירות מ-GitHub.
-            </p>
-
-            <div class="hero-meta-row" id="profile-meta-row"></div>
-
-            <div class="hero-cta">
-              <a href="#pages-section" class="btn btn-primary magnetic-btn btn-sheen">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                <span data-i18n="ctaPages">דפי GitHub Pages חיים</span>
-              </a>
-              <a href="#projects-section" class="btn btn-secondary magnetic-btn">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-                <span data-i18n="ctaProjects">לפרויקטים המובילים</span>
-              </a>
-              <a href="#activity-section" class="btn btn-ghost magnetic-btn">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-                </svg>
-                <span data-i18n="ctaActivity">פעילות ב-GitHub</span>
-              </a>
-              <a href="#hugging-face-section" class="btn btn-ghost magnetic-btn" data-portfolio-owner>Hugging Face</a>
-            </div>
-          </div>
-
-          <!-- Interactive Live Developer Terminal -->
-          <div class="dev-terminal" id="dev-terminal" dir="ltr">
-            <div class="term-chrome">
-              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="term-title mono">ariel@github: ~</span>
-              <span class="term-hint mono">type "help"</span>
-            </div>
-            <div class="term-body mono" id="term-output" aria-live="polite"></div>
-            <form class="term-input-row mono" id="term-form" autocomplete="off">
-              <span class="term-prompt">$</span>
-              <input
-                type="text"
-                id="term-input"
-                class="term-input"
-                placeholder="help | ls | pages | top | theme"
-                aria-label="Interactive terminal command"
-                spellcheck="false"
-              />
-            </form>
-          </div>
+    <section class="hero container" aria-labelledby="profile-name">
+      <div class="hero-identity">
+        <div class="hero-byline">
+          <span class="avatar-shell" aria-hidden="true">
+            <span>AD</span>
+            <img id="profile-avatar" src="https://github.com/arieldaniely.png" alt="" class="avatar-img" width="42" height="42" />
+          </span>
+          <bdi id="profile-handle" class="mono-handle" dir="ltr">@arieldaniely</bdi>
+          <bdi id="profile-location" class="hero-location"></bdi>
         </div>
-
-        <!-- KPI Stats Strip -->
-        <div class="stats-strip" id="stats-strip">
-          <div class="stat-box">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-            </div>
-            <div>
-              <span class="stat-value" id="stat-pages">--</span>
-              <span class="stat-label" data-i18n="statPages">דפי GitHub Pages</span>
-            </div>
-          </div>
-
-          <div class="stat-box">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
-              </svg>
-            </div>
-            <div>
-              <span class="stat-value" id="stat-repos">--</span>
-              <span class="stat-label" data-i18n="statRepos">פרויקטים פעילים</span>
-            </div>
-          </div>
-
-          <div class="stat-box">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-            </div>
-            <div>
-              <span class="stat-value" id="stat-stars">--</span>
-              <span class="stat-label" data-i18n="statStars">כוכבים (Stars)</span>
-            </div>
-          </div>
-
-          <div class="stat-box">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="18" r="3" />
-                <circle cx="6" cy="6" r="3" />
-                <circle cx="18" cy="6" r="3" />
-                <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
-                <path d="M12 12v3" />
-              </svg>
-            </div>
-            <div>
-              <span class="stat-value" id="stat-forks">--</span>
-              <span class="stat-label" data-i18n="statForks">פיצולים (Forks)</span>
-            </div>
-          </div>
-
-          <div class="stat-box">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-            <div>
-              <span class="stat-value" id="stat-followers">--</span>
-              <span class="stat-label" data-i18n="statFollowers">עוקבים</span>
-            </div>
-          </div>
+        <h1 class="hero-title" id="profile-name" dir="auto">Ariel Daniely</h1>
+      </div>
+      <div class="hero-summary">
+        <p class="hero-bio" id="profile-bio" dir="auto" data-i18n="defaultBio">
+          מפתח תוכנה וקוד פתוח. כאן נמצאים האתרים, הכלים והמודלים שאני בונה.
+        </p>
+        <div class="hero-meta-row" id="profile-meta-row"></div>
+        <div class="hero-cta">
+          <a href="#projects-section" class="btn btn-primary">
+            <span data-i18n="ctaProjects">לפרויקטים המובילים</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#hugging-face-section" class="btn btn-secondary" data-portfolio-owner>Hugging Face</a>
         </div>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <canvas id="hero-ink"></canvas>
+        <span class="illustration-hint" data-i18n="illustrationHint">העבירו את הסמן על האיור</span>
+        <span class="illustration-hint touch-hint" data-i18n="illustrationTouchHint">געו באיור</span>
       </div>
     </section>
 
-    <!-- Kinetic Marquee Tech & Live Pages Ribbon -->
-    <div class="marquee-shell container" aria-label="טכנולוגיות ודפים פעילים">
-      <div class="marquee-viewport">
-        <div class="marquee-track" id="marquee-track"></div>
+    <section id="pages-section" class="container showcase" aria-labelledby="pages-title">
+      <div class="showcase-header">
+        <h2 id="pages-title">
+          <span data-i18n="pagesTitle">אתרים חיים</span>
+          <span class="count-badge" id="pages-count-badge">0</span>
+        </h2>
+        <div class="sync-pill" id="sync-status" role="status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="sync-status-text" data-i18n="syncing">מסנכרן נתונים מ-GitHub...</span>
+        </div>
       </div>
-    </div>
+      <div id="pages-grid" class="showcase-window">
+        <div class="skeleton-card showcase-loading" aria-hidden="true"></div>
+      </div>
+    </section>
 
-    <!-- Status / Notice Banner -->
     <div class="container">
       <div id="notice-banner" class="notice-banner hidden" role="status"></div>
     </div>
 
-    <!-- GitHub Pages Showcase Section -->
-    <section id="pages-section" class="section container reveal">
-      <div class="section-header">
+    <div class="stats-strip" id="stats-strip">
+      <div class="stat-box">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </div>
         <div>
-          <span class="section-tag">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <span data-i18n="pagesTag">מתעדכן אוטומטית</span>
-          </span>
-          <h2 class="section-title">
-            <span data-i18n="pagesTitle">דפי GitHub Pages פעילים</span>
-            <span class="count-badge" id="pages-count-badge">0</span>
-          </h2>
-          <p class="section-subtitle" data-i18n="pagesSubtitle">
-            כל האתרים והאפליקציות שמתארחים ב-GitHub Pages תחת הפרופיל — מדורגים לפי פופולריות ופעילות, עם תצוגה מקדימה חיה.
-          </p>
+          <span class="stat-value" id="stat-pages">--</span>
+          <span class="stat-label" data-i18n="statPages">דפי GitHub Pages</span>
         </div>
       </div>
 
-      <div id="pages-grid" class="pages-grid">
-        <div class="skeleton-card page-skeleton"></div>
-        <div class="skeleton-card page-skeleton"></div>
-        <div class="skeleton-card page-skeleton"></div>
+      <div class="stat-box">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+          </svg>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-repos">--</span>
+          <span class="stat-label" data-i18n="statRepos">פרויקטים פעילים</span>
+        </div>
       </div>
-    </section>
+
+      <div class="stat-box">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-stars">--</span>
+          <span class="stat-label" data-i18n="statStars">כוכבים (Stars)</span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="18" r="3" />
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
+            <path d="M12 12v3" />
+          </svg>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-forks">--</span>
+          <span class="stat-label" data-i18n="statForks">פיצולים (Forks)</span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-followers">--</span>
+          <span class="stat-label" data-i18n="statFollowers">עוקבים</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Projects Explorer Section -->
     <section id="projects-section" class="section container reveal">
@@ -505,7 +403,7 @@
       <div class="activity-bento">
         <!-- Contribution Heatmap + Profile README Activity Cards -->
         <div class="activity-main-col">
-          <div class="glass-panel activity-card spotlight-card">
+          <div class="glass-panel activity-card">
             <div class="activity-card-head">
               <div class="activity-card-title">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -525,7 +423,7 @@
           </div>
 
           <!-- Auto-embedded widgets from github.com/arieldaniely#פעילות-בgithub -->
-          <div id="readme-activity-card" class="glass-panel activity-card spotlight-card">
+          <div id="readme-activity-card" class="glass-panel activity-card">
             <div class="activity-card-head">
               <div class="activity-card-title">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -545,7 +443,7 @@
         </div>
 
         <!-- Live Recent Events Timeline -->
-        <div class="glass-panel activity-card activity-feed-card spotlight-card">
+        <div class="glass-panel activity-card activity-feed-card">
           <div class="activity-card-head">
             <div class="activity-card-title">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -569,7 +467,7 @@
 
     <!-- Languages & Stack Overview Section -->
     <section id="languages-section" class="section container reveal">
-      <div class="glass-panel stack-panel spotlight-card">
+      <div class="glass-panel stack-panel">
         <div class="stack-header">
           <div>
             <span class="section-tag">
@@ -585,6 +483,30 @@
         </div>
         <div class="lang-bar" id="lang-bar" aria-label="התפלגות שפות"></div>
         <div class="lang-legend" id="lang-legend"></div>
+      </div>
+    </section>
+    <section class="section container terminal-section" aria-labelledby="terminal-title">
+      <div class="section-header">
+        <h2 class="section-title" id="terminal-title" data-i18n="terminalTitle">מסוף אינטראקטיבי</h2>
+      </div>
+      <div class="dev-terminal" id="dev-terminal" dir="ltr">
+        <div class="term-chrome">
+          <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="term-title mono">ariel@github: ~</span>
+          <span class="term-hint mono">type "help"</span>
+        </div>
+        <div class="term-body mono" id="term-output" aria-live="polite"></div>
+        <form class="term-input-row mono" id="term-form" autocomplete="off">
+          <span class="term-prompt">$</span>
+          <input
+            type="text"
+            id="term-input"
+            class="term-input"
+            placeholder="help | ls | pages | top | theme"
+            aria-label="Interactive terminal command"
+            spellcheck="false"
+          />
+        </form>
       </div>
     </section>
   </main>
@@ -683,6 +605,7 @@
   </footer>
 
   <script src="config.js?v=20261209" defer></script>
-  <script src="app.js?v=20261209" defer></script>
+  <script src="app.js?v=20261209-redesign" defer></script>
+  <script src="hero-ink.js?v=20261209" defer></script>
 </body>
 </html>
