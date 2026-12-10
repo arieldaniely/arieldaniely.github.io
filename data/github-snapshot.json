@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T11:23:30.507Z",
+  "fetchedAt": "2026-12-10T07:56:41.056Z",
   "profile": {
     "login": "arieldaniely",
     "name": null,
@@ -11,11 +11,11 @@
     "location": "israel",
     "followers": 15,
     "following": 0,
-    "public_repos": 30,
+    "public_repos": 31,
     "created_at": "2025-06-05T22:08:09Z"
   },
   "contributionCalendar": {
-    "totalContributions": 300,
+    "totalContributions": 313,
     "weeks": [
       {
         "contributionDays": [
@@ -1697,13 +1697,93 @@
           },
           {
             "date": "2026-12-09",
-            "contributionCount": 7
+            "contributionCount": 18
+          },
+          {
+            "date": "2026-12-10",
+            "contributionCount": 2
           }
         ]
       }
     ]
   },
   "events": [
+    {
+      "id": "29687322635",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T22:22:12Z",
+      "repo": {
+        "id": 1489082611,
+        "name": "arieldaniely/arieldaniely.github.io",
+        "url": "https://api.github.com/repos/arieldaniely/arieldaniely.github.io"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29685298780",
+      "type": "CreateEvent",
+      "created_at": "2026-12-08T22:03:38Z",
+      "repo": {
+        "id": 1489082611,
+        "name": "arieldaniely/arieldaniely.github.io",
+        "url": "https://api.github.com/repos/arieldaniely/arieldaniely.github.io"
+      },
+      "payload": {}
+    },
+    {
+      "id": "22883715246",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-09T22:04:11Z",
+      "repo": {
+        "id": 1489082611,
+        "name": "arieldaniely/arieldaniely.github.io",
+        "url": "https://api.github.com/repos/arieldaniely/arieldaniely.github.io"
+      },
+      "payload": {
+        "pull_request": {}
+      }
+    },
+    {
+      "id": "22883549666",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-09T22:02:38Z",
+      "repo": {
+        "id": 1489082611,
+        "name": "arieldaniely/arieldaniely.github.io",
+        "url": "https://api.github.com/repos/arieldaniely/arieldaniely.github.io"
+      },
+      "payload": {
+        "pull_request": {}
+      }
+    },
+    {
+      "id": "29647753044",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T14:12:39Z",
+      "repo": {
+        "id": 1488550962,
+        "name": "arieldaniely/WindowsTerminal-RTL",
+        "url": "https://api.github.com/repos/arieldaniely/WindowsTerminal-RTL"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29618895290",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T14:07:05Z",
+      "repo": {
+        "id": 1488550962,
+        "name": "arieldaniely/WindowsTerminal-RTL",
+        "url": "https://api.github.com/repos/arieldaniely/WindowsTerminal-RTL"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
     {
       "id": "29606994734",
       "type": "PushEvent",
@@ -2097,61 +2177,42 @@
         "url": "https://api.github.com/repos/efrul/Pardes"
       },
       "payload": {}
-    },
-    {
-      "id": "26667313918",
-      "type": "PushEvent",
-      "created_at": "2026-11-08T00:36:42Z",
-      "repo": {
-        "id": 1292749835,
-        "name": "arieldaniely/Zayit",
-        "url": "https://api.github.com/repos/arieldaniely/Zayit"
-      },
-      "payload": {
-        "commits": []
-      }
-    },
-    {
-      "id": "26666551368",
-      "type": "PushEvent",
-      "created_at": "2026-11-08T15:59:50Z",
-      "repo": {
-        "id": 1450426783,
-        "name": "arieldaniely/Audacity-OpenVINO-Offline-Models",
-        "url": "https://api.github.com/repos/arieldaniely/Audacity-OpenVINO-Offline-Models"
-      },
-      "payload": {
-        "commits": []
-      }
-    },
-    {
-      "id": "26652719939",
-      "type": "PushEvent",
-      "created_at": "2026-11-07T20:54:37Z",
-      "repo": {
-        "id": 1292749835,
-        "name": "arieldaniely/Zayit",
-        "url": "https://api.github.com/repos/arieldaniely/Zayit"
-      },
-      "payload": {
-        "commits": []
-      }
-    },
-    {
-      "id": "26648301024",
-      "type": "PushEvent",
-      "created_at": "2026-11-07T19:53:06Z",
-      "repo": {
-        "id": 1449675339,
-        "name": "arieldaniely/SeforimOpenSiddur",
-        "url": "https://api.github.com/repos/arieldaniely/SeforimOpenSiddur"
-      },
-      "payload": {
-        "commits": []
-      }
     }
   ],
   "repos": [
+    {
+      "id": 1490487991,
+      "name": "impasto-gl",
+      "html_url": "https://github.com/arieldaniely/impasto-gl",
+      "description": "Real-time 3D oil painting engine for WebGL. Turn any video, image or canvas into an interactive impasto painting. Zero dependencies.",
+      "homepage": "https://arieldaniely.github.io/impasto-gl/",
+      "has_pages": true,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 2941,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "canvas",
+        "creative-coding",
+        "generative-art",
+        "glsl",
+        "impasto",
+        "interactive",
+        "javascript",
+        "oil-painting",
+        "painterly-rendering",
+        "shader",
+        "webgl",
+        "zero-dependency"
+      ],
+      "updated_at": "2026-12-09T21:48:08Z",
+      "pushed_at": "2026-12-09T21:54:42Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": true,
+      "openGraphImageUrl": "https://repository-images.githubusercontent.com/1490487991/a526f9cb-cc29-4d3e-ae95-e8ce0d8f3a23"
+    },
     {
       "id": 1200447300,
       "name": "otzariaAI",
@@ -2411,34 +2472,6 @@
       "openGraphImageUrl": null
     },
     {
-      "id": 1263901086,
-      "name": "MP3CoverChanger",
-      "html_url": "https://github.com/arieldaniely/MP3CoverChanger",
-      "description": "אפליקציית אנדרואיד ב־Kotlin לצפייה, שינוי והסרה של תמונות כיסוי (Album Art / ID3v2) בקובצי MP3",
-      "homepage": null,
-      "has_pages": false,
-      "language": "Kotlin",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "size": 14,
-      "fork": false,
-      "archived": false,
-      "topics": [
-        "album-art",
-        "android",
-        "id3v2",
-        "kotlin",
-        "material-design",
-        "mobile-app",
-        "mp3"
-      ],
-      "updated_at": "2026-12-08T22:06:50Z",
-      "pushed_at": "2026-06-09T11:37:25Z",
-      "isPinned": false,
-      "usesCustomOpenGraphImage": false,
-      "openGraphImageUrl": null
-    },
-    {
       "id": 1206967702,
       "name": "friedberg-to-otzaria",
       "html_url": "https://github.com/arieldaniely/friedberg-to-otzaria",
@@ -2463,6 +2496,34 @@
       ],
       "updated_at": "2026-12-08T22:06:50Z",
       "pushed_at": "2026-07-10T12:53:15Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1263901086,
+      "name": "MP3CoverChanger",
+      "html_url": "https://github.com/arieldaniely/MP3CoverChanger",
+      "description": "אפליקציית אנדרואיד ב־Kotlin לצפייה, שינוי והסרה של תמונות כיסוי (Album Art / ID3v2) בקובצי MP3",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 14,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "album-art",
+        "android",
+        "id3v2",
+        "kotlin",
+        "material-design",
+        "mobile-app",
+        "mp3"
+      ],
+      "updated_at": "2026-12-08T22:06:50Z",
+      "pushed_at": "2026-06-09T11:37:25Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -2580,31 +2641,6 @@
       "openGraphImageUrl": null
     },
     {
-      "id": 1408756521,
-      "name": "github-achievements-lab",
-      "html_url": "https://github.com/arieldaniely/github-achievements-lab",
-      "description": "Practice repository for co-authored commits and pull-request merges",
-      "homepage": null,
-      "has_pages": false,
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "size": 1,
-      "fork": false,
-      "archived": false,
-      "topics": [
-        "git",
-        "github-achievements",
-        "practice",
-        "pull-requests"
-      ],
-      "updated_at": "2026-12-08T22:06:48Z",
-      "pushed_at": "2026-10-07T12:33:41Z",
-      "isPinned": false,
-      "usesCustomOpenGraphImage": false,
-      "openGraphImageUrl": null
-    },
-    {
       "id": 1439730559,
       "name": "seforim-author-bio",
       "html_url": "https://github.com/arieldaniely/seforim-author-bio",
@@ -2629,6 +2665,31 @@
       ],
       "updated_at": "2026-12-08T22:06:48Z",
       "pushed_at": "2026-10-02T11:16:59Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1408756521,
+      "name": "github-achievements-lab",
+      "html_url": "https://github.com/arieldaniely/github-achievements-lab",
+      "description": "Practice repository for co-authored commits and pull-request merges",
+      "homepage": null,
+      "has_pages": false,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 1,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "git",
+        "github-achievements",
+        "practice",
+        "pull-requests"
+      ],
+      "updated_at": "2026-12-08T22:06:48Z",
+      "pushed_at": "2026-10-07T12:33:41Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -2659,6 +2720,35 @@
       ],
       "updated_at": "2026-12-08T22:06:47Z",
       "pushed_at": "2026-10-28T01:37:26Z",
+      "isPinned": false,
+      "usesCustomOpenGraphImage": false,
+      "openGraphImageUrl": null
+    },
+    {
+      "id": 1449675339,
+      "name": "SeforimOpenSiddur",
+      "html_url": "https://github.com/arieldaniely/SeforimOpenSiddur",
+      "description": "Open calendar-aware Siddur engine for Zayita",
+      "homepage": null,
+      "has_pages": false,
+      "language": "Kotlin",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 340,
+      "fork": false,
+      "archived": false,
+      "topics": [
+        "hebrew-calendar",
+        "jewish-liturgy",
+        "kosher-kotlin",
+        "kotlin",
+        "seforim",
+        "siddur",
+        "torah-reading",
+        "zayit"
+      ],
+      "updated_at": "2026-12-08T22:06:46Z",
+      "pushed_at": "2026-11-08T08:44:45Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -2724,33 +2814,33 @@
       "openGraphImageUrl": null
     },
     {
-      "id": 1449675339,
-      "name": "SeforimOpenSiddur",
-      "html_url": "https://github.com/arieldaniely/SeforimOpenSiddur",
-      "description": "Open calendar-aware Siddur engine for Zayita",
-      "homepage": null,
-      "has_pages": false,
-      "language": "Kotlin",
-      "stargazers_count": 0,
+      "id": 1475968236,
+      "name": "luach-zmanim",
+      "html_url": "https://github.com/arieldaniely/luach-zmanim",
+      "description": "אופק · לוח זמני היום בהלכה והשוואת שיטות חישוב, כולל זמנים בטיסה וייצוא ל־PDF ול־CSV",
+      "homepage": "https://arieldaniely.github.io/luach-zmanim/",
+      "has_pages": true,
+      "language": "JavaScript",
+      "stargazers_count": 1,
       "forks_count": 0,
-      "size": 340,
+      "size": 10355,
       "fork": false,
       "archived": false,
       "topics": [
+        "github-pages",
+        "halacha",
+        "hebrew",
         "hebrew-calendar",
-        "jewish-liturgy",
-        "kosher-kotlin",
-        "kotlin",
-        "seforim",
-        "siddur",
-        "torah-reading",
-        "zayit"
+        "javascript",
+        "jewish-calendar",
+        "rtl",
+        "zmanim"
       ],
-      "updated_at": "2026-12-08T22:06:46Z",
-      "pushed_at": "2026-11-08T08:44:45Z",
+      "updated_at": "2026-12-08T22:06:44Z",
+      "pushed_at": "2026-12-08T12:16:52Z",
       "isPinned": false,
-      "usesCustomOpenGraphImage": false,
-      "openGraphImageUrl": null
+      "usesCustomOpenGraphImage": true,
+      "openGraphImageUrl": "https://repository-images.githubusercontent.com/1475968236/6441027c-b839-4223-b9eb-17b7d000535f"
     },
     {
       "id": 1309627060,
@@ -2773,7 +2863,7 @@
         "python"
       ],
       "updated_at": "2026-12-08T22:06:44Z",
-      "pushed_at": "2026-12-08T22:04:17Z",
+      "pushed_at": "2026-12-09T16:54:37Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -2847,7 +2937,7 @@
       "language": "JavaScript",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 976,
+      "size": 6329,
       "fork": false,
       "archived": false,
       "topics": [
@@ -2861,39 +2951,10 @@
         "rtl"
       ],
       "updated_at": "2026-12-08T22:06:44Z",
-      "pushed_at": "2026-12-08T23:47:27Z",
+      "pushed_at": "2026-12-09T22:04:10Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
-    },
-    {
-      "id": 1475968236,
-      "name": "luach-zmanim",
-      "html_url": "https://github.com/arieldaniely/luach-zmanim",
-      "description": "אופק · לוח זמני היום בהלכה והשוואת שיטות חישוב, כולל זמנים בטיסה וייצוא ל־PDF ול־CSV",
-      "homepage": "https://arieldaniely.github.io/luach-zmanim/",
-      "has_pages": true,
-      "language": "JavaScript",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "size": 10355,
-      "fork": false,
-      "archived": false,
-      "topics": [
-        "github-pages",
-        "halacha",
-        "hebrew",
-        "hebrew-calendar",
-        "javascript",
-        "jewish-calendar",
-        "rtl",
-        "zmanim"
-      ],
-      "updated_at": "2026-12-08T22:06:44Z",
-      "pushed_at": "2026-12-08T12:16:52Z",
-      "isPinned": false,
-      "usesCustomOpenGraphImage": true,
-      "openGraphImageUrl": "https://repository-images.githubusercontent.com/1475968236/6441027c-b839-4223-b9eb-17b7d000535f"
     },
     {
       "id": 1292749835,
@@ -2905,7 +2966,7 @@
       "language": "Kotlin",
       "stargazers_count": 3,
       "forks_count": 0,
-      "size": 174200,
+      "size": 174202,
       "fork": true,
       "archived": false,
       "topics": [
@@ -2927,7 +2988,7 @@
         "torah"
       ],
       "updated_at": "2026-11-12T15:53:08Z",
-      "pushed_at": "2026-12-09T03:29:18Z",
+      "pushed_at": "2026-12-09T20:17:33Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": true,
       "openGraphImageUrl": "https://repository-images.githubusercontent.com/1292749835/5cca99c5-7c72-496b-ba1e-abdd5b2c7c73"
