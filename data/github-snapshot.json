@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T05:53:10.294Z",
+  "fetchedAt": "2026-12-13T00:09:21.514Z",
   "profile": {
     "login": "arieldaniely",
     "name": null,
@@ -15,40 +15,8 @@
     "created_at": "2025-06-05T22:08:09Z"
   },
   "contributionCalendar": {
-    "totalContributions": 314,
+    "totalContributions": 315,
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "date": "2025-12-07",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-08",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-09",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-10",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-11",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-12",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-13",
-            "contributionCount": 0
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -1712,10 +1680,57 @@
             "contributionCount": 0
           }
         ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-12-13",
+            "contributionCount": 1
+          }
+        ]
       }
     ]
   },
   "events": [
+    {
+      "id": "23250750589",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-12T23:58:36Z",
+      "repo": {
+        "id": 1292749835,
+        "name": "arieldaniely/Zayit",
+        "url": "https://api.github.com/repos/arieldaniely/Zayit"
+      },
+      "payload": {
+        "pull_request": {}
+      }
+    },
+    {
+      "id": "29953413461",
+      "type": "PushEvent",
+      "created_at": "2026-12-10T22:16:33Z",
+      "repo": {
+        "id": 1292749835,
+        "name": "arieldaniely/Zayit",
+        "url": "https://api.github.com/repos/arieldaniely/Zayit"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
+    {
+      "id": "29887047613",
+      "type": "PushEvent",
+      "created_at": "2026-12-10T20:05:08Z",
+      "repo": {
+        "id": 1490487991,
+        "name": "arieldaniely/impasto-gl",
+        "url": "https://api.github.com/repos/arieldaniely/impasto-gl"
+      },
+      "payload": {
+        "commits": []
+      }
+    },
     {
       "id": "29770991702",
       "type": "CreateEvent",
@@ -2172,43 +2187,6 @@
       "id": "21627637502",
       "type": "IssuesEvent",
       "created_at": "2026-11-29T08:10:46Z",
-      "repo": {
-        "id": 1475968236,
-        "name": "arieldaniely/luach-zmanim",
-        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
-      },
-      "payload": {}
-    },
-    {
-      "id": "21627612107",
-      "type": "PullRequestEvent",
-      "created_at": "2026-11-29T08:10:08Z",
-      "repo": {
-        "id": 1475968236,
-        "name": "arieldaniely/luach-zmanim",
-        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
-      },
-      "payload": {
-        "pull_request": {}
-      }
-    },
-    {
-      "id": "21627594445",
-      "type": "PullRequestEvent",
-      "created_at": "2026-11-29T08:09:42Z",
-      "repo": {
-        "id": 1475968236,
-        "name": "arieldaniely/luach-zmanim",
-        "url": "https://api.github.com/repos/arieldaniely/luach-zmanim"
-      },
-      "payload": {
-        "pull_request": {}
-      }
-    },
-    {
-      "id": "21606197483",
-      "type": "IssuesEvent",
-      "created_at": "2026-11-28T23:02:49Z",
       "repo": {
         "id": 1475968236,
         "name": "arieldaniely/luach-zmanim",
@@ -2757,7 +2735,7 @@
         "zayit"
       ],
       "updated_at": "2026-12-08T22:06:47Z",
-      "pushed_at": "2026-10-28T01:37:26Z",
+      "pushed_at": "2026-12-12T23:55:26Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -2846,7 +2824,7 @@
         "zayit"
       ],
       "updated_at": "2026-12-08T22:06:46Z",
-      "pushed_at": "2026-11-01T09:27:24Z",
+      "pushed_at": "2026-12-12T23:55:34Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -2989,7 +2967,7 @@
         "rtl"
       ],
       "updated_at": "2026-12-08T22:06:44Z",
-      "pushed_at": "2026-12-11T10:16:06Z",
+      "pushed_at": "2026-12-12T05:53:11Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": false,
       "openGraphImageUrl": null
@@ -3026,7 +3004,7 @@
         "torah"
       ],
       "updated_at": "2026-11-12T15:53:08Z",
-      "pushed_at": "2026-12-11T23:04:10Z",
+      "pushed_at": "2026-12-12T23:55:44Z",
       "isPinned": false,
       "usesCustomOpenGraphImage": true,
       "openGraphImageUrl": "https://repository-images.githubusercontent.com/1292749835/5cca99c5-7c72-496b-ba1e-abdd5b2c7c73"
